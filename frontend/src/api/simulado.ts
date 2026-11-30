@@ -225,6 +225,16 @@ interface ObjetivoDemo {
   intentos: Json[];
 }
 
+const CLAVE_TEMA_DEMO = "roommind.demo.tema";
+
+function leerTemaDemo() {
+  try {
+    return localStorage.getItem(CLAVE_TEMA_DEMO) === "CLARO" ? "CLARO" : "OSCURO";
+  } catch {
+    return "OSCURO";
+  }
+}
+
 const estado = {
   usuario: {
     id: 1,
@@ -232,7 +242,7 @@ const estado = {
     correo: "demo@roommind.app",
     foto: null as string | null,
     fechaRegistro: instante(-38),
-    tema: "OSCURO",
+    tema: leerTemaDemo(),
     sonidoActivo: true,
     notificarMisiones: true,
     notificarLogros: true,
@@ -667,10 +677,17 @@ export async function responderSimulado(
   if (camino === "/usuarios/restablecer-password") {
     return { mensaje: "Tu contraseña fue actualizada." };
   }
-  if (camino === "/usuarios/me") return estado.usuario;
+  if (camino === "/usuarios/me") return { ...estado.usuario };
   if (camino === "/usuarios/me/preferencias") {
     Object.assign(estado.usuario, datos);
-    return estado.usuario;
+    if (datos.tema === "CLARO" || datos.tema === "OSCURO") {
+      try {
+        localStorage.setItem(CLAVE_TEMA_DEMO, datos.tema);
+      } catch {
+        // Si el navegador bloquea el almacenamiento, el tema dura esta sesión.
+      }
+    }
+    return { ...estado.usuario };
   }
   if (camino.startsWith("/usuarios/") && camino.endsWith("/perfil")) {
     if (typeof datos.nombre === "string" && datos.nombre.trim()) {
@@ -679,7 +696,7 @@ export async function responderSimulado(
     if (typeof datos.correo === "string" && datos.correo.trim()) {
       estado.usuario.correo = datos.correo.trim();
     }
-    return estado.usuario;
+    return { ...estado.usuario };
   }
 
   // --- Avatar -------------------------------------------------------------

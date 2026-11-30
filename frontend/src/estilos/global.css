@@ -45,15 +45,24 @@
 
 /* Tema claro: el mismo mundo visto a plena luz */
 :root[data-tema="claro"] {
-  --ceniza-900: #ded8c6;
-  --ceniza-800: #e8e3d3;
-  --ceniza-700: #f1ece0;
-  --ceniza-600: #ffffff;
+  color-scheme: light;
+  --ceniza-900: #e5d9c4;
+  --ceniza-800: #f4e9d6;
+  --ceniza-700: #ebe1cd;
+  --ceniza-600: #f2dec2;
   --ceniza-500: #cfc8b4;
   --ceniza-400: #9c9686;
   --ceniza-300: #6b6558;
   --hueso: #1c1a15;
   --hueso-apagado: #4a463c;
+  --brasa: #9a400f;
+  --brasa-clara: #853407;
+  --brasa-oscura: #71320e;
+  --sangre: #a9202c;
+  --musgo: #22633b;
+  --oro: #775407;
+  --cielo: #205c98;
+  --violeta: #654294;
 }
 
 * {
@@ -751,4 +760,90 @@ textarea {
   .marco__menu--abierto {
     display: grid;
   }
+}
+
+
+/* Contraste de controles en el tema claro */
+:root[data-tema="claro"] .pixel-boton:not(.pixel-boton--fantasma):not(:disabled),
+:root[data-tema="claro"] .marco__enlace[aria-current="page"] {
+  color: #fff9ef;
+}
+
+:root[data-tema="claro"] .pixel-boton--exito:hover:not(:disabled) {
+  background: #194d2d;
+}
+
+:root[data-tema="claro"] .pixel-boton--peligro:hover:not(:disabled) {
+  background: #861925;
+}
+
+:root[data-tema="claro"] .insignia[style],
+:root[data-tema="claro"] .sprite[style] {
+  color: var(--hueso) !important;
+}
+
+:root[data-tema="claro"] .barra__relleno {
+  background-color: #e2b693;
+}
+
+:root[data-tema="claro"] .barra__relleno--exp {
+  background-color: #a3c6e9;
+}
+
+:root[data-tema="claro"] .barra__relleno--preparacion {
+  background-color: #a5cfae;
+}
+
+:root[data-tema="claro"] .barra__relleno--peligro {
+  background-color: #edaaa9;
+}
+
+:root[data-tema="claro"] .barra__relleno--oro {
+  background-color: #e2c675;
+}
+
+.marco__tema {
+  width: 44px;
+  min-height: 44px;
+  padding: 6px;
+}
+
+.marco__menu-acciones {
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .marco__tema-escritorio {
+    display: none;
+  }
+}
+
+
+:root[data-tema="claro"] .insignia {
+  background: color-mix(in srgb, currentColor 10%, var(--ceniza-800));
+}
+
+:root[data-tema="claro"] .pixel-marco--brasa {
+  background: color-mix(in srgb, var(--brasa) 8%, var(--ceniza-800));
+}
+
+:root[data-tema="claro"] .pixel-marco--peligro {
+  background: color-mix(in srgb, var(--sangre) 7%, var(--ceniza-800));
+}
+
+.inventario__item {
+  background: var(--ceniza-900);
+}
+
+.inventario__item[data-equipado="true"] {
+  background: var(--ceniza-600);
+}
+
+:root[data-tema="claro"] .inventario__item {
+  background: color-mix(in srgb, var(--rareza) 14%, var(--ceniza-800));
+  border-top-color: var(--rareza);
+}
+
+:root[data-tema="claro"] .inventario__item[data-equipado="true"] {
+  background: color-mix(in srgb, var(--rareza) 21%, var(--ceniza-800));
 }
