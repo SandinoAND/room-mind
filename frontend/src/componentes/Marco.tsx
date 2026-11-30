@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api/cliente";
-import type { Notificacion } from "../api/tipos";
+import type { Notificacion, Usuario } from "../api/tipos";
 import { useSesion } from "../estado/SesionContexto";
 import { Barra, Boton, Dialogo, Insignia, Sprite } from "./base";
 import { SpriteAvatar } from "./SpriteAvatar";
@@ -24,7 +24,7 @@ const SECCIONES = [
  * secciones y panel de notificaciones.
  */
 export function Marco() {
-  const { usuario, avatar, salir } = useSesion();
+  const { usuario, avatar, salir, setUsuario } = useSesion();
   const navegar = useNavigate();
   const { pathname } = useLocation();
   const botonMenu = useRef<HTMLButtonElement>(null);
@@ -83,6 +83,50 @@ export function Marco() {
     await salir();
     navegar("/");
   };
+
+  const [guardandoTema, setGuardandoTema] = useState(false);
+  const [errorTema, setErrorTema] = useState(false);
+  const temaClaro = usuario?.tema === "CLARO";
+  const accionTema = temaClaro ? "Activar modo oscuro" : "Activar modo claro";
+
+  const cambiarTema = async () => {
+    setGuardandoTema(true);
+    setErrorTema(false);
+    try {
+      const actualizado = await api.put<Usuario>("/usuarios/me/preferencias", {
+        tema: temaClaro ? "OSCURO" : "CLARO",
+      });
+      setUsuario(actualizado);
+    } catch {
+      setErrorTema(true);
+    } finally {
+      setGuardandoTema(false);
+    }
+  };
+
+  const selectorTema = (
+    <button
+      type="button"
+      className="pixel-boton pixel-boton--fantasma pixel-boton--chico marco__tema"
+      aria-label={accionTema}
+      title={accionTema}
+      disabled={guardandoTema}
+      onClick={() => void cambiarTema()}
+    >
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" strokeWidth="2"
+        strokeLinecap="round" strokeLinejoin="round">
+        {temaClaro ? (
+          <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -154,6 +198,7 @@ export function Marco() {
             >
               Avisos{sinLeer > 0 ? ` (${sinLeer})` : ""}
             </Boton>
+            <div className="marco__tema-escritorio">{selectorTema}</div>
             <Boton chico variante="fantasma" onClick={cerrarSesion}>
               Salir
             </Boton>
@@ -179,17 +224,20 @@ export function Marco() {
       >
         <div className="marco__menu-barra">
           <span className="mono-titulo">{seccionActual?.etiqueta}</span>
-          <button
-            ref={botonMenu}
-            type="button"
-            className="pixel-boton pixel-boton--fantasma pixel-boton--chico"
-            aria-expanded={menuAbierto}
-            aria-controls="menu-secciones"
-            onClick={() => setMenuAbierto((abierto) => !abierto)}
-          >
-            <span aria-hidden="true">{menuAbierto ? "×" : "☰"}</span>
-            Menú
-          </button>
+          <div className="fila marco__menu-acciones">
+            {selectorTema}
+            <button
+              ref={botonMenu}
+              type="button"
+              className="pixel-boton pixel-boton--fantasma pixel-boton--chico"
+              aria-expanded={menuAbierto}
+              aria-controls="menu-secciones"
+              onClick={() => setMenuAbierto((abierto) => !abierto)}
+            >
+              <span aria-hidden="true">{menuAbierto ? "×" : "☰"}</span>
+              Menú
+            </button>
+          </div>
         </div>
         <div
           id="menu-secciones"
@@ -226,6 +274,7 @@ export function Marco() {
           width: "100%",
         }}
       >
+        {errorTema && <p role="alert">No se pudo guardar el tema. Inténtalo de nuevo.</p>}
         <Outlet />
       </main>
 

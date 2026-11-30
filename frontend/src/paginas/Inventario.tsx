@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { ErrorApi, api } from "../api/cliente";
 import type { ItemInventario, Logro } from "../api/tipos";
@@ -74,7 +75,7 @@ export function Inventario() {
 
       {error && <Aviso variante="error">{error}</Aviso>}
 
-      <Panel titulo={`Items (${items.length})`}>
+      <Panel titulo={`Ítems (${items.length})`}>
         {items.length === 0 ? (
           <Vacio
             glifo="="
@@ -85,26 +86,26 @@ export function Inventario() {
           <>
             <p className="apagado pequeno">
               Equipa los ítems antes de entrar a una mazmorra: su bono cuenta en
-              la resolucion del enfrentamiento.
+              la resolución del enfrentamiento.
             </p>
             <div className="rejilla rejilla--2">
               {items.map((item) => (
                 <div
                   key={item.id}
+                  className="inventario__item"
+                  data-equipado={item.equipado}
                   style={{
+                    "--rareza": COLOR_RAREZA[item.rareza] ?? "var(--hueso-apagado)",
                     border: `3px solid ${
                       item.equipado
                         ? "var(--brasa)"
                         : (COLOR_RAREZA[item.rareza] ?? "var(--ceniza-500)")
                     }`,
-                    background: item.equipado
-                      ? "var(--ceniza-600)"
-                      : "var(--ceniza-900)",
                     padding: 12,
                     display: "flex",
                     flexDirection: "column",
                     gap: 10,
-                  }}
+                  } as CSSProperties}
                 >
                   <div className="fila" style={{ gap: 12 }}>
                     <Sprite

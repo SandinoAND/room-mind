@@ -3,7 +3,6 @@ import { ErrorApi, api } from "../api/cliente";
 import type {
   ResultadoRevision,
   Sospecha,
-  Tema,
   Usuario,
 } from "../api/tipos";
 import {
@@ -144,8 +143,8 @@ export function Perfil() {
       {pendientes.length > 0 && (
         <Panel titulo="Revisiones pendientes" variante="peligro">
           <p className="apagado">
-            El sistema detecto algo raro en estos registros. No se aplico ningún
-            castigo: revisa y decide tu.
+            El sistema detectó algo raro en estos registros. No se aplicó ningún
+            castigo: revisa y decide tú.
           </p>
           <div className="columna" style={{ gap: 10 }}>
             {pendientes.map((sospecha) => (
@@ -220,24 +219,7 @@ export function Perfil() {
 
         {/* -------------------------- Preferencias ------------------------ */}
         <div className="columna">
-          <Panel titulo="Apariencia y sonido">
-            <div style={{ marginBottom: 16 }}>
-              <span className="campo__etiqueta">Tema</span>
-              <div className="fila" style={{ gap: 8 }}>
-                {(["OSCURO", "CLARO"] as Tema[]).map((tema) => (
-                  <button
-                    key={tema}
-                    className={`pixel-boton pixel-boton--chico${
-                      usuario.tema === tema ? "" : " pixel-boton--fantasma"
-                    }`}
-                    onClick={() => void guardarPreferencias({ tema })}
-                  >
-                    {tema === "OSCURO" ? "Oscuro" : "Claro"}
-                  </button>
-                ))}
-              </div>
-            </div>
-
+          <Panel titulo="Sonido">
             <Interruptor
               etiqueta="Efectos de sonido"
               activo={usuario.sonidoActivo}
