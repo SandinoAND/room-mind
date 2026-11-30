@@ -37,7 +37,7 @@ export function Portada() {
       setError(e.message);
       setCampoError(e.campo);
     } else {
-      setError("Ocurrio un error inesperado. Intentalo de nuevo.");
+      setError("Ocurrió un error inesperado. Inténtalo de nuevo.");
     }
   };
 
@@ -71,7 +71,7 @@ export function Portada() {
           setToken(respuesta.tokenDemostracion);
           setVista("restablecer");
           setMensaje(
-            "Enlace generado. En el prototipo el codigo se muestra aqui mismo en vez de enviarse por correo.",
+            "Enlace generado. En el prototipo el código se muestra aquí mismo en vez de enviarse por correo.",
           );
         }
       } else {
@@ -80,7 +80,7 @@ export function Portada() {
           token,
           password,
         });
-        setMensaje("Tu contrasena quedo actualizada. Ya puedes iniciar sesion.");
+        setMensaje("Tu contraseña quedó actualizada. Ya puedes iniciar sesión.");
         setVista("login");
         setPassword("");
       }
@@ -92,10 +92,10 @@ export function Portada() {
   };
 
   const titulos: Record<Vista, string> = {
-    login: "Vuelve a la montana",
+    login: "Vuelve a la montaña",
     registro: "Llega a la orilla",
     recuperar: "Perdiste el paso",
-    restablecer: "Define una contrasena nueva",
+    restablecer: "Define una contraseña nueva",
   };
 
   return (
@@ -107,16 +107,7 @@ export function Portada() {
         padding: 20,
       }}
     >
-      <div
-        style={{
-          display: "grid",
-          gap: 24,
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-          maxWidth: 940,
-          width: "100%",
-          alignItems: "center",
-        }}
-      >
+      <div className="portada__contenido">
         {/* ------------------------ Presentacion del mundo ------------------- */}
         <div>
           <h1
@@ -132,16 +123,16 @@ export function Portada() {
             MIND
           </h1>
           <p style={{ maxWidth: 420 }}>
-            Antes de la montana habia un mar, y en ese mar flotaba todo lo que
-            el mundo no llego a hacer. Cada promesa roto se hundia y, al tocar
-            el fondo, se volvia ceniza.
+            Antes de la montaña había un mar, y en ese mar flotaba todo lo que
+            el mundo no llegó a hacer. Cada promesa rota se hundía y, al tocar
+            el fondo, se volvía ceniza.
           </p>
           <p style={{ maxWidth: 420 }} className="apagado">
-            Tus metas aqui no son una lista de tareas: son enemigos con nombre y
-            biografia que te esperan al final de un plazo. Preparate, sube, y
-            enfrentalos.
+            Tus metas aquí no son una lista de tareas: son enemigos con nombre y
+            biografía que te esperan al final de un plazo. Prepárate, sube, y
+            enfréntalos.
           </p>
-          <div className="fila" style={{ marginTop: 20, gap: 14 }}>
+          <div className="fila fila--envuelve" style={{ marginTop: 20, gap: 14 }}>
             <SpriteAvatar
               apariencia={{
                 tonoPiel: "medio",
@@ -189,7 +180,7 @@ export function Portada() {
           <form onSubmit={enviar}>
             {vista === "registro" && (
               <Campo
-                etiqueta="Como te llamas"
+                etiqueta="¿Cómo te llamas?"
                 error={campoError === "nombre" ? error : null}
               >
                 <input
@@ -217,9 +208,9 @@ export function Portada() {
 
             {vista === "restablecer" && (
               <Campo
-                etiqueta="Codigo de recuperacion"
+                etiqueta="Código de recuperación"
                 error={campoError === "token" ? error : null}
-                ayuda="Valido por 30 minutos desde que lo solicitaste."
+                ayuda="Válido por 30 minutos desde que lo solicitaste."
               >
                 <input
                   value={token}
@@ -232,13 +223,13 @@ export function Portada() {
             {vista !== "recuperar" && (
               <Campo
                 etiqueta={
-                  vista === "restablecer" ? "Contrasena nueva" : "Contrasena"
+                  vista === "restablecer" ? "Contraseña nueva" : "Contraseña"
                 }
                 error={campoError === "password" ? error : null}
                 ayuda={
                   vista === "login"
                     ? undefined
-                    : "Minimo 8 caracteres. Se guarda cifrada con bcrypt."
+                    : "Mínimo 8 caracteres. Se guarda cifrada con bcrypt."
                 }
               >
                 <input
@@ -255,12 +246,12 @@ export function Portada() {
               {enviando
                 ? "Enviando..."
                 : vista === "login"
-                  ? "Iniciar sesion"
+                  ? "Iniciar sesión"
                   : vista === "registro"
                     ? "Crear mi cuenta"
                     : vista === "recuperar"
                       ? "Enviar enlace"
-                      : "Guardar contrasena"}
+                      : "Guardar contraseña"}
             </Boton>
           </form>
 
@@ -298,7 +289,7 @@ export function Portada() {
                   setVista("recuperar");
                 }}
               >
-                Olvide mi contrasena
+                Olvidé mi contraseña
               </button>
             )}
           </div>

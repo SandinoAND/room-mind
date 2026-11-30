@@ -14,7 +14,7 @@ import {
 
 const ESTADOS: Array<{ valor: EstadoObjetivo | ""; etiqueta: string }> = [
   { valor: "", etiqueta: "Todas" },
-  { valor: "PREPARACION", etiqueta: "En preparacion" },
+  { valor: "PREPARACION", etiqueta: "En preparación" },
   { valor: "MAZMORRA_DISPONIBLE", etiqueta: "Mazmorra abierta" },
   { valor: "SUPERADO", etiqueta: "Superadas" },
   { valor: "FALLIDO", etiqueta: "Fallidas" },
@@ -66,7 +66,7 @@ export function Objetivos() {
       <div className="fila fila--entre fila--envuelve">
         <h1 className="sin-margen">Tus misiones</h1>
         <Link to="/objetivos/nuevo">
-          <Boton>Nueva mision</Boton>
+          <Boton>Nueva misión</Boton>
         </Link>
       </div>
 
@@ -90,7 +90,7 @@ export function Objetivos() {
           </div>
         </div>
         <div>
-          <span className="campo__etiqueta">Categoria</span>
+          <span className="campo__etiqueta">Categoría</span>
           <div className="fila fila--envuelve" style={{ gap: 6 }}>
             <button
               className={`pixel-boton pixel-boton--chico${
@@ -125,7 +125,7 @@ export function Objetivos() {
             detalle="Cambia los filtros o registra una meta nueva para que nazca su enemigo."
             accion={
               <Link to="/objetivos/nuevo">
-                <Boton>Crear mision</Boton>
+                <Boton>Crear misión</Boton>
               </Link>
             }
           />

@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api/cliente";
 import type { Notificacion } from "../api/tipos";
 import { useSesion } from "../estado/SesionContexto";
@@ -10,7 +10,7 @@ import { SpriteAvatar } from "./SpriteAvatar";
 const SECCIONES = [
   { ruta: "/panel", etiqueta: "Panel", glifo: "#" },
   { ruta: "/objetivos", etiqueta: "Misiones", glifo: "X" },
-  { ruta: "/montana", etiqueta: "Montana", glifo: "^" },
+  { ruta: "/montana", etiqueta: "Montaña", glifo: "^" },
   { ruta: "/mapa", etiqueta: "Mapa", glifo: "m" },
   { ruta: "/refugio", etiqueta: "Refugio", glifo: "B" },
   { ruta: "/inventario", etiqueta: "Inventario", glifo: "=" },
@@ -26,17 +26,27 @@ const SECCIONES = [
 export function Marco() {
   const { usuario, avatar, salir } = useSesion();
   const navegar = useNavigate();
+  const { pathname } = useLocation();
+  const botonMenu = useRef<HTMLButtonElement>(null);
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const seccionActual = SECCIONES.find(({ ruta }) =>
+    pathname === ruta || pathname.startsWith(`${ruta}/`)
+  );
   const [notificaciones, setNotificaciones] = useState<Notificacion[]>([]);
   const [verNotificaciones, setVerNotificaciones] = useState(false);
 
+  const revisionAvisos = useRef(0);
+  const [guardandoAvisos, setGuardandoAvisos] = useState(false);
+  const [errorAvisos, setErrorAvisos] = useState(false);
   const sinLeer = notificaciones.filter((n) => !n.leida).length;
 
   useEffect(() => {
     let activo = true;
     const cargar = async () => {
       try {
+        const revision = revisionAvisos.current;
         const datos = await api.get<Notificacion[]>("/notificaciones");
-        if (activo) {
+        if (activo && revision === revisionAvisos.current) {
           setNotificaciones(datos);
         }
       } catch {
@@ -51,12 +61,21 @@ export function Marco() {
     };
   }, []);
 
-  const marcarTodas = async () => {
+  const marcarLeidas = async (id?: number) => {
+    setGuardandoAvisos(true);
+    setErrorAvisos(false);
     try {
-      await api.patch("/notificaciones/leidas");
-      setNotificaciones((previas) => previas.map((n) => ({ ...n, leida: true })));
+      await api.patch(id === undefined ? "/notificaciones/leidas" : `/notificaciones/${id}/leida`);
+      revisionAvisos.current += 1;
+      setNotificaciones((previas) =>
+        previas.map((aviso) =>
+          id === undefined || aviso.id === id ? { ...aviso, leida: true } : aviso
+        )
+      );
     } catch {
-      // Si falla, el usuario puede reintentar.
+      setErrorAvisos(true);
+    } finally {
+      setGuardandoAvisos(false);
     }
   };
 
@@ -69,13 +88,11 @@ export function Marco() {
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       {/* ------------------------------ Cabecera ------------------------------ */}
       <header
+        className="marco__cabecera"
         style={{
           borderBottom: "4px solid var(--ceniza-500)",
           background: "var(--ceniza-800)",
           padding: "12px 16px",
-          position: "sticky",
-          top: 0,
-          zIndex: 500,
           boxShadow: "0 4px 0 0 rgba(0,0,0,0.4)",
         }}
       >
@@ -99,12 +116,12 @@ export function Marco() {
           </Link>
 
           {avatar && (
-            <div className="fila" style={{ gap: 10, minWidth: 240, flex: 1 }}>
+            <div className="fila marco__avatar">
               <SpriteAvatar
                 apariencia={avatar}
                 tamano={44}
               />
-              <div style={{ flex: 1, minWidth: 160 }}>
+              <div style={{ flex: 1 }}>
                 <div
                   className="fila fila--entre"
                   style={{ fontSize: 16, marginBottom: 3 }}
@@ -123,7 +140,7 @@ export function Marco() {
             </div>
           )}
 
-          <div className="fila" style={{ gap: 8 }}>
+          <div className="fila fila--envuelve" style={{ gap: 8 }}>
             {usuario?.penalizado && (
               <Insignia variante="sangre">
                 Penalizado {usuario.tareasParaRedencion}
@@ -146,39 +163,51 @@ export function Marco() {
 
       {/* -------------------------------- Menu -------------------------------- */}
       <nav
+        aria-label="Navegación principal"
+        className="marco__navegacion"
+        onKeyDown={(evento) => {
+          if (evento.key === "Escape" && menuAbierto) {
+            setMenuAbierto(false);
+            botonMenu.current?.focus();
+          }
+        }}
         style={{
           background: "var(--ceniza-700)",
           borderBottom: "4px solid var(--ceniza-600)",
           padding: "8px 16px",
         }}
       >
+        <div className="marco__menu-barra">
+          <span className="mono-titulo">{seccionActual?.etiqueta}</span>
+          <button
+            ref={botonMenu}
+            type="button"
+            className="pixel-boton pixel-boton--fantasma pixel-boton--chico"
+            aria-expanded={menuAbierto}
+            aria-controls="menu-secciones"
+            onClick={() => setMenuAbierto((abierto) => !abierto)}
+          >
+            <span aria-hidden="true">{menuAbierto ? "×" : "☰"}</span>
+            Menú
+          </button>
+        </div>
         <div
-          style={{
-            maxWidth: 1180,
-            margin: "0 auto",
-            display: "flex",
-            gap: 6,
-            flexWrap: "wrap",
-          }}
+          id="menu-secciones"
+          className={menuAbierto ? "marco__menu marco__menu--abierto" : "marco__menu"}
         >
           {SECCIONES.map((seccion) => (
             <NavLink
               key={seccion.ruta}
               to={seccion.ruta}
-              style={({ isActive }) => ({
-                fontFamily: "var(--fuente-titulo)",
-                fontSize: 9,
-                textTransform: "uppercase",
-                padding: "9px 11px",
-                border: "3px solid",
-                borderColor: isActive ? "var(--brasa)" : "var(--ceniza-500)",
-                background: isActive ? "var(--brasa-oscura)" : "var(--ceniza-800)",
-                color: isActive ? "var(--hueso)" : "var(--hueso-apagado)",
-                borderBottom: "3px solid",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-              })}
+              className="marco__enlace"
+              onClick={(evento) => {
+                if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+                if (menuAbierto && botonMenu.current?.getClientRects().length) {
+                  botonMenu.current.focus({ preventScroll: true });
+                }
+                setMenuAbierto(false);
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
             >
               <span aria-hidden>{seccion.glifo}</span>
               {seccion.etiqueta}
@@ -209,43 +238,62 @@ export function Marco() {
         }}
       >
         <span className="apagado pequeno">
-          Room Mind - prototipo academico - Equipo Dinamita
+          Room Mind - prototipo académico - Equipo Dinamita
         </span>
       </footer>
 
       {/* -------------------------- Notificaciones --------------------------- */}
       {verNotificaciones && (
         <Dialogo
-          titulo="Avisos de la montana"
+          titulo="Avisos de la montaña"
           onCerrar={() => setVerNotificaciones(false)}
         >
           {notificaciones.length === 0 ? (
             <p className="apagado">
-              Todavia no hay avisos. Cuando cumplas tareas, suban tus niveles o
-              se abra una mazmorra, apareceran aqui.
+              Todavía no hay avisos. Cuando cumplas tareas, suban tus niveles o
+              se abra una mazmorra, aparecerán aquí.
             </p>
           ) : (
             <>
+              {errorAvisos && (
+                <p role="alert" style={{ color: "var(--sangre)" }}>
+                  No se pudo guardar la lectura. Inténtalo de nuevo.
+                </p>
+              )}
               {sinLeer > 0 && (
                 <div style={{ marginBottom: 12 }}>
-                  <Boton chico variante="fantasma" onClick={marcarTodas}>
-                    Marcar todas como leidas
+                  <Boton
+                    chico
+                    variante="fantasma"
+                    deshabilitado={guardandoAvisos}
+                    onClick={() => void marcarLeidas()}
+                  >
+                    Marcar todas como leídas
                   </Boton>
                 </div>
               )}
               <div
                 className="columna"
-                style={{ maxHeight: 420, overflowY: "auto", gap: 10 }}
+                style={{ maxHeight: "min(420px, 55dvh)", overflowY: "auto", gap: 12, paddingRight: 4 }}
               >
                 {notificaciones.map((aviso) => (
-                  <div
+                  <button
+                    type="button"
                     key={aviso.id}
+                    disabled={aviso.leida || guardandoAvisos}
+                    onClick={() => void marcarLeidas(aviso.id)}
                     className="fila"
                     style={{
+                      textAlign: "left",
+                      font: "inherit",
+                      color: "var(--hueso)",
+                      cursor: aviso.leida || guardandoAvisos ? "default" : "pointer",
+                      minHeight: 44,
+                      flexShrink: 0,
                       alignItems: "flex-start",
                       gap: 10,
-                      border: "3px solid var(--ceniza-500)",
-                      padding: 10,
+                      border: `3px solid var(--${aviso.leida ? "ceniza-500" : "brasa-oscura"})`,
+                      padding: 12,
                       background: aviso.leida
                         ? "var(--ceniza-800)"
                         : "var(--ceniza-700)",
@@ -253,16 +301,19 @@ export function Marco() {
                     }}
                   >
                     <Sprite glifo={aviso.icono} tamano="chico" />
-                    <div style={{ flex: 1 }}>
-                      <div className="mono-titulo" style={{ fontSize: 9 }}>
+                    <span style={{ flex: 1, display: "grid", gap: 6 }}>
+                      <span className="mono-titulo" style={{ fontSize: 9 }}>
                         {aviso.titulo}
-                      </div>
-                      <div className="pequeno">{aviso.mensaje}</div>
-                      <div className="apagado pequeno">
-                        {new Date(aviso.fecha).toLocaleString("es-CO")}
-                      </div>
-                    </div>
-                  </div>
+                      </span>
+                      <span className="pequeno">{aviso.mensaje}</span>
+                      {!aviso.leida && (
+                        <span className="apagado pequeno">Marcar como leído</span>
+                      )}
+                      <span className="apagado pequeno">
+                        {new Date(aviso.fecha).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })}
+                      </span>
+                    </span>
+                  </button>
                 ))}
               </div>
             </>

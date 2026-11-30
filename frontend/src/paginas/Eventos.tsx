@@ -14,7 +14,7 @@ import { useSesion } from "../estado/SesionContexto";
 
 const ETIQUETA_EFECTO: Record<string, string> = {
   BONO_EXPERIENCIA: "Experiencia extra",
-  ENTREGA_ITEM: "Entrega un item",
+  ENTREGA_ITEM: "Entrega un ítem",
   RETO_TEMPORAL: "Reto temporal",
 };
 
@@ -108,15 +108,15 @@ export function Eventos() {
             </Boton>
           </div>
           <p className="apagado pequeno" style={{ marginTop: 10 }}>
-            Rechazar un evento nunca aplica penalizacion.
+            Rechazar un evento nunca aplica penalización.
           </p>
         </Panel>
       ) : (
         <Panel titulo="Nada fuera de lo normal">
           <p className="apagado sin-margen">
             Por ahora la ladera esta tranquila. Los eventos aparecen solos
-            mientras avanzas en la preparacion de un objetivo, con una frecuencia
-            maxima controlada para que no se vuelvan rutina.
+            mientras avanzas en la preparación de un objetivo, con una frecuencia
+            máxima controlada para que no se vuelvan rutina.
           </p>
         </Panel>
       )}
@@ -125,8 +125,8 @@ export function Eventos() {
         {historial.length === 0 ? (
           <Vacio
             glifo="?"
-            titulo="Todavia no te ha pasado nada"
-            detalle="Cuando un evento aparezca y respondas, quedara registrado aqui con su resultado."
+            titulo="Todavía no te ha pasado nada"
+            detalle="Cuando un evento aparezca y respondas, quedara registrado aquí con su resultado."
           />
         ) : (
           <div className="columna" style={{ gap: 10 }}>

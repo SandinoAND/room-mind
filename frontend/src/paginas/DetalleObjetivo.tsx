@@ -62,7 +62,7 @@ export function DetalleObjetivo() {
       setDescripcion(datos.descripcion);
       setFechaLimite(datos.fechaLimite);
     } catch (e) {
-      setError(e instanceof ErrorApi ? e.message : "No se pudo cargar la mision");
+      setError(e instanceof ErrorApi ? e.message : "No se pudo cargar la misión");
     }
   }, [id]);
 
@@ -166,7 +166,7 @@ export function DetalleObjetivo() {
               </Insignia>
             </div>
             <h1 className="sin-margen">{detalle.titulo}</h1>
-            <p className="apagado">{detalle.descripcion || "Sin descripcion."}</p>
+            <p className="apagado">{detalle.descripcion || "Sin descripción."}</p>
           </div>
 
           <div className="columna" style={{ gap: 8 }}>
@@ -223,7 +223,7 @@ export function DetalleObjetivo() {
         </Panel>
 
         {/* -------------------------- Preparacion ------------------------ */}
-        <Panel titulo="Nivel de preparacion">
+        <Panel titulo="Nivel de preparación">
           <Barra
             valor={preparacion.nivelPreparacion}
             variante="preparacion"
@@ -244,7 +244,7 @@ export function DetalleObjetivo() {
               valor={`${preparacion.dificultadEstimada}/100`}
             />
             <Dato
-              etiqueta="Dias restantes"
+              etiqueta="Días restantes"
               valor={
                 preparacion.diasRestantes >= 0
                   ? `${preparacion.diasRestantes}`
@@ -371,18 +371,18 @@ export function DetalleObjetivo() {
       )}
 
       {editando && (
-        <Dialogo titulo="Editar la mision" onCerrar={() => setEditando(false)}>
+        <Dialogo titulo="Editar la misión" onCerrar={() => setEditando(false)}>
           <Campo etiqueta="Titulo">
             <input value={titulo} onChange={(e) => setTitulo(e.target.value)} />
           </Campo>
-          <Campo etiqueta="Descripcion">
+          <Campo etiqueta="Descripción">
             <textarea
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
             />
           </Campo>
           <Campo
-            etiqueta="Fecha limite"
+            etiqueta="Fecha límite"
             ayuda="El progreso ya registrado no se altera al editar."
           >
             <input
@@ -398,13 +398,13 @@ export function DetalleObjetivo() {
 
       {confirmarBorrado && (
         <Dialogo
-          titulo="Eliminar la mision"
+          titulo="Eliminar la misión"
           variante="peligro"
           onCerrar={() => setConfirmarBorrado(false)}
         >
           <p>
             Vas a eliminar <strong>{detalle.titulo}</strong>. No se otorgan
-            recompensas y no se afectan tus estadisticas de progreso.
+            recompensas y no se afectan tus estadísticas de progreso.
           </p>
           <div className="fila" style={{ gap: 10 }}>
             <Boton variante="peligro" onClick={eliminar}>
@@ -423,11 +423,11 @@ export function DetalleObjetivo() {
           onCerrar={() => setReintentando(false)}
         >
           <p>
-            Se abrira un nuevo ciclo de preparacion. Se conserva el registro de
+            Se abrira un nuevo ciclo de preparación. Se conserva el registro de
             tus intentos anteriores y las tareas que ya habias cumplido; las
             perdidas vuelven a estar pendientes.
           </p>
-          <Campo etiqueta="Nueva fecha limite">
+          <Campo etiqueta="Nueva fecha límite">
             <input
               type="date"
               value={nuevoPlazo}

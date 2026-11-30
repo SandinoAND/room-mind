@@ -192,8 +192,8 @@ export function Progreso() {
         {lineaTiempo.length === 0 ? (
           <Vacio
             glifo="%"
-            titulo="Tu historia todavia no empieza"
-            detalle="Aqui apareceran tus misiones registradas, tus victorias, tus derrotas y tus logros en orden cronologico."
+            titulo="Tu historia todavía no empieza"
+            detalle="Aquí aparecerán tus misiones registradas, tus victorias, tus derrotas y tus logros en orden cronologico."
           />
         ) : (
           <div className="columna" style={{ gap: 0 }}>
@@ -241,7 +241,7 @@ export function Progreso() {
 
       {/* ---------------------- Evolucion del avatar ---------------------- */}
       {historial.length > 0 && (
-        <Panel titulo="Evolucion de tu avatar">
+        <Panel titulo="Evolución de tu avatar">
           <div className="columna" style={{ gap: 10 }}>
             {historial.map((hito) => (
               <div

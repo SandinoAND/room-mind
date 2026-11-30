@@ -95,7 +95,7 @@ export function PanelPrincipal() {
     <div className="columna" style={{ gap: 20 }}>
       {/* --------------------------- Avisos urgentes ----------------------- */}
       {sospechas.length > 0 && (
-        <Panel titulo="Revision pendiente" variante="peligro">
+        <Panel titulo="Revisión pendiente" variante="peligro">
           {sospechas.map((sospecha) => (
             <div key={sospecha.id} style={{ marginBottom: 12 }}>
               <p className="sin-margen">
@@ -130,7 +130,7 @@ export function PanelPrincipal() {
                 <div>
                   <div className="mono-titulo">{objetivo.enemigoNombre}</div>
                   <div className="apagado pequeno">
-                    {objetivo.ambienteMazmorra} - preparacion{" "}
+                    {objetivo.ambienteMazmorra} - preparación{" "}
                     {objetivo.nivelPreparacion}/100
                   </div>
                 </div>
@@ -148,17 +148,16 @@ export function PanelPrincipal() {
 
       {/* ------------------------------ Cabecera --------------------------- */}
       <div
+        className="rejilla rejilla--2"
         style={{
-          display: "grid",
           gap: 20,
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
           alignItems: "start",
         }}
       >
         <Panel titulo="Tu personaje">
-          <div className="fila" style={{ gap: 16, alignItems: "flex-start" }}>
+          <div className="fila fila--envuelve" style={{ gap: 16, alignItems: "flex-start" }}>
             <RetratoAvatar apariencia={avatar} tamano={120} animado />
-            <div style={{ flex: 1, minWidth: 150 }}>
+            <div style={{ flex: 1, minWidth: "min(100%, 150px)" }}>
               <h3 className="sin-margen">{avatar.nombre}</h3>
               <div
                 className="mono-titulo"
@@ -211,7 +210,7 @@ export function PanelPrincipal() {
           <div style={{ marginTop: 14 }}>
             <Link to="/progreso">
               <Boton chico variante="fantasma">
-                Ver estadisticas completas
+                Ver estadísticas completas
               </Boton>
             </Link>
           </div>
@@ -224,7 +223,7 @@ export function PanelPrincipal() {
           <Vacio
             glifo="-"
             titulo="No hay tareas pendientes para hoy"
-            detalle="O ya cumpliste todo lo del periodo, o todavia no tienes un objetivo en preparacion."
+            detalle="O ya cumpliste todo lo del periodo, o todavía no tienes un objetivo en preparación."
             accion={
               <Link to="/objetivos/nuevo">
                 <Boton>Registrar un objetivo</Boton>
@@ -244,7 +243,7 @@ export function PanelPrincipal() {
                   padding: 12,
                 }}
               >
-                <div className="fila" style={{ gap: 12, flex: 1, minWidth: 220 }}>
+                <div className="fila" style={{ gap: 12, flex: 1, minWidth: "min(100%, 220px)" }}>
                   <Sprite glifo="o" tamano="chico" color="var(--musgo)" />
                   <div>
                     <div>{tarea.titulo}</div>
@@ -269,11 +268,11 @@ export function PanelPrincipal() {
         {datos.objetivosActivos.length === 0 ? (
           <Vacio
             glifo="X"
-            titulo="Ningun enemigo te espera"
-            detalle="Convierte tu primera meta en una mision: el sistema le pondra nombre, biografia y una mazmorra."
+            titulo="Ningún enemigo te espera"
+            detalle="Convierte tu primera meta en una misión: el sistema le pondra nombre, biografía y una mazmorra."
             accion={
               <Link to="/objetivos/nuevo">
-                <Boton>Crear mi primera mision</Boton>
+                <Boton>Crear mi primera misión</Boton>
               </Link>
             }
           />
@@ -355,7 +354,7 @@ export function PanelPrincipal() {
                   opacity: logro.desbloqueado ? 1 : 0.4,
                   border: "3px solid var(--ceniza-500)",
                   padding: 8,
-                  minWidth: 220,
+                  minWidth: "min(100%, 220px)",
                 }}
               >
                 <Sprite
@@ -417,7 +416,7 @@ export function PanelPrincipal() {
             </div>
           )}
           <p className="apagado pequeno" style={{ marginTop: 10 }}>
-            Rechazar un evento nunca aplica penalizacion.
+            Rechazar un evento nunca aplica penalización.
           </p>
         </Dialogo>
       )}

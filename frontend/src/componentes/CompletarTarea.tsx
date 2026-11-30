@@ -82,12 +82,12 @@ export function CompletarTarea({
             <Aviso variante="exito">
               Subiste al nivel {entrega.nivelNuevo}.
               {entrega.evoluciono &&
-                " Tu avatar cambio de apariencia: alcanzaste una nueva etapa de evolucion."}
+                " Tu avatar cambio de apariencia: alcanzaste una nueva etapa de evolución."}
             </Aviso>
           )}
           {entrega.itemsEntregados.length > 0 && (
             <div className="fila fila--entre">
-              <span className="mono-titulo">Items</span>
+              <span className="mono-titulo">Ítems</span>
               <span style={{ color: "var(--musgo)" }}>
                 {entrega.itemsEntregados.join(", ")}
               </span>
@@ -99,7 +99,7 @@ export function CompletarTarea({
             </Aviso>
           )}
           <div className="fila fila--entre">
-            <span className="mono-titulo">Preparacion</span>
+            <span className="mono-titulo">Preparación</span>
             <span>{resultado.nivelPreparacion}/100</span>
           </div>
           {resultado.penalizacionLevantada && (
@@ -111,7 +111,7 @@ export function CompletarTarea({
           {resultado.avisoSospecha && (
             <Aviso variante="error">
               <strong>Revisa tu registro.</strong> {resultado.avisoSospecha} No
-              se aplico ningun castigo todavia: puedes confirmar o corregir el
+              se aplico ningún castigo todavía: puedes confirmar o corregir el
               registro desde tu perfil.
             </Aviso>
           )}
@@ -149,7 +149,7 @@ export function CompletarTarea({
 
           {!requisitos.dentroDePeriodo && (
             <Aviso variante="error">
-              Esta tarea esta fuera de su periodo valido, asi que no otorga
+              Esta tarea esta fuera de su periodo válido, así que no otorga
               recompensa. Su periodo fue del {tarea.periodoInicio} al{" "}
               {tarea.periodoFin}.
             </Aviso>
@@ -186,7 +186,7 @@ export function CompletarTarea({
               {enviando ? "Registrando..." : "Confirmo que la cumpli"}
             </Boton>
             <Boton variante="fantasma" onClick={onCerrar}>
-              Todavia no
+              Todavía no
             </Boton>
           </div>
         </>

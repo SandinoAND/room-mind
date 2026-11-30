@@ -163,7 +163,7 @@ export function NuevoObjetivo() {
         setError(e.message);
         setCampoError(e.campo);
       } else {
-        setError("No se pudo crear la mision");
+        setError("No se pudo crear la misión");
       }
       setPaso(1);
     } finally {
@@ -178,9 +178,9 @@ export function NuevoObjetivo() {
     <div className="columna" style={{ gap: 18 }}>
       <h1 className="sin-margen">Convertir una meta en enemigo</h1>
       <p className="apagado" style={{ maxWidth: 680 }}>
-        Describe tu objetivo, elige su categoria y desglosalo en tareas. El
+        Describe tu objetivo, elige su categoría y desglosalo en tareas. El
         sistema calculara la dificultad, generara el enemigo y abrira su
-        mazmorra el dia de la fecha limite.
+        mazmorra el día de la fecha límite.
       </p>
 
       {error && <Aviso variante="error">{error}</Aviso>}
@@ -220,7 +220,7 @@ export function NuevoObjetivo() {
 
           <div style={{ marginBottom: 16 }}>
             <span className="campo__etiqueta">
-              Categoria (obligatoria)
+              Categoría (obligatoria)
             </span>
             <div className="rejilla rejilla--2" style={{ gap: 10 }}>
               {categorias.map((opcion) => (
@@ -267,7 +267,7 @@ export function NuevoObjetivo() {
 
           {categoriaElegida && (
             <Aviso variante="info">
-              Tu mazmorra sera <strong>{categoriaElegida.ambienteMazmorra}</strong>
+              Tu mazmorra será <strong>{categoriaElegida.ambienteMazmorra}</strong>
               {categoriaElegida.requiereEvidencia
                 ? ". Esta categoria exige una nota de evidencia al marcar cada tarea."
                 : "."}
@@ -275,9 +275,9 @@ export function NuevoObjetivo() {
           )}
 
           <Campo
-            etiqueta="Fecha limite"
+            etiqueta="Fecha límite"
             error={campoError === "fechaLimite" ? error : null}
-            ayuda="Debe ser posterior a hoy. Ese dia se abre la mazmorra."
+            ayuda="Debe ser posterior a hoy. Ese día se abre la mazmorra."
           >
             <input
               type="date"
@@ -300,9 +300,9 @@ export function NuevoObjetivo() {
       {paso === 2 && (
         <>
           {sugerencias.length > 0 && (
-            <Panel titulo="Tareas sugeridas para esta categoria">
+            <Panel titulo="Tareas sugeridas para esta categoría">
               <p className="apagado pequeno">
-                Puedes aceptarlas tal cual, cambiarles la periodicidad despues o
+                Puedes aceptarlas tal cual, cambiarles la periodicidad después o
                 descartarlas.
               </p>
               <div className="columna" style={{ gap: 8 }}>
@@ -378,7 +378,7 @@ export function NuevoObjetivo() {
           <Panel titulo={`Plan de tareas (${tareas.length})`} variante="brasa">
             {tareas.length === 0 ? (
               <p className="apagado">
-                Todavia no hay tareas. Debes desglosar el objetivo en al menos
+                Todavía no hay tareas. Debes desglosar el objetivo en al menos
                 una para poder crearlo.
               </p>
             ) : (
@@ -437,14 +437,14 @@ export function NuevoObjetivo() {
 
       {/* ------------------------------ Paso 3 ---------------------------- */}
       {paso === 3 && (
-        <Panel titulo="Confirmar la mision" variante="brasa">
+        <Panel titulo="Confirmar la misión" variante="brasa">
           <h3>{titulo}</h3>
-          <p className="apagado">{descripcion || "Sin descripcion."}</p>
+          <p className="apagado">{descripcion || "Sin descripción."}</p>
 
           <div className="rejilla rejilla--2" style={{ gap: 12, margin: "16px 0" }}>
-            <Dato etiqueta="Categoria" valor={categoriaElegida?.nombre ?? categoria} />
+            <Dato etiqueta="Categoría" valor={categoriaElegida?.nombre ?? categoria} />
             <Dato etiqueta="Mazmorra" valor={categoriaElegida?.ambienteMazmorra ?? "-"} />
-            <Dato etiqueta="Fecha limite" valor={fechaLimite} />
+            <Dato etiqueta="Fecha límite" valor={fechaLimite} />
             <Dato etiqueta="Tareas del plan" valor={`${tareas.length}`} />
           </div>
 
@@ -471,9 +471,9 @@ export function NuevoObjetivo() {
           )}
 
           <Aviso variante="alerta">
-            Al crear la mision, cada tarea se desplegara en periodos concretos
-            hasta la fecha limite. Dejar vencer un periodo reduce tu nivel de
-            preparacion.
+            Al crear la misión, cada tarea se desplegara en periodos concretos
+            hasta la fecha límite. Dejar vencer un periodo reduce tu nivel de
+            preparación.
           </Aviso>
 
           <div className="fila" style={{ gap: 10 }}>
