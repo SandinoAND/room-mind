@@ -1,0 +1,93 @@
+# ---------------------------------------------------------------------------
+# Room Mind - configuracion del backend
+#
+# Perfil por defecto: H2 en archivo, para que la API arranque sin instalar
+# nada. Los perfiles "postgres" y "mysql" apuntan a una base real.
+#
+#   mvn spring-boot:run                                  -> H2 (desarrollo)
+#   mvn spring-boot:run -Dspring-boot.run.profiles=postgres
+#   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+# ---------------------------------------------------------------------------
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+spring:
+  application:
+    name: roommind-backend
+
+  datasource:
+    url: jdbc:h2:file:./datos/roommind;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: roommind
+    password: roommind
+
+  h2:
+    console:
+      # Consola web de la base en http://localhost:8080/h2
+      enabled: true
+      path: /h2
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+
+roommind:
+  jwt:
+    # En produccion esta clave debe venir de una variable de entorno.
+    secreto: ${ROOMMIND_JWT_SECRETO:cambia-esta-clave-en-produccion-room-mind-2026-montana-sagrada}
+    duracion-segundos: 86400
+
+logging:
+  level:
+    root: INFO
+    com.roommind: INFO
+
+---
+# --------------------------- PostgreSQL ------------------------------------
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${ROOMMIND_DB_URL:jdbc:postgresql://localhost:5432/roommind}
+    driver-class-name: org.postgresql.Driver
+    username: ${ROOMMIND_DB_USER:postgres}
+    password: ${ROOMMIND_DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  h2:
+    console:
+      enabled: false
+
+---
+# ----------------------------- MySQL ---------------------------------------
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: ${ROOMMIND_DB_URL:jdbc:mysql://localhost:3306/roommind?createDatabaseIfNotExist=true&serverTimezone=America/Bogota}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${ROOMMIND_DB_USER:root}
+    password: ${ROOMMIND_DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+  h2:
+    console:
+      enabled: false

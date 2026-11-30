@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Room Mind - sistema de diseno pixel art
+   --------------------------------------------------------------------------
+   El mundo de Room Mind nace del mar de las cenizas: de ahi vienen los grises
+   fríos del fondo y el naranja de brasa de los acentos. Todo se dibuja con
+   bordes duros, sombras sin difuminar y tipografia de pixel, para que la
+   interfaz se sienta como un videojuego de 8 bits y no como un formulario.
+   ========================================================================== */
+
+@import "@fontsource/press-start-2p/index.css";
+@import "@fontsource/vt323/index.css";
+
+:root {
+  /* --- Paleta: el mar de las cenizas --- */
+  --ceniza-900: #0b0d14;
+  --ceniza-800: #11141f;
+  --ceniza-700: #181d2c;
+  --ceniza-600: #212838;
+  --ceniza-500: #2d3548;
+  --ceniza-400: #414c66;
+  --ceniza-300: #6b7795;
+
+  --hueso: #e8e3d3;
+  --hueso-apagado: #a9a594;
+
+  /* --- Acentos --- */
+  --brasa: #f0883e;
+  --brasa-clara: #ffb066;
+  --brasa-oscura: #b35c1f;
+  --sangre: #f85149;
+  --musgo: #7ee787;
+  --oro: #e3b341;
+  --cielo: #58a6ff;
+  --violeta: #bc8cff;
+
+  /* --- Medidas --- */
+  --px: 4px;
+  --borde: 4px;
+  --radio: 0;
+
+  /* --- Tipografia --- */
+  --fuente-titulo: "Press Start 2P", monospace;
+  --fuente-cuerpo: "VT323", "Courier New", monospace;
+}
+
+/* Tema claro: el mismo mundo visto a plena luz */
+:root[data-tema="claro"] {
+  --ceniza-900: #ded8c6;
+  --ceniza-800: #e8e3d3;
+  --ceniza-700: #f1ece0;
+  --ceniza-600: #ffffff;
+  --ceniza-500: #cfc8b4;
+  --ceniza-400: #9c9686;
+  --ceniza-300: #6b6558;
+  --hueso: #1c1a15;
+  --hueso-apagado: #4a463c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--ceniza-900);
+  color: var(--hueso);
+  font-family: var(--fuente-cuerpo);
+  font-size: 20px;
+  line-height: 1.45;
+  /* Textura de ceniza: dos capas de puntos que simulan grano de pixel */
+  background-image:
+    radial-gradient(var(--ceniza-700) 1px, transparent 1px),
+    radial-gradient(var(--ceniza-800) 1px, transparent 1px);
+  background-size: 16px 16px, 24px 24px;
+  background-position: 0 0, 8px 8px;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  text-rendering: geometricPrecision;
+}
+
+/* Capa de lineas de barrido tipo monitor viejo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.16) 0px,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
+
+:root[data-tema="claro"] body::after {
+  opacity: 0.18;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  font-size: 20px;
+}
+h2 {
+  font-size: 15px;
+}
+h3 {
+  font-size: 12px;
+}
+h4 {
+  font-size: 10px;
+  color: var(--hueso-apagado);
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0 0 10px;
+}
+
+a {
+  color: var(--brasa-clara);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+a:hover {
+  border-bottom-color: var(--brasa);
+}
+
+/* ==========================================================================
+   Marco pixelado: el borde escalonado que usa toda la interfaz.
+   Se consigue con cuatro sombras duras en vez de border-radius.
+   ========================================================================== */
+
+.pixel-marco {
+  position: relative;
+  background: var(--ceniza-800);
+  border: var(--borde) solid var(--ceniza-500);
+  box-shadow:
+    0 0 0 var(--borde) var(--ceniza-900),
+    8px 8px 0 0 rgba(0, 0, 0, 0.45);
+  padding: 18px;
+}
+
+.pixel-marco--brasa {
+  border-color: var(--brasa-oscura);
+  box-shadow:
+    0 0 0 var(--borde) var(--ceniza-900),
+    8px 8px 0 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(240, 136, 62, 0.25);
+}
+
+.pixel-marco--peligro {
+  border-color: var(--sangre);
+}
+
+.pixel-marco--plano {
+  box-shadow: 0 0 0 var(--borde) var(--ceniza-900);
+}
+
+.pixel-marco__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--brasa-clara);
+  margin: -6px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pixel-marco__titulo::after {
+  content: "";
+  flex: 1;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ceniza-500) 0 4px,
+    transparent 4px 8px
+  );
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+
+.pixel-boton {
+  font-family: var(--fuente-titulo);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ceniza-900);
+  background: var(--brasa);
+  border: var(--borde) solid var(--ceniza-900);
+  padding: 12px 16px;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 0 var(--brasa-oscura);
+  transition: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pixel-boton:hover:not(:disabled) {
+  background: var(--brasa-clara);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--brasa-oscura);
+}
+
+.pixel-boton:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 0 var(--brasa-oscura);
+}
+
+.pixel-boton:disabled {
+  background: var(--ceniza-500);
+  color: var(--ceniza-300);
+  box-shadow: 5px 5px 0 0 var(--ceniza-700);
+  cursor: not-allowed;
+}
+
+.pixel-boton--fantasma {
+  background: transparent;
+  color: var(--hueso);
+  border-color: var(--ceniza-400);
+  box-shadow: 5px 5px 0 0 var(--ceniza-700);
+}
+
+.pixel-boton--fantasma:hover:not(:disabled) {
+  background: var(--ceniza-600);
+  color: var(--hueso);
+}
+
+.pixel-boton--peligro {
+  background: var(--sangre);
+  color: var(--hueso);
+  box-shadow: 5px 5px 0 0 #8b1f1a;
+}
+
+.pixel-boton--peligro:hover:not(:disabled) {
+  background: #ff6a62;
+}
+
+.pixel-boton--exito {
+  background: var(--musgo);
+  box-shadow: 5px 5px 0 0 #3f7a45;
+}
+
+.pixel-boton--exito:hover:not(:disabled) {
+  background: #a5f5ac;
+}
+
+.pixel-boton--bloque {
+  width: 100%;
+}
+
+.pixel-boton--chico {
+  font-size: 8px;
+  padding: 8px 10px;
+  box-shadow: 3px 3px 0 0 var(--brasa-oscura);
+}
+
+/* ==========================================================================
+   Formularios
+   ========================================================================== */
+
+.campo {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.campo__etiqueta {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--hueso-apagado);
+  margin-bottom: 8px;
+}
+
+.campo__control,
+input:not([type]),
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font-family: var(--fuente-cuerpo);
+  font-size: 20px;
+  color: var(--hueso);
+  background: var(--ceniza-900);
+  border: var(--borde) solid var(--ceniza-500);
+  padding: 10px 12px;
+  outline: none;
+}
+
+.campo__control:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brasa);
+  box-shadow: inset 0 0 0 2px rgba(240, 136, 62, 0.25);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.campo__error {
+  display: block;
+  color: var(--sangre);
+  font-size: 18px;
+  margin-top: 6px;
+}
+
+.campo__ayuda {
+  display: block;
+  color: var(--hueso-apagado);
+  font-size: 17px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Barras de progreso y experiencia
+   ========================================================================== */
+
+.barra {
+  height: 20px;
+  background: var(--ceniza-900);
+  border: var(--borde) solid var(--ceniza-500);
+  position: relative;
+  overflow: hidden;
+}
+
+.barra__relleno {
+  height: 100%;
+  background: var(--brasa);
+  /* Segmentos para que el avance se lea en bloques, no en degradado */
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.25) 0 2px,
+    transparent 2px 10px
+  );
+  transition: width 0.35s steps(8, end);
+}
+
+.barra__relleno--exp {
+  background-color: var(--cielo);
+}
+.barra__relleno--preparacion {
+  background-color: var(--musgo);
+}
+.barra__relleno--peligro {
+  background-color: var(--sangre);
+}
+.barra__relleno--oro {
+  background-color: var(--oro);
+}
+
+.barra__texto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-titulo);
+  font-size: 8px;
+  /* Legible tanto sobre el relleno como sobre el hueco de la barra */
+  color: var(--hueso);
+  text-shadow:
+    1px 1px 0 var(--ceniza-900),
+    -1px -1px 0 var(--ceniza-900),
+    1px -1px 0 var(--ceniza-900),
+    -1px 1px 0 var(--ceniza-900);
+}
+
+.barra--alta {
+  height: 28px;
+}
+
+/* ==========================================================================
+   Insignias y etiquetas
+   ========================================================================== */
+
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fuente-titulo);
+  font-size: 8px;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border: 3px solid currentColor;
+  color: var(--hueso-apagado);
+  background: var(--ceniza-900);
+  white-space: nowrap;
+}
+
+.insignia--brasa {
+  color: var(--brasa);
+}
+.insignia--musgo {
+  color: var(--musgo);
+}
+.insignia--sangre {
+  color: var(--sangre);
+}
+.insignia--oro {
+  color: var(--oro);
+}
+.insignia--cielo {
+  color: var(--cielo);
+}
+.insignia--violeta {
+  color: var(--violeta);
+}
+
+/* ==========================================================================
+   Sprites: todo se dibuja con glifos sobre un cuadro de pixel
+   ========================================================================== */
+
+.sprite {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-titulo);
+  background: var(--ceniza-700);
+  border: 3px solid var(--ceniza-500);
+  color: var(--brasa-clara);
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+  flex: 0 0 auto;
+}
+
+.sprite--grande {
+  width: 72px;
+  height: 72px;
+  font-size: 22px;
+}
+
+.sprite--chico {
+  width: 30px;
+  height: 30px;
+  font-size: 10px;
+  border-width: 2px;
+}
+
+/* ==========================================================================
+   Rejillas y utilidades
+   ========================================================================== */
+
+.rejilla {
+  display: grid;
+  gap: 18px;
+}
+
+.rejilla--2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.rejilla--3 {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.fila {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.fila--entre {
+  justify-content: space-between;
+}
+
+.fila--envuelve {
+  flex-wrap: wrap;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apagado {
+  color: var(--hueso-apagado);
+}
+
+.pequeno {
+  font-size: 17px;
+}
+
+.mono-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.centrado {
+  text-align: center;
+}
+
+.sin-margen {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Animaciones: siempre por pasos, nunca suaves
+   ========================================================================== */
+
+@keyframes parpadeo {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes temblor {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 2px); }
+  40% { transform: translate(3px, -2px); }
+  60% { transform: translate(-2px, -2px); }
+  80% { transform: translate(2px, 2px); }
+}
+
+.parpadea {
+  animation: parpadeo 1s steps(1, end) infinite;
+}
+
+.flota {
+  animation: flotar 1.8s steps(4, end) infinite;
+}
+
+.entra {
+  animation: entrar 0.25s steps(4, end);
+}
+
+.tiembla {
+  animation: temblor 0.4s steps(2, end);
+}
+
+/* Barra de desplazamiento en bloques */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ceniza-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ceniza-500);
+  border: 3px solid var(--ceniza-900);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brasa-oscura);
+}

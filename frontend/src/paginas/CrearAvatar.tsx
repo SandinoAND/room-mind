@@ -1,0 +1,226 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { ErrorApi, api } from "../api/cliente";
+import type { Avatar, OpcionesAvatar } from "../api/tipos";
+import { Aviso, Boton, Campo, Cargando, Panel } from "../componentes/base";
+import { RetratoAvatar } from "../componentes/SpriteAvatar";
+import { useSesion } from "../estado/SesionContexto";
+
+/**
+ * Creacion del avatar: apariencia y clase, con vista previa en tiempo real
+ * (HE-02-HU01 y HE-02-HU02).
+ */
+export function CrearAvatar() {
+  const { avatar, setAvatar } = useSesion();
+  const navegar = useNavigate();
+
+  const [opciones, setOpciones] = useState<OpcionesAvatar | null>(null);
+  const [nombre, setNombre] = useState(avatar?.nombre ?? "");
+  const [clase, setClase] = useState(avatar?.claseCodigo ?? "EXPLORADOR");
+  const [tonoPiel, setTonoPiel] = useState(avatar?.tonoPiel ?? "medio");
+  const [colorCabello, setColorCabello] = useState(avatar?.colorCabello ?? "castano");
+  const [colorOjos, setColorOjos] = useState(avatar?.colorOjos ?? "miel");
+  const [rasgo, setRasgo] = useState(avatar?.rasgo ?? "neutro");
+  const [error, setError] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+
+  useEffect(() => {
+    void api
+      .get<OpcionesAvatar>("/avatares/opciones")
+      .then(setOpciones)
+      .catch((e: unknown) =>
+        setError(e instanceof ErrorApi ? e.message : "No se pudo cargar el catalogo"),
+      );
+  }, []);
+
+  if (!opciones) {
+    return <Cargando texto="Preparando la forja" />;
+  }
+
+  const claseElegida = opciones.clases.find((c) => c.codigo === clase);
+  const estiloVisual = claseElegida?.estiloVisual ?? "verde";
+
+  const guardar = async () => {
+    setError(null);
+    setGuardando(true);
+    try {
+      const actualizado = await api.post<Avatar>("/avatares", {
+        nombre,
+        claseCodigo: clase,
+        tonoPiel,
+        colorCabello,
+        colorOjos,
+        rasgo,
+      });
+      setAvatar(actualizado);
+      navegar("/panel");
+    } catch (e) {
+      setError(e instanceof ErrorApi ? e.message : "No se pudo guardar el avatar");
+    } finally {
+      setGuardando(false);
+    }
+  };
+
+  const Selector = ({
+    etiqueta,
+    valor,
+    opcionesLista,
+    onCambio,
+  }: {
+    etiqueta: string;
+    valor: string;
+    opcionesLista: string[];
+    onCambio: (v: string) => void;
+  }) => (
+    <div style={{ marginBottom: 16 }}>
+      <span className="campo__etiqueta">{etiqueta}</span>
+      <div className="fila fila--envuelve" style={{ gap: 6 }}>
+        {opcionesLista.map((opcion) => (
+          <button
+            key={opcion}
+            className={`pixel-boton pixel-boton--chico${
+              valor === opcion ? "" : " pixel-boton--fantasma"
+            }`}
+            onClick={() => onCambio(opcion)}
+          >
+            {opcion}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div style={{ maxWidth: 980, margin: "0 auto", padding: "24px 16px" }}>
+      <h1 style={{ color: "var(--brasa)" }}>Forja tu personaje</h1>
+      <p className="apagado" style={{ maxWidth: 620 }}>
+        Nadie conoce tu nombre todavia. Elige como te ves y que clase de
+        escalador vas a ser: la clase cambia como te comportas en la mazmorra.
+      </p>
+
+      {error && <Aviso variante="error">{error}</Aviso>}
+
+      <div
+        style={{
+          display: "grid",
+          gap: 20,
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          marginTop: 20,
+        }}
+      >
+        {/* ---------------------------- Vista previa ------------------------- */}
+        <Panel titulo="Vista previa en tiempo real" variante="brasa">
+          <div className="centrado">
+            <RetratoAvatar
+              apariencia={{
+                tonoPiel,
+                colorCabello,
+                colorOjos,
+                rasgo,
+                estiloVisual,
+                etapaVisual: avatar?.etapaVisual ?? 1,
+              }}
+              tamano={200}
+              animado
+            />
+            <h3 style={{ marginTop: 16 }}>{nombre || "Sin nombre"}</h3>
+            <div className="mono-titulo" style={{ color: "var(--brasa-clara)" }}>
+              {claseElegida?.nombre ?? clase}
+            </div>
+            {claseElegida && (
+              <p className="apagado pequeno" style={{ marginTop: 10 }}>
+                {claseElegida.descripcion}
+              </p>
+            )}
+            {claseElegida && (
+              <p className="pequeno" style={{ color: "var(--musgo)" }}>
+                Bono de preparacion en la mazmorra: +
+                {claseElegida.bonoPreparacion}
+              </p>
+            )}
+          </div>
+        </Panel>
+
+        {/* ------------------------------ Opciones --------------------------- */}
+        <div className="columna">
+          <Panel titulo="Identidad">
+            <Campo etiqueta="Nombre del personaje">
+              <input
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+                maxLength={60}
+                placeholder="Como quieres que te llamen en la montana"
+              />
+            </Campo>
+          </Panel>
+
+          <Panel titulo="Clase o arquetipo">
+            <div className="columna" style={{ gap: 8 }}>
+              {opciones.clases.map((opcion) => (
+                <button
+                  key={opcion.codigo}
+                  onClick={() => setClase(opcion.codigo)}
+                  style={{
+                    textAlign: "left",
+                    cursor: "pointer",
+                    border: "3px solid",
+                    borderColor:
+                      clase === opcion.codigo ? "var(--brasa)" : "var(--ceniza-500)",
+                    background:
+                      clase === opcion.codigo
+                        ? "var(--ceniza-600)"
+                        : "var(--ceniza-900)",
+                    color: "var(--hueso)",
+                    padding: 10,
+                    font: "inherit",
+                  }}
+                >
+                  <div className="fila" style={{ gap: 10 }}>
+                    <span className="sprite sprite--chico">{opcion.icono}</span>
+                    <div>
+                      <div className="mono-titulo" style={{ fontSize: 9 }}>
+                        {opcion.nombre}
+                      </div>
+                      <div className="pequeno apagado">{opcion.descripcion}</div>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </Panel>
+
+          <Panel titulo="Apariencia">
+            <Selector
+              etiqueta="Tono de piel"
+              valor={tonoPiel}
+              opcionesLista={opciones.tonosPiel}
+              onCambio={setTonoPiel}
+            />
+            <Selector
+              etiqueta="Cabello"
+              valor={colorCabello}
+              opcionesLista={opciones.coloresCabello}
+              onCambio={setColorCabello}
+            />
+            <Selector
+              etiqueta="Ojos"
+              valor={colorOjos}
+              opcionesLista={opciones.coloresOjos}
+              onCambio={setColorOjos}
+            />
+            <Selector
+              etiqueta="Rasgo"
+              valor={rasgo}
+              opcionesLista={opciones.rasgos}
+              onCambio={setRasgo}
+            />
+          </Panel>
+
+          <Boton bloque onClick={guardar} deshabilitado={guardando}>
+            {guardando ? "Guardando..." : "Empezar la subida"}
+          </Boton>
+        </div>
+      </div>
+    </div>
+  );
+}
