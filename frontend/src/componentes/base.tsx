@@ -223,8 +223,6 @@ export function Dialogo({
         zIndex: 8000,
         background: "rgba(5, 6, 10, 0.82)",
         display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
         padding: 20,
         overflowY: "auto",
       }}
@@ -232,7 +230,7 @@ export function Dialogo({
     >
       <div
         className="entra"
-        style={{ width: "100%", maxWidth: ancho }}
+        style={{ width: "100%", maxWidth: ancho, margin: "auto" }}
         onClick={(evento) => evento.stopPropagation()}
       >
         <Panel titulo={titulo} variante={variante ?? "brasa"}>

@@ -46,7 +46,7 @@ export function Montana() {
   return (
     <div className="columna" style={{ gap: 18 }}>
       <div className="fila fila--entre fila--envuelve">
-        <h1 className="sin-margen">La montana sagrada</h1>
+        <h1 className="sin-margen">La montaña sagrada</h1>
         <div className="fila fila--envuelve" style={{ gap: 8 }}>
           <Insignia variante="musgo">
             {datos.alturaAlcanzada} niveles superados
@@ -61,8 +61,8 @@ export function Montana() {
         {niveles.length === 0 ? (
           <Vacio
             glifo="^"
-            titulo="La montana todavia no tiene niveles"
-            detalle="Cada objetivo que registras se convierte en un nivel de la montana. Crea el primero y empieza a subir."
+            titulo="La montaña todavía no tiene niveles"
+            detalle="Cada objetivo que registras se convierte en un nivel de la montaña. Crea el primero y empieza a subir."
             accion={
               <Link to="/objetivos/nuevo">
                 <Boton>Registrar un objetivo</Boton>
@@ -129,7 +129,7 @@ export function Montana() {
                         nivel.superado
                           ? "superado"
                           : nivel.fallido
-                            ? "caiste aqui"
+                            ? "caiste aquí"
                             : `${nivel.nivelPreparacion}%`
                       }
                     />
@@ -192,7 +192,7 @@ export function Montana() {
                     {fragmento.titulo}
                   </div>
                   <div className="apagado pequeno">
-                    Nivel {fragmento.nivelMontana} de la montana
+                    Nivel {fragmento.nivelMontana} de la montaña
                   </div>
                 </div>
               </div>

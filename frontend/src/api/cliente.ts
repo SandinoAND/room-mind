@@ -96,7 +96,7 @@ async function peticion<T>(
   if (!respuesta.ok) {
     const mensaje =
       (datos as { mensaje?: string } | null)?.mensaje ??
-      `La peticion fallo con codigo ${respuesta.status}`;
+      `La peticion fallo con código ${respuesta.status}`;
     const campo = (datos as { campo?: string } | null)?.campo;
     throw new ErrorApi(mensaje, respuesta.status, campo);
   }

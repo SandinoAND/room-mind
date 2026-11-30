@@ -119,7 +119,7 @@ export function Mazmorra() {
               className={victoria ? "flota" : "tiembla"}
             />
             <h1 style={{ marginTop: 14 }}>
-              {victoria ? "El enemigo cayo" : "No fue esta vez"}
+              {victoria ? "El enemigo cayó" : "No fue esta vez"}
             </h1>
           </div>
 
@@ -196,7 +196,7 @@ export function Mazmorra() {
                   )}
                   {resultado.entrega.itemsEntregados.length > 0 && (
                     <div className="fila fila--entre">
-                      <span className="mono-titulo">Botin</span>
+                      <span className="mono-titulo">Botín</span>
                       <span style={{ color: "var(--oro)" }}>
                         {resultado.entrega.itemsEntregados.join(", ")}
                       </span>
@@ -205,21 +205,21 @@ export function Mazmorra() {
                   {resultado.fragmentoDesbloqueado && (
                     <Aviso variante="alerta">
                       Se revelo un fragmento de la historia del mundo.{" "}
-                      <Link to="/montana">Leelo en la montana sagrada.</Link>
+                      <Link to="/montana">Léelo en la montaña sagrada.</Link>
                     </Aviso>
                   )}
                 </div>
               ) : (
                 <div className="columna" style={{ gap: 10 }}>
                   <div className="fila fila--entre">
-                    <span className="mono-titulo">Penalizacion</span>
+                    <span className="mono-titulo">Penalización</span>
                     <span style={{ color: "var(--sangre)" }}>
                       -{resultado.experienciaPerdida} XP
                     </span>
                   </div>
                   <Aviso variante="alerta">
-                    La penalizacion tiene un tope y tu avatar nunca baja del
-                    nivel minimo. El progreso real del objetivo y las tareas que
+                    La penalización tiene un tope y tu avatar nunca baja del
+                    nivel mínimo. El progreso real del objetivo y las tareas que
                     ya cumpliste no se borran.
                   </Aviso>
                 </div>
@@ -229,10 +229,10 @@ export function Mazmorra() {
             {resultado.puedeReintentar && (
               <Panel titulo="Volver a intentarlo">
                 <p>
-                  Define un plazo nuevo y la fase de preparacion se reinicia. Se
+                  Define un plazo nuevo y la fase de preparación se reinicia. Se
                   conserva el registro de este intento.
                 </p>
-                <Campo etiqueta="Nueva fecha limite">
+                <Campo etiqueta="Nueva fecha límite">
                   <input
                     type="date"
                     value={nuevoPlazo}
@@ -248,7 +248,7 @@ export function Mazmorra() {
 
             <div className="fila" style={{ gap: 10 }}>
               <Link to={`/objetivos/${id}`}>
-                <Boton variante="fantasma">Ver la mision</Boton>
+                <Boton variante="fantasma">Ver la misión</Boton>
               </Link>
               <Link to="/panel">
                 <Boton variante="fantasma">Volver al panel</Boton>
@@ -285,7 +285,7 @@ export function Mazmorra() {
         <p style={{ marginTop: 10 }}>{puerta.enemigoBiografia}</p>
 
         <div style={{ margin: "18px 0" }}>
-          <span className="campo__etiqueta">Tu nivel de preparacion</span>
+          <span className="campo__etiqueta">Tu nivel de preparación</span>
           <Barra
             valor={puerta.nivelPreparacion}
             variante={
@@ -307,8 +307,8 @@ export function Mazmorra() {
         {puerta.habilitada ? (
           <div className="columna" style={{ gap: 10 }}>
             <p className="apagado pequeno sin-margen">
-              El resultado depende de tu preparacion, del nivel de tu avatar, de
-              tu clase y de los items que lleves equipados. Revisa tu inventario
+              El resultado depende de tu preparación, del nivel de tu avatar, de
+              tu clase y de los ítems que lleves equipados. Revisa tu inventario
               antes de entrar: no hay vuelta atras.
             </p>
             <div className="fila fila--envuelve" style={{ gap: 10 }}>
@@ -320,7 +320,7 @@ export function Mazmorra() {
                 {enfrentando ? "Enfrentando..." : "Enfrentar la mazmorra"}
               </Boton>
               <Link to="/inventario">
-                <Boton variante="fantasma">Equipar items</Boton>
+                <Boton variante="fantasma">Equipar ítems</Boton>
               </Link>
             </div>
           </div>

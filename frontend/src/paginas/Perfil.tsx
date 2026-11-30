@@ -57,7 +57,7 @@ export function Perfil() {
   }, [usuario]);
 
   if (!usuario || !avatar) {
-    return <Aviso variante="error">No hay una sesion activa.</Aviso>;
+    return <Aviso variante="error">No hay una sesión activa.</Aviso>;
   }
 
   const guardarPerfil = async () => {
@@ -70,7 +70,7 @@ export function Perfil() {
         { nombre, correo },
       );
       setUsuario(actualizado);
-      setMensaje("Tu perfil quedo actualizado.");
+      setMensaje("Tu perfil quedó actualizado.");
     } catch (e) {
       if (e instanceof ErrorApi) {
         setError(e.message);
@@ -113,7 +113,7 @@ export function Perfil() {
       }
       await Promise.all([cargarSospechas(), refrescar()]);
     } catch (e) {
-      setError(e instanceof ErrorApi ? e.message : "No se pudo registrar la revision");
+      setError(e instanceof ErrorApi ? e.message : "No se pudo registrar la revisión");
     }
   };
 
@@ -132,9 +132,9 @@ export function Perfil() {
       {usuario.penalizado && (
         <Panel titulo="Marca del dios de las mentiras" variante="peligro">
           <p>
-            Tu avatar carga una penalizacion temporal: la experiencia que ganas
+            Tu avatar carga una penalización temporal: la experiencia que ganas
             cuenta a la mitad. Cumple honestamente{" "}
-            <strong>{usuario.tareasParaRedencion}</strong> tarea(s) mas y la
+            <strong>{usuario.tareasParaRedencion}</strong> tarea(s) más y la
             marca se borra sola.
           </p>
         </Panel>
@@ -144,7 +144,7 @@ export function Perfil() {
       {pendientes.length > 0 && (
         <Panel titulo="Revisiones pendientes" variante="peligro">
           <p className="apagado">
-            El sistema detecto algo raro en estos registros. No se aplico ningun
+            El sistema detecto algo raro en estos registros. No se aplico ningún
             castigo: revisa y decide tu.
           </p>
           <div className="columna" style={{ gap: 10 }}>
@@ -263,7 +263,7 @@ export function Perfil() {
               }
             />
             <Interruptor
-              etiqueta="Recordatorios de fechas limite"
+              etiqueta="Recordatorios de fechas límite"
               activo={usuario.notificarRecordatorios}
               onCambio={(valor) =>
                 void guardarPreferencias({ notificarRecordatorios: valor })
@@ -272,7 +272,7 @@ export function Perfil() {
 
             <Campo
               etiqueta="Antelacion del recordatorio (horas)"
-              ayuda="Con cuanto tiempo quieres que te avisemos antes de una fecha limite."
+              ayuda="Con cuanto tiempo quieres que te avisemos antes de una fecha límite."
             >
               <input
                 type="number"
@@ -354,7 +354,7 @@ export function Perfil() {
           <p className="apagado pequeno">{enRevision.evidencia}</p>
           <Aviso variante="alerta">
             Si tu registro era real, confirmalo y no pasa nada. Si reconoces que
-            no lo era, se revierte exactamente lo que ganaste de mas.
+            no lo era, se revierte exactamente lo que ganaste de más.
           </Aviso>
 
           <Campo etiqueta="Quieres agregar algo (opcional)">

@@ -17,7 +17,7 @@ const ANIMOS: Record<string, string> = {
   BUEN_AVANCE: "Vas bien",
   AVANCE_BAJO: "Vas corto",
   CERCA_DEL_PLAZO: "Se te viene el plazo",
-  TRAS_DERROTA: "Despues de caer",
+  TRAS_DERROTA: "Después de caer",
 };
 
 /**
@@ -146,9 +146,9 @@ export function Refugio() {
       )}
 
       {/* --------------------------- Los caidos --------------------------- */}
-      <Panel titulo="Galeria de los caidos">
+      <Panel titulo="Galeria de los caídos">
         <p className="apagado">
-          Subieron antes que tu y no volvieron. Sus historias estan aqui para que
+          Subieron antes que tu y no volvieron. Sus historias estan aquí para que
           dimensiones el riesgo de rendirse.
         </p>
         <div className="rejilla rejilla--3">
@@ -218,10 +218,10 @@ export function Refugio() {
         >
           <p style={{ lineHeight: 1.6 }}>{caidoAbierto.historia}</p>
           <Aviso variante="error">
-            Razon por la que no supero su desafio: {caidoAbierto.motivoCaida}
+            Razón por la que no supero su desafio: {caidoAbierto.motivoCaida}
           </Aviso>
           <p className="apagado pequeno sin-margen">
-            Cayo en el nivel {caidoAbierto.nivelMontana} de la montana.
+            Cayó en el nivel {caidoAbierto.nivelMontana} de la montaña.
           </p>
         </Dialogo>
       )}

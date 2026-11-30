@@ -41,16 +41,16 @@ export function Mapa() {
     <div className="columna" style={{ gap: 18 }}>
       <h1 className="sin-margen">Mapa del mundo</h1>
       <p className="apagado">
-        Cada marca es un enemigo que todavia te espera. Toca una para ver de que
-        mision se trata.
+        Cada marca es un enemigo que todavía te espera. Toca una para ver de que
+        misión se trata.
       </p>
 
       {puntos.length === 0 ? (
         <Panel>
           <Vacio
             glifo="m"
-            titulo="El mapa esta vacio"
-            detalle="Cuando registres una meta aparecera aqui su enemigo, ubicado segun su categoria."
+            titulo="El mapa esta vacío"
+            detalle="Cuando registres una meta aparecerá aquí su enemigo, ubicado segun su categoría."
             accion={
               <Link to="/objetivos/nuevo">
                 <Boton>Registrar un objetivo</Boton>
@@ -146,7 +146,7 @@ export function Mapa() {
       )}
 
       {seleccionado && (
-        <Panel titulo="Mision seleccionada" variante="brasa">
+        <Panel titulo="Misión seleccionada" variante="brasa">
           <h3 className="sin-margen">{seleccionado.titulo}</h3>
           <p className="apagado pequeno">
             {seleccionado.enemigo} - {seleccionado.ambiente}

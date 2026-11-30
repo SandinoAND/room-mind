@@ -94,7 +94,7 @@ export function CrearAvatar() {
     <div style={{ maxWidth: 980, margin: "0 auto", padding: "24px 16px" }}>
       <h1 style={{ color: "var(--brasa)" }}>Forja tu personaje</h1>
       <p className="apagado" style={{ maxWidth: 620 }}>
-        Nadie conoce tu nombre todavia. Elige como te ves y que clase de
+        Nadie conoce tu nombre todavía. Elige como te ves y que clase de
         escalador vas a ser: la clase cambia como te comportas en la mazmorra.
       </p>
 
@@ -134,7 +134,7 @@ export function CrearAvatar() {
             )}
             {claseElegida && (
               <p className="pequeno" style={{ color: "var(--musgo)" }}>
-                Bono de preparacion en la mazmorra: +
+                Bono de preparación en la mazmorra: +
                 {claseElegida.bonoPreparacion}
               </p>
             )}
@@ -149,7 +149,7 @@ export function CrearAvatar() {
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 maxLength={60}
-                placeholder="Como quieres que te llamen en la montana"
+                placeholder="Como quieres que te llamen en la montaña"
               />
             </Campo>
           </Panel>

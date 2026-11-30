@@ -41,7 +41,7 @@ const CATEGORIAS = [
   },
   {
     codigo: "ECONOMICAS",
-    nombre: "Metas economicas",
+    nombre: "Metas económicas",
     descripcion: "Ahorro, deudas, ingresos y orden en las finanzas personales.",
     dificultadBase: 70,
     ambienteMazmorra: "La Boveda de Ceniza",
@@ -64,7 +64,7 @@ const CATEGORIAS = [
   {
     codigo: "BLANDAS",
     nombre: "Habilidades blandas",
-    descripcion: "Habitos, disciplina, comunicacion, cuerpo y mente.",
+    descripcion: "Hábitos, disciplina, comunicacion, cuerpo y mente.",
     dificultadBase: 50,
     ambienteMazmorra: "El Espejo del Mar",
     icono: "S",
@@ -87,9 +87,9 @@ const CATEGORIAS = [
 
 const DIFICULTADES = [
   { codigo: "CACHORRITO", nombre: "Cachorrito", multiplicadorExperiencia: 0.8, orden: 1, icono: "o", color: "#7ee787" },
-  { codigo: "FACIL", nombre: "Facil", multiplicadorExperiencia: 1.0, orden: 2, icono: "o", color: "#9be9a8" },
+  { codigo: "FACIL", nombre: "Fácil", multiplicadorExperiencia: 1.0, orden: 2, icono: "o", color: "#9be9a8" },
   { codigo: "NORMAL", nombre: "Normal", multiplicadorExperiencia: 1.3, orden: 3, icono: "x", color: "#e3b341" },
-  { codigo: "DIFICIL", nombre: "Dificil", multiplicadorExperiencia: 1.7, orden: 4, icono: "x", color: "#f0883e" },
+  { codigo: "DIFICIL", nombre: "Difícil", multiplicadorExperiencia: 1.7, orden: 4, icono: "x", color: "#f0883e" },
   { codigo: "SANGRE", nombre: "Vas a llorar sangre", multiplicadorExperiencia: 2.2, orden: 5, icono: "X", color: "#f85149" },
 ];
 
@@ -98,65 +98,65 @@ const CLASES = [
   { codigo: "MAGO", nombre: "Mago", descripcion: "Convierte el conocimiento en poder. Favorece estudios e idiomas.", bonoPreparacion: 8, estiloVisual: "violeta", icono: "%" },
   { codigo: "EXPLORADOR", nombre: "Explorador", descripcion: "Avanza poco a poco, pero nunca se detiene. Premia la constancia diaria.", bonoPreparacion: 12, estiloVisual: "verde", icono: "&" },
   { codigo: "ARTESANO", nombre: "Artesano", descripcion: "Construye con las manos lo que imagina. Favorece proyectos largos.", bonoPreparacion: 9, estiloVisual: "ambar", icono: "#" },
-  { codigo: "GUARDIAN", nombre: "Guardian", descripcion: "Protege lo que ya gano. Reduce la penalizacion al ser derrotado.", bonoPreparacion: 7, estiloVisual: "azul", icono: "+" },
+  { codigo: "GUARDIAN", nombre: "Guardián", descripcion: "Protege lo que ya ganó. Reduce la penalización al ser derrotado.", bonoPreparacion: 7, estiloVisual: "azul", icono: "+" },
 ];
 
 const ITEMS: Record<string, { nombre: string; descripcion: string; tipo: string; rareza: string; icono: string; bonoMazmorra: number }> = {
-  ANTORCHA_CENIZA: { nombre: "Antorcha de ceniza", descripcion: "Arde con lo que ya se quemo. Ilumina una etapa mas de la mazmorra.", tipo: "APOYO", rareza: "COMUN", icono: "i", bonoMazmorra: 5 },
-  CUERDA_HABITO: { nombre: "Cuerda del habito", descripcion: "Trenzada con dias repetidos. Sostiene al que resbala en la subida.", tipo: "APOYO", rareza: "COMUN", icono: "n", bonoMazmorra: 6 },
+  ANTORCHA_CENIZA: { nombre: "Antorcha de ceniza", descripcion: "Arde con lo que ya se quemó. Ilumina una etapa más de la mazmorra.", tipo: "APOYO", rareza: "COMUN", icono: "i", bonoMazmorra: 5 },
+  CUERDA_HABITO: { nombre: "Cuerda del hábito", descripcion: "Trenzada con días repetidos. Sostiene al que resbala en la subida.", tipo: "APOYO", rareza: "COMUN", icono: "n", bonoMazmorra: 6 },
   TINTA_PERSISTENTE: { nombre: "Tinta persistente", descripcion: "No se borra ni con el agua de la Biblioteca Sumergida.", tipo: "APOYO", rareza: "RARO", icono: "t", bonoMazmorra: 9 },
-  MONEDA_HONESTA: { nombre: "Moneda honesta", descripcion: "La unica que el Acreedor acepta sin discutir.", tipo: "APOYO", rareza: "RARO", icono: "o", bonoMazmorra: 10 },
+  MONEDA_HONESTA: { nombre: "Moneda honesta", descripcion: "La única que el Acreedor acepta sin discutir.", tipo: "APOYO", rareza: "RARO", icono: "o", bonoMazmorra: 10 },
   ESPEJO_LIMPIO: { nombre: "Espejo limpio", descripcion: "Te muestra como eres hoy, no como prometiste ser.", tipo: "APOYO", rareza: "EPICO", icono: "0", bonoMazmorra: 14 },
-  MARTILLO_TERMINAR: { nombre: "Martillo de terminar", descripcion: "Pesa mas al principio de la obra que al final.", tipo: "APOYO", rareza: "EPICO", icono: "T", bonoMazmorra: 15 },
+  MARTILLO_TERMINAR: { nombre: "Martillo de terminar", descripcion: "Pesa más al principio de la obra que al final.", tipo: "APOYO", rareza: "EPICO", icono: "T", bonoMazmorra: 15 },
   CORONA_CUMBRE: { nombre: "Corona de la cumbre", descripcion: "Solo cae de los enemigos que hacen llorar sangre.", tipo: "TROFEO", rareza: "LEGENDARIO", icono: "W", bonoMazmorra: 20 },
   PAN_REFUGIO: { nombre: "Pan del refugio", descripcion: "Sabe a que alguien te esperaba. Devuelve el animo perdido.", tipo: "CONSUMIBLE", rareza: "COMUN", icono: "=", bonoMazmorra: 4 },
-  MAPA_RAIDO: { nombre: "Mapa raido", descripcion: "Marca los lugares donde otros se rindieron, para que tu no.", tipo: "APOYO", rareza: "RARO", icono: "m", bonoMazmorra: 8 },
-  AMULETO_SEGUNDA: { nombre: "Amuleto de la segunda vuelta", descripcion: "Lo llevan los que volvieron a intentarlo despues de caer.", tipo: "APOYO", rareza: "EPICO", icono: "O", bonoMazmorra: 12 },
+  MAPA_RAIDO: { nombre: "Mapa raído", descripcion: "Marca los lugares donde otros se rindieron, para que tu no.", tipo: "APOYO", rareza: "RARO", icono: "m", bonoMazmorra: 8 },
+  AMULETO_SEGUNDA: { nombre: "Amuleto de la segunda vuelta", descripcion: "Lo llevan los que volvieron a intentarlo después de caer.", tipo: "APOYO", rareza: "EPICO", icono: "O", bonoMazmorra: 12 },
 };
 
 const LOGROS = [
-  { codigo: "PRIMER_PASO", nombre: "Primer paso", descripcion: "Cumpliste tu primera tarea en la fase de preparacion.", icono: "*", condicion: "TAREAS_CUMPLIDAS", valorRequerido: 1 },
-  { codigo: "CONSTANTE", nombre: "Constante", descripcion: "Diez tareas cumplidas. La montana empieza a cederte terreno.", icono: "*", condicion: "TAREAS_CUMPLIDAS", valorRequerido: 10 },
+  { codigo: "PRIMER_PASO", nombre: "Primer paso", descripcion: "Cumpliste tu primera tarea en la fase de preparación.", icono: "*", condicion: "TAREAS_CUMPLIDAS", valorRequerido: 1 },
+  { codigo: "CONSTANTE", nombre: "Constante", descripcion: "Diez tareas cumplidas. La montaña empieza a cederte terreno.", icono: "*", condicion: "TAREAS_CUMPLIDAS", valorRequerido: 10 },
   { codigo: "INQUEBRANTABLE", nombre: "Inquebrantable", descripcion: "Cincuenta tareas cumplidas sin abandonar el camino.", icono: "*", condicion: "TAREAS_CUMPLIDAS", valorRequerido: 50 },
   { codigo: "PRIMER_ENEMIGO", nombre: "Primer enemigo", descripcion: "Venciste tu primera mazmorra.", icono: "V", condicion: "MAZMORRAS_GANADAS", valorRequerido: 1 },
   { codigo: "CAZADOR", nombre: "Cazador de sombras", descripcion: "Cinco mazmorras superadas.", icono: "V", condicion: "MAZMORRAS_GANADAS", valorRequerido: 5 },
-  { codigo: "NIVEL_CINCO", nombre: "Reconocido", descripcion: "Tu avatar alcanzo el nivel 5.", icono: "^", condicion: "NIVEL_ALCANZADO", valorRequerido: 5 },
-  { codigo: "NIVEL_DIEZ", nombre: "Portador de nombre", descripcion: "Tu avatar alcanzo el nivel 10.", icono: "^", condicion: "NIVEL_ALCANZADO", valorRequerido: 10 },
-  { codigo: "RACHA_SIETE", nombre: "Siete dias en pie", descripcion: "Una racha de siete tareas cumplidas seguidas.", icono: "R", condicion: "RACHA_TAREAS", valorRequerido: 7 },
+  { codigo: "NIVEL_CINCO", nombre: "Reconocido", descripcion: "Tu avatar alcanzó el nivel 5.", icono: "^", condicion: "NIVEL_ALCANZADO", valorRequerido: 5 },
+  { codigo: "NIVEL_DIEZ", nombre: "Portador de nombre", descripcion: "Tu avatar alcanzó el nivel 10.", icono: "^", condicion: "NIVEL_ALCANZADO", valorRequerido: 10 },
+  { codigo: "RACHA_SIETE", nombre: "Siete días en pie", descripcion: "Una racha de siete tareas cumplidas seguidas.", icono: "R", condicion: "RACHA_TAREAS", valorRequerido: 7 },
   { codigo: "TRES_METAS", nombre: "Tres metas conquistadas", descripcion: "Superaste tres objetivos completos.", icono: "C", condicion: "OBJETIVOS_SUPERADOS", valorRequerido: 3 },
 ];
 
 const LORE = [
-  { codigo: "LORE_01", orden: 1, nivelMontana: 1, titulo: "El mar de las cenizas", cuerpo: "Antes de la montana habia un mar, y en ese mar flotaba todo lo que el mundo no llego a hacer. Cada promesa roto se hundia y, al tocar el fondo, se volvia ceniza. Con los siglos la ceniza se apilo tanto que rompio la superficie: eso es la montana sagrada. No es roca. Es intencion acumulada." },
-  { codigo: "LORE_02", orden: 2, nivelMontana: 2, titulo: "Los que miran desde la cumbre", cuerpo: "Los dioses de Room Mind no crearon nada. Solo subieron primero. Desde la cumbre reparten plazos y observan quien los respeta. El mas antiguo de ellos no tiene nombre propio: lo llaman el Que Cuenta los Dias, y nunca se ha equivocado en una cuenta." },
-  { codigo: "LORE_03", orden: 3, nivelMontana: 3, titulo: "El dios de las mentiras", cuerpo: "Hubo un dios que se aburrio de contar dias y empezo a contar excusas. Descubrio que eran infinitas y que sabian mejor que la verdad. Desde entonces baja cuando alguien reclama una recompensa que no gano. No castiga por maldad: cobra lo que se llevo de mas, y se va." },
-  { codigo: "LORE_04", orden: 4, nivelMontana: 4, titulo: "El refugio a media ladera", cuerpo: "A mitad de la subida hay una casa que nadie construyo. Dentro espera gente que subio antes y decidio quedarse para recibir a los que vienen detras. Dicen que el que pasa de largo por el refugio llega mas rapido a la mazmorra, y mas solo." },
-  { codigo: "LORE_05", orden: 5, nivelMontana: 5, titulo: "Lo que hay en la cumbre", cuerpo: "Nadie que haya llegado arriba ha vuelto a contarlo, pero todos los relatos coinciden en una cosa: en la cumbre no hay un tesoro. Hay un espejo. Y el que se mira en el ve exactamente a la persona en la que se convirtio durante la subida." },
-  { codigo: "LORE_06", orden: 6, nivelMontana: 6, titulo: "La primera derrota", cuerpo: "El Que Cuenta los Dias guarda un registro aparte: el de los que perdieron y volvieron. Es su favorito. Dice que las cenizas de una meta reintentada son las unicas que no pesan." },
+  { codigo: "LORE_01", orden: 1, nivelMontana: 1, titulo: "El mar de las cenizas", cuerpo: "Antes de la montaña había un mar, y en ese mar flotaba todo lo que el mundo no llegó a hacer. Cada promesa rota se hundía y, al tocar el fondo, se volvía ceniza. Con los siglos la ceniza se apiló tanto que rompió la superficie: eso es la montaña sagrada. No es roca. Es intención acumulada." },
+  { codigo: "LORE_02", orden: 2, nivelMontana: 2, titulo: "Los que miran desde la cumbre", cuerpo: "Los dioses de Room Mind no crearon nada. Solo subieron primero. Desde la cumbre reparten plazos y observan quién los respeta. El más antiguo de ellos no tiene nombre propio: lo llaman el Que Cuenta los Días, y nunca se ha equivocado en una cuenta." },
+  { codigo: "LORE_03", orden: 3, nivelMontana: 3, titulo: "El dios de las mentiras", cuerpo: "Hubo un dios que se aburrió de contar días y empezó a contar excusas. Descubrió que eran infinitas y que sabían mejor que la verdad. Desde entonces baja cuando alguien reclama una recompensa que no ganó. No castiga por maldad: cobra lo que se llevó de más, y se va." },
+  { codigo: "LORE_04", orden: 4, nivelMontana: 4, titulo: "El refugio a media ladera", cuerpo: "A mitad de la subida hay una casa que nadie construyó. Dentro espera gente que subió antes y decidió quedarse para recibir a los que vienen detrás. Dicen que el que pasa de largo por el refugio llega más rápido a la mazmorra, y más solo." },
+  { codigo: "LORE_05", orden: 5, nivelMontana: 5, titulo: "Lo que hay en la cumbre", cuerpo: "Nadie que haya llegado arriba ha vuelto a contarlo, pero todos los relatos coinciden en una cosa: en la cumbre no hay un tesoro. Hay un espejo. Y el que se mira en él ve exactamente a la persona en la que se convirtió durante la subida." },
+  { codigo: "LORE_06", orden: 6, nivelMontana: 6, titulo: "La primera derrota", cuerpo: "El Que Cuenta los Días guarda un registro aparte: el de los que perdieron y volvieron. Es su favorito. Dice que las cenizas de una meta reintentada son las únicas que no pesan." },
 ];
 
 const PERSONAJES = [
-  { codigo: "BRASA", nombre: "Brasa", rol: "La que mantiene el fuego", descripcion: "Llego al refugio con una meta que nunca cumplio y se quedo cuidando el fuego para los demas. No pregunta como vas: lo nota en como entras por la puerta.", sprite: "B", rachaRequerida: 3, itemEntrega: "ANTORCHA_CENIZA", cumpleCondicion: true, diasParaProximaEntrega: 0 },
-  { codigo: "TOMO", nombre: "Tomo", rol: "El que anota", descripcion: "Fue escriba en la Biblioteca Sumergida antes de que el agua subiera. Lleva la cuenta de cada tarea que cumples, incluso las que tu olvidas.", sprite: "T", rachaRequerida: 5, itemEntrega: "TINTA_PERSISTENTE", cumpleCondicion: false, diasParaProximaEntrega: 0 },
-  { codigo: "CALLO", nombre: "Callo", rol: "El de las manos duras", descripcion: "Subio la montana tres veces y cayo tres veces. Es el unico que habla de la derrota sin bajar la voz.", sprite: "C", rachaRequerida: 7, itemEntrega: "AMULETO_SEGUNDA", cumpleCondicion: false, diasParaProximaEntrega: 0 },
-  { codigo: "VELA", nombre: "Vela", rol: "La que cuenta los dias", descripcion: "Fue aprendiz del dios que cuenta los dias y renuncio al puesto. Ahora avisa a los demas cuando el plazo se les viene encima.", sprite: "V", rachaRequerida: 2, itemEntrega: "MAPA_RAIDO", cumpleCondicion: true, diasParaProximaEntrega: 2 },
+  { codigo: "BRASA", nombre: "Brasa", rol: "La que mantiene el fuego", descripcion: "Llegó al refugio con una meta que nunca cumplió y se quedó cuidando el fuego para los demás. No pregunta cómo vas: lo nota en cómo entras por la puerta.", sprite: "B", rachaRequerida: 3, itemEntrega: "ANTORCHA_CENIZA", cumpleCondicion: true, diasParaProximaEntrega: 0 },
+  { codigo: "TOMO", nombre: "Tomo", rol: "El que anota", descripcion: "Fue escriba en la Biblioteca Sumergida antes de que el agua subiera. Lleva la cuenta de cada tarea que cumples, incluso las que tú olvidas.", sprite: "T", rachaRequerida: 5, itemEntrega: "TINTA_PERSISTENTE", cumpleCondicion: false, diasParaProximaEntrega: 0 },
+  { codigo: "CALLO", nombre: "Callo", rol: "El de las manos duras", descripcion: "Subió la montaña tres veces y cayó tres veces. Es el único que habla de la derrota sin bajar la voz.", sprite: "C", rachaRequerida: 7, itemEntrega: "AMULETO_SEGUNDA", cumpleCondicion: false, diasParaProximaEntrega: 0 },
+  { codigo: "VELA", nombre: "Vela", rol: "La que cuenta los días", descripcion: "Fue aprendiz del dios que cuenta los días y renunció al puesto. Ahora avisa a los demás cuando el plazo se les viene encima.", sprite: "V", rachaRequerida: 2, itemEntrega: "MAPA_RAIDO", cumpleCondicion: true, diasParaProximaEntrega: 2 },
   { codigo: "HORNO", nombre: "Horno", rol: "El que cocina", descripcion: "No da consejos. Da pan. Sostiene que casi todo el mundo se rinde con hambre.", sprite: "H", rachaRequerida: 1, itemEntrega: "PAN_REFUGIO", cumpleCondicion: true, diasParaProximaEntrega: 0 },
 ];
 
 const DIALOGOS: Record<string, string[]> = {
-  BRASA: ["Vienes con olor a trabajo hecho. Sientate, el fuego esta alto hoy.", "Tu preparacion se nota en el paso. Sigue asi y la mazmorra te va a parecer un pasillo."],
-  TOMO: ["Tengo tus registros al dia. Si sigues este ritmo, el Guardian no va a tener de que agarrarse."],
-  CALLO: ["Te veo fuerte. Te voy a decir lo unico que importa: no cambies el plan por entusiasmo."],
-  VELA: ["Vas con tiempo de sobra. Aprovecha para adelantar lo que mas te cuesta."],
-  HORNO: ["Come. Los que avanzan tambien tienen que comer."],
+  BRASA: ["Vienes con olor a trabajo hecho. Siéntate, el fuego está alto hoy.", "Tu preparación se nota en el paso. Sigue así y la mazmorra te va a parecer un pasillo."],
+  TOMO: ["Tengo tus registros al día. Si sigues este ritmo, el Guardián no va a tener de que agarrarse."],
+  CALLO: ["Te veo fuerte. Te voy a decir lo único que importa: no cambies el plan por entusiasmo."],
+  VELA: ["Vas con tiempo de sobra. Aprovecha para adelantar lo que más te cuesta."],
+  HORNO: ["Come. Los que avanzan también tienen que comer."],
 };
 
 const CAIDOS = [
-  { codigo: "SIRA", nombre: "Sira la de los cien comienzos", historia: "Subio la montana cien veces y cien veces cambio de objetivo a mitad de camino. Tenia talento para empezar como nadie en el mundo. En su tumba hay cien primeros pasos y ningun segundo.", motivoCaida: "Cambiaba la meta cada vez que se ponia dificil.", sprite: "s", nivelMontana: 2 },
-  { codigo: "MARO", nombre: "Maro el que lo hizo todo en una noche", historia: "Dejo las tareas de tres meses para la ultima noche antes del plazo. Llego a la mazmorra con los ojos rojos y las manos temblando. El Guardian ni se movio: no hizo falta.", motivoCaida: "Confundio esfuerzo con prisa.", sprite: "r", nivelMontana: 3 },
-  { codigo: "LENTO", nombre: "El que iba a empezar el lunes", historia: "Nadie recuerda su nombre porque nunca llego a registrar un objetivo. Pasaba los dias en la orilla del mar de las cenizas puliendo el plan perfecto para empezar el lunes.", motivoCaida: "Esperaba el momento ideal.", sprite: "l", nivelMontana: 1 },
-  { codigo: "FINA", nombre: "Fina la que mintio al dios", historia: "Marco cumplidas todas sus tareas en un solo minuto para subir de nivel antes del plazo. El dios de las mentiras no se enojo: solo le quito exactamente lo que no habia ganado, y eso era todo.", motivoCaida: "Reclamo una recompensa que no habia ganado.", sprite: "f", nivelMontana: 3 },
-  { codigo: "BRUN", nombre: "Brun el que subio solo", historia: "Paso de largo por el refugio cada vez. Decia que hablar con los demas era perder tiempo de preparacion. Llego mas rapido que nadie y se quedo sin nadie que le dijera que ya era suficiente.", motivoCaida: "Nunca pidio ayuda.", sprite: "b", nivelMontana: 4 },
+  { codigo: "SIRA", nombre: "Sira la de los cien comienzos", historia: "Subió la montaña cien veces y cien veces cambió de objetivo a mitad de camino. Tenía talento para empezar como nadie en el mundo. En su tumba hay cien primeros pasos y ningún segundo.", motivoCaida: "Cambiaba la meta cada vez que se ponía difícil.", sprite: "s", nivelMontana: 2 },
+  { codigo: "MARO", nombre: "Maro el que lo hizo todo en una noche", historia: "Dejó las tareas de tres meses para la última noche antes del plazo. Llegó a la mazmorra con los ojos rojos y las manos temblando. El Guardián ni se movió: no hizo falta.", motivoCaida: "Confundió esfuerzo con prisa.", sprite: "r", nivelMontana: 3 },
+  { codigo: "LENTO", nombre: "El que iba a empezar el lunes", historia: "Nadie recuerda su nombre porque nunca llegó a registrar un objetivo. Pasaba los días en la orilla del mar de las cenizas puliendo el plan perfecto para empezar el lunes.", motivoCaida: "Esperaba el momento ideal.", sprite: "l", nivelMontana: 1 },
+  { codigo: "FINA", nombre: "Fina la que mintió al dios", historia: "Marcó como cumplidas todas sus tareas en un solo minuto para subir de nivel antes del plazo. El dios de las mentiras no se enojó: solo le quitó exactamente lo que no había ganado, y eso era todo.", motivoCaida: "Reclamó una recompensa que no había ganado.", sprite: "f", nivelMontana: 3 },
+  { codigo: "BRUN", nombre: "Brun el que subió solo", historia: "Pasó de largo por el refugio cada vez. Decía que hablar con los demás era perder tiempo de preparación. Llegó más rápido que nadie y se quedó sin nadie que le dijera que ya era suficiente.", motivoCaida: "Nunca pidió ayuda.", sprite: "b", nivelMontana: 4 },
 ];
 
 const PLANTILLAS: Record<string, Array<{ titulo: string; periodicidad: string; experienciaBase: number }>> = {
@@ -167,7 +167,7 @@ const PLANTILLAS: Record<string, Array<{ titulo: string; periodicidad: string; e
     { titulo: "Presentar un simulacro o autoevaluacion", periodicidad: "MENSUAL", experienciaBase: 60 },
   ],
   ECONOMICAS: [
-    { titulo: "Registrar todos los gastos del dia", periodicidad: "DIARIA", experienciaBase: 10 },
+    { titulo: "Registrar todos los gastos del día", periodicidad: "DIARIA", experienciaBase: 10 },
     { titulo: "Separar el monto de ahorro de la semana", periodicidad: "SEMANAL", experienciaBase: 35 },
     { titulo: "Revisar el presupuesto y ajustarlo", periodicidad: "MENSUAL", experienciaBase: 55 },
   ],
@@ -177,7 +177,7 @@ const PLANTILLAS: Record<string, Array<{ titulo: string; periodicidad: string; e
     { titulo: "Ver un capitulo o leer un texto sin subtitulos", periodicidad: "SEMANAL", experienciaBase: 28 },
   ],
   BLANDAS: [
-    { titulo: "Cumplir el habito del dia", periodicidad: "DIARIA", experienciaBase: 10 },
+    { titulo: "Cumplir el hábito del día", periodicidad: "DIARIA", experienciaBase: 10 },
     { titulo: "Hacer ejercicio al menos 30 minutos", periodicidad: "DIARIA", experienciaBase: 14 },
     { titulo: "Revisar como me fue en la semana y anotarlo", periodicidad: "SEMANAL", experienciaBase: 26 },
   ],
@@ -260,13 +260,13 @@ const estado = {
     { id: 1, codigo: "ANTORCHA_CENIZA", cantidad: 2, equipado: true, origen: "REFUGIO", detalleOrigen: "Entregado por Brasa", fechaObtencion: instante(-9) },
     { id: 2, codigo: "TINTA_PERSISTENTE", cantidad: 1, equipado: true, origen: "MISION", detalleOrigen: "Tarea cumplida: Estudiar 45 minutos sin interrupciones", fechaObtencion: instante(-5) },
     { id: 3, codigo: "MAPA_RAIDO", cantidad: 1, equipado: false, origen: "EVENTO", detalleOrigen: "El mercader de la niebla", fechaObtencion: instante(-3) },
-    { id: 4, codigo: "MARTILLO_TERMINAR", cantidad: 1, equipado: false, origen: "MAZMORRA", detalleOrigen: "Victoria sobre El Mudo de Ingles B2", fechaObtencion: instante(-12) },
+    { id: 4, codigo: "MARTILLO_TERMINAR", cantidad: 1, equipado: false, origen: "MAZMORRA", detalleOrigen: "Victoria sobre El Mudo de Inglés B2", fechaObtencion: instante(-12) },
   ],
   logros: ["PRIMER_PASO", "CONSTANTE", "PRIMER_ENEMIGO", "NIVEL_CINCO"] as string[],
   fragmentos: ["LORE_01", "LORE_02"] as string[],
   eventos: [
     { id: 1, codigo: "VIENTO_CENIZA", estado: "ACEPTADO", fechaAparicion: instante(-6), fechaRespuesta: instante(-6), resultado: "Obtuviste 60 de experiencia extra.", objetivoId: 1 },
-    { id: 2, codigo: "MERCADER_NIEBLA", estado: "ACEPTADO", fechaAparicion: instante(-3), fechaRespuesta: instante(-3), resultado: "Recibiste un item: MAPA_RAIDO.", objetivoId: 1 },
+    { id: 2, codigo: "MERCADER_NIEBLA", estado: "ACEPTADO", fechaAparicion: instante(-3), fechaRespuesta: instante(-3), resultado: "Recibiste un ítem: MAPA_RAIDO.", objetivoId: 1 },
     { id: 3, codigo: "GRIETA_DUDA", estado: "RECHAZADO", fechaAparicion: instante(-2), fechaRespuesta: instante(-2), resultado: "Decidiste seguir tu camino sin participar.", objetivoId: 1 },
   ] as Json[],
   eventoPendiente: {
@@ -287,7 +287,7 @@ const estado = {
     {
       id: 1,
       regla: "CIERRE_INMEDIATO",
-      motivo: "Se cerro una tarea semanal el mismo dia en que se creo el objetivo.",
+      motivo: "Se cerró una tarea semanal el mismo día en que se creó el objetivo.",
       evidencia: "Objetivo creado el " + dia(-1) + " y tarea 'Cerrar un entregable de la semana' marcada como cumplida hoy.",
       estado: "EN_REVISION",
       fechaDeteccion: instante(0),
@@ -296,14 +296,14 @@ const estado = {
       experienciaRevertida: 0,
       objetivoId: 3,
       tareaId: 0,
-      aviso: "El sistema no aplica ningun castigo hasta que confirmes o venza el plazo de revision.",
+      aviso: "El sistema no aplica ningún castigo hasta que confirmes o venza el plazo de revisión.",
     },
   ] as Json[],
   notificaciones: [
-    { id: 1, tipo: "MISION", titulo: "La mazmorra de Ingles B2 esta abierta", mensaje: "Llego la fecha limite. El Mudo de Ingles B2 te espera.", icono: "X", leida: false, fecha: instante(0) },
+    { id: 1, tipo: "MISION", titulo: "La mazmorra de Inglés B2 está abierta", mensaje: "Llegó la fecha límite. El Mudo de Inglés B2 te espera.", icono: "X", leida: false, fecha: instante(0) },
     { id: 2, tipo: "LOGRO", titulo: "Subiste al nivel 6", mensaje: "Escalador: las manos se te han endurecido.", icono: "^", leida: false, fecha: instante(-1) },
-    { id: 3, tipo: "RECORDATORIO", titulo: "Calculo diferencial vence pronto", mensaje: "Quedan 9 dias y tu preparacion va en 68/100.", icono: "!", leida: true, fecha: instante(-2) },
-    { id: 4, tipo: "SOSPECHA", titulo: "Revisa tu ultimo registro", mensaje: "Se cerro una tarea semanal el mismo dia en que se creo el objetivo.", icono: "!", leida: false, fecha: instante(0) },
+    { id: 3, tipo: "RECORDATORIO", titulo: "Calculo diferencial vence pronto", mensaje: "Quedan 9 días y tu preparación va en 68/100.", icono: "!", leida: true, fecha: instante(-2) },
+    { id: 4, tipo: "SOSPECHA", titulo: "Revisa tu último registro", mensaje: "Se cerró una tarea semanal el mismo día en que se creó el objetivo.", icono: "!", leida: false, fecha: instante(0) },
   ] as Json[],
   siguienteId: 100,
 };
@@ -364,9 +364,9 @@ function sembrar(): void {
       fechaLimite: dia(9),
       fechaCreacion: instante(-21),
       nivelPreparacion: 68,
-      enemigoNombre: "El Guardian de Aprobar calculo diferencial",
+      enemigoNombre: "El Guardián de Aprobar calculo diferencial",
       enemigoBiografia:
-        "Nacio de todas las paginas que alguien juro leer y nunca abrio. Habita la Biblioteca Sumergida, donde el agua borra los apuntes de los que llegaron sin preparacion. No ataca: espera, y el tiempo hace el resto.",
+        "Nacio de todas las paginas que alguien juro leer y nunca abrio. Habita la Biblioteca Sumergida, donde el agua borra los apuntes de los que llegaron sin preparación. No ataca: espera, y el tiempo hace el resto.",
       nivelMontana: 1,
       mapaX: 32,
       mapaY: 44,
@@ -374,7 +374,7 @@ function sembrar(): void {
     },
     {
       id: 2,
-      titulo: "Ingles B2",
+      titulo: "Inglés B2",
       descripcion: "Sostener una conversacion de media hora sin trabarme.",
       estado: "MAZMORRA_DISPONIBLE",
       categoriaCodigo: "IDIOMAS",
@@ -382,9 +382,9 @@ function sembrar(): void {
       fechaLimite: dia(0),
       fechaCreacion: instante(-30),
       nivelPreparacion: 82,
-      enemigoNombre: "El Mudo de Ingles B2",
+      enemigoNombre: "El Mudo de Inglés B2",
       enemigoBiografia:
-        "Un dia tuvo mil palabras y las perdio todas por no usarlas. Ahora arrebata las palabras de quien llega a su torre sin haberlas practicado. Solo retrocede ante quien le habla todos los dias.",
+        "Un día tuvo mil palabras y las perdio todas por no usarlas. Ahora arrebata las palabras de quien llega a su torre sin haberlas practicado. Solo retrocede ante quien le habla todos los días.",
       nivelMontana: 2,
       mapaX: 62,
       mapaY: 30,
@@ -402,7 +402,7 @@ function sembrar(): void {
       nivelPreparacion: 41,
       enemigoNombre: "El Inacabado de Terminar el MVP de Room Mind",
       enemigoBiografia:
-        "Es la suma de todos los proyectos que alguien empezo con entusiasmo y dejo a medias. Cada pieza suelta de su cuerpo fue la buena idea de alguien. Teme profundamente a quien termina lo que empieza.",
+        "Es la suma de todos los proyectos que alguien empezó con entusiasmo y dejo a medias. Cada pieza suelta de su cuerpo fue la buena idea de alguien. Teme profundamente a quien termina lo que empieza.",
       nivelMontana: 3,
       mapaX: 48,
       mapaY: 62,
@@ -420,7 +420,7 @@ function sembrar(): void {
       nivelPreparacion: 94,
       enemigoNombre: "El Acreedor de Ahorrar para el viaje",
       enemigoBiografia:
-        "Lleva un libro donde anota cada promesa que te hiciste y rompiste. Su cuerpo esta hecho de monedas que nunca llegaron a su destino.",
+        "Lleva un libro donde anota cada promesa que te hiciste y rompiste. Su cuerpo está hecho de monedas que nunca llegaron a su destino.",
       nivelMontana: 4,
       mapaX: 74,
       mapaY: 56,
@@ -437,7 +437,7 @@ function sembrar(): void {
           etapasSuperadas: 5,
           detalleEtapas: "5 etapas superadas",
           explicacion:
-            "Preparacion 94/100, nivel del avatar 5 (+15), bono de clase +12, items equipados +14. Poder total 135 frente a un enemigo de dificultad Normal con poder 87.",
+            "Preparación 94/100, nivel del avatar 5 (+15), bono de clase +12, ítems equipados +14. Poder total 135 frente a un enemigo de dificultad Normal con poder 87.",
           experienciaOtorgada: 156,
           experienciaPerdida: 0,
           fragmentoDesbloqueado: "LORE_02",
@@ -457,7 +457,7 @@ function sembrar(): void {
       nivelPreparacion: 37,
       enemigoNombre: "La Sombra de Correr 10 km seguidos",
       enemigoBiografia:
-        "Tiene tu cara, tu voz y tus excusas. Es el unico enemigo del mundo que conoce de antemano todos tus argumentos para no empezar hoy.",
+        "Tiene tu cara, tu voz y tus excusas. Es el único enemigo del mundo que conoce de antemano todos tus argumentos para no empezar hoy.",
       nivelMontana: 5,
       mapaX: 22,
       mapaY: 70,
@@ -474,7 +474,7 @@ function sembrar(): void {
           etapasSuperadas: 2,
           detalleEtapas: "2 de 5 etapas superadas",
           explicacion:
-            "Preparacion 37/100, nivel del avatar 6 (+18), bono de clase +12, items equipados +14. Poder total 81 frente a un enemigo de dificultad Dificil con poder 101.",
+            "Preparación 37/100, nivel del avatar 6 (+18), bono de clase +12, ítems equipados +14. Poder total 81 frente a un enemigo de dificultad Difícil con poder 101.",
           experienciaOtorgada: 0,
           experienciaPerdida: 52,
           fragmentoDesbloqueado: null,
@@ -541,7 +541,7 @@ function resumenObjetivo(objetivo: ObjetivoDemo): Json {
     (new Date(objetivo.fechaLimite).getTime() - new Date(dia(0)).getTime()) / 86400000,
   );
   const etiquetas: Record<string, string> = {
-    PREPARACION: "En preparacion",
+    PREPARACION: "En preparación",
     MAZMORRA_DISPONIBLE: "Mazmorra disponible",
     SUPERADO: "Superado",
     FALLIDO: "Fallido",
@@ -657,15 +657,15 @@ export async function responderSimulado(
       avatarCreado: camino === "/usuarios/login",
     };
   }
-  if (camino === "/usuarios/logout") return { mensaje: "Sesion cerrada." };
+  if (camino === "/usuarios/logout") return { mensaje: "Sesión cerrada." };
   if (camino === "/usuarios/recuperar-password") {
     return {
-      mensaje: "Si el correo esta registrado, recibiras un enlace valido por 30 minutos.",
+      mensaje: "Si el correo está registrado, recibirás un enlace válido por 30 minutos.",
       tokenDemostracion: "demo-token-prototipo",
     };
   }
   if (camino === "/usuarios/restablecer-password") {
-    return { mensaje: "Tu contrasena fue actualizada." };
+    return { mensaje: "Tu contraseña fue actualizada." };
   }
   if (camino === "/usuarios/me") return estado.usuario;
   if (camino === "/usuarios/me/preferencias") {
@@ -746,7 +746,7 @@ export async function responderSimulado(
       nombre: nivel.nombre,
       color: nivel.color,
       multiplicador: nivel.multiplicadorExperiencia,
-      explicacion: `Se calculo con la dificultad base de ${categoria.nombre}, la intensidad del plan de tareas y los ${dias} dias disponibles hasta la fecha limite.`,
+      explicacion: `Se calculo con la dificultad base de ${categoria.nombre}, la intensidad del plan de tareas y los ${dias} días disponibles hasta la fecha límite.`,
     };
   }
   if (camino === "/objetivos" && metodo === "GET") {
@@ -762,7 +762,7 @@ export async function responderSimulado(
     const id = estado.siguienteId++;
     const nuevo: ObjetivoDemo = {
       id,
-      titulo: String(datos.titulo ?? "Nueva mision"),
+      titulo: String(datos.titulo ?? "Nueva misión"),
       descripcion: String(datos.descripcion ?? ""),
       estado: "PREPARACION",
       categoriaCodigo: categoria.codigo,
@@ -770,7 +770,7 @@ export async function responderSimulado(
       fechaLimite: String(datos.fechaLimite ?? dia(14)),
       fechaCreacion: instante(0),
       nivelPreparacion: 0,
-      enemigoNombre: `El Guardian de ${datos.titulo}`,
+      enemigoNombre: `El Guardián de ${datos.titulo}`,
       enemigoBiografia: CATEGORIAS.find((c) => c.codigo === categoria.codigo)!.descripcion,
       nivelMontana: estado.objetivos.length + 1,
       mapaX: 30 + ((id * 17) % 50),
@@ -838,12 +838,12 @@ export async function responderSimulado(
       ),
       pronostico:
         preparacion >= 75
-          ? "Vas bien encaminado. Con este nivel de preparacion la mazmorra deberia caer sin sobresaltos."
+          ? "Vas bien encaminado. Con este nivel de preparación la mazmorra deberia caer sin sobresaltos."
           : preparacion >= 45
             ? "Vas a medio camino. Si mantienes el ritmo llegaras con margen."
-            : "La preparacion va corta. Necesitas apretar antes de la fecha limite.",
+            : "La preparación va corta. Necesitas apretar antes de la fecha límite.",
       explicacion:
-        "La dificultad de la mazmorra depende de la dificultad base de la categoria, del porcentaje de tareas que cumplas antes de la fecha limite, del nivel de tu avatar y de los items que lleves equipados.",
+        "La dificultad de la mazmorra depende de la dificultad base de la categoría, del porcentaje de tareas que cumplas antes de la fecha límite, del nivel de tu avatar y de los ítems que lleves equipados.",
     };
   }
   if (partes[0] === "objetivos" && partes[2] === "mazmorra" && partes.length === 3) {
@@ -863,9 +863,9 @@ export async function responderSimulado(
       diasRestantes: dias,
       habilitada,
       mensaje: habilitada
-        ? `La puerta esta abierta. ${objetivo.enemigoNombre} te espera al fondo de ${categoria.ambienteMazmorra}.`
+        ? `La puerta está abierta. ${objetivo.enemigoNombre} te espera al fondo de ${categoria.ambienteMazmorra}.`
         : objetivo.estado === "PREPARACION"
-          ? `Todavia estas en fase de preparacion. Faltan ${dias} dias para la fecha limite.`
+          ? `Todavía estas en fase de preparación. Faltan ${dias} días para la fecha límite.`
           : "Esta mazmorra ya fue resuelta.",
     };
   }
@@ -895,14 +895,14 @@ export async function responderSimulado(
       "Reconoces cada excusa y sigues caminando.",
       "Lo inacabado te mira pasar sin poder detenerte.",
       `Cruzas el umbral. ${objetivo.enemigoNombre} por fin se pone de pie.`,
-      "Tu ultimo golpe cae donde tenia que caer.",
+      "Tu último golpe cae donde tenía que caer.",
     ];
     const narracionesFallo = [
       "No pasas de la entrada. El suelo no te reconoce el paso.",
       "Las excusas tienen tu voz y esta vez te convencen.",
       "Lo que dejaste a medias te sujeta por los tobillos.",
       `Llegas al umbral sin aire. ${objetivo.enemigoNombre} ni se levanta.`,
-      `${objetivo.enemigoNombre} te derriba en el ultimo tramo.`,
+      `${objetivo.enemigoNombre} te derriba en el último tramo.`,
     ];
 
     const etapas: Json[] = [];
@@ -969,7 +969,7 @@ export async function responderSimulado(
       etapasTotales: 5,
       poderJugador,
       poderEnemigo,
-      explicacion: `Preparacion ${Math.round(objetivo.nivelPreparacion)}/100, nivel del avatar ${estado.avatar.nivel} (+${estado.avatar.nivel * 3}), bono de clase +${clase.bonoPreparacion}, items equipados +${bonoItems}. Poder total ${poderJugador} frente a un enemigo de dificultad ${dificultad.nombre} con poder ${poderEnemigo}.`,
+      explicacion: `Preparacion ${Math.round(objetivo.nivelPreparacion)}/100, nivel del avatar ${estado.avatar.nivel} (+${estado.avatar.nivel * 3}), bono de clase +${clase.bonoPreparacion}, ítems equipados +${bonoItems}. Poder total ${poderJugador} frente a un enemigo de dificultad ${dificultad.nombre} con poder ${poderEnemigo}.`,
       narracion: victoria
         ? `${objetivo.enemigoNombre} se deshace en ceniza y el aire se queda quieto. Lo que viniste a hacer, lo hiciste.`
         : `Caes en la etapa ${superadas + 1}. ${objetivo.enemigoNombre} no celebra: solo vuelve a su sitio, como si siempre hubiera sabido que ibas a volver. Las tareas que si cumpliste siguen contando.`,
@@ -1000,7 +1000,7 @@ export async function responderSimulado(
       intentosAnteriores: objetivo.intentos.length,
       tareasRegeneradas: 0,
       nivelPreparacion: Math.round(objetivo.nivelPreparacion),
-      mensaje: "Nuevo ciclo de preparacion abierto.",
+      mensaje: "Nuevo ciclo de preparación abierto.",
     };
   }
   if (partes[0] === "objetivos" && partes[2] === "tareas") {
@@ -1039,10 +1039,10 @@ export async function responderSimulado(
       tareaId: tarea.id,
       titulo: tarea.titulo,
       requisitos: [
-        `Registrar el cumplimiento dentro del periodo valido: del ${tarea.periodoInicio} al ${tarea.periodoFin}.`,
-        "Confirmar de forma explicita que la tarea quedo hecha.",
+        `Registrar el cumplimiento dentro del periodo válido: del ${tarea.periodoInicio} al ${tarea.periodoFin}.`,
+        "Confirmar de forma explicita que la tarea quedó hecha.",
         tarea.requiereEvidencia
-          ? "Adjuntar una nota corta describiendo que hiciste (obligatorio en esta categoria)."
+          ? "Adjuntar una nota corta describiendo qué hiciste (obligatorio en esta categoría)."
           : "Puedes agregar una nota de respaldo, aunque no es obligatoria.",
         "Dejar al menos 2 minutos entre un registro y el siguiente del mismo objetivo.",
       ],
@@ -1198,7 +1198,7 @@ export async function responderSimulado(
         titulo: abierto ? fragmento.titulo : "Fragmento sellado",
         cuerpo: abierto
           ? fragmento.cuerpo
-          : "Este fragmento se revelara cuando superes una mazmorra mas.",
+          : "Este fragmento se revelara cuando superes una mazmorra más.",
       };
     });
   }
@@ -1241,7 +1241,7 @@ export async function responderSimulado(
   if (camino === "/refugio") {
     return {
       disponible: true,
-      mensaje: "El fuego esta encendido. Hay gente dentro que subio antes que tu.",
+      mensaje: "El fuego esta encendido. Hay gente dentro que subió antes que tu.",
       animo: "BUEN_AVANCE",
       racha: 5,
       objetivosEnPreparacion: estado.objetivos.filter((o) => o.estado === "PREPARACION").length,
@@ -1275,7 +1275,7 @@ export async function responderSimulado(
       sprite: personaje.sprite,
       animo: "BUEN_AVANCE",
       dialogo: textos[Math.floor(Math.random() * textos.length)],
-      retroalimentacion: "Tu preparacion de 'Aprobar calculo diferencial' va en 68/100.",
+      retroalimentacion: "Tu preparación de 'Aprobar calculo diferencial' va en 68/100.",
       racha: 5,
       entrega: {
         entregado: entrego,
@@ -1283,7 +1283,7 @@ export async function responderSimulado(
         motivo: entrego
           ? `${personaje.nombre} te entrega algo que ya no necesita.`
           : personaje.diasParaProximaEntrega > 0
-            ? `Ya recibiste el item maximo permitido en el periodo. Podras recibir el siguiente en ${personaje.diasParaProximaEntrega} dias.`
+            ? `Ya recibiste el ítem máximo permitido en el periodo. Podrás recibir el siguiente en ${personaje.diasParaProximaEntrega} dias.`
             : `Necesitas una racha de ${personaje.rachaRequerida} tareas cumplidas. Llevas 5.`,
       },
     };
@@ -1301,7 +1301,7 @@ export async function responderSimulado(
     if (pendiente) {
       const resultado = participa
         ? "Obtuviste 35 de experiencia extra."
-        : "Rodeaste el evento. No se aplico ninguna penalizacion.";
+        : "Rodeaste el evento. No se aplico ninguna penalización.";
       if (participa) estado.avatar.experiencia += 35;
       estado.eventos.unshift({
         ...pendiente,
@@ -1321,7 +1321,7 @@ export async function responderSimulado(
         MERCADER_NIEBLA: { nombre: "El mercader de la niebla", descripcion: "Aparece una figura con un fardo a la espalda.", sprite: "?", tipoEfecto: "ENTREGA_ITEM" },
         GRIETA_DUDA: { nombre: "La grieta de la duda", descripcion: "El camino se abre y escuchas tu propia voz diciendote que no vas a lograrlo.", sprite: "!", tipoEfecto: "RETO_TEMPORAL" },
         ECO_CUMBRE: { nombre: "Eco de la cumbre", descripcion: "Un sonido baja desde arriba y sientes que alguien lleva la cuenta de tu esfuerzo.", sprite: "^", tipoEfecto: "BONO_EXPERIENCIA" },
-        HOGUERA_AJENA: { nombre: "Hoguera ajena", descripcion: "Encuentras los restos tibios de la hoguera de alguien que subio antes.", sprite: "o", tipoEfecto: "ENTREGA_ITEM" },
+        HOGUERA_AJENA: { nombre: "Hoguera ajena", descripcion: "Encuentras los restos tibios de la hoguera de alguien que subió antes.", sprite: "o", tipoEfecto: "ENTREGA_ITEM" },
       }[String(evento.codigo)] ?? { nombre: String(evento.codigo), descripcion: "", sprite: "?", tipoEfecto: null };
       return { ...evento, ...definicion };
     });
@@ -1352,7 +1352,7 @@ export async function responderSimulado(
         experienciaRevertida: 38,
         tareasParaRedencion: 3,
         escena:
-          "El Que Cuenta los Dias levanta la vista de su libro y, por primera vez, encuentra un numero que no cuadra. No grita. Solo tacha la linea de mas y sigue contando. Sobre la ladera queda una marca tibia que se borrara sola cuando vuelvas a cumplir de verdad.",
+          "El Que Cuenta los Días levanta la vista de su libro y, por primera vez, encuentra un número que no cuadra. No grita. Solo tacha la linea de más y sigue contando. Sobre la ladera queda una marca tibia que se borrara sola cuando vuelvas a cumplir de verdad.",
         mensaje: "El castigo es proporcional y recuperable: lo que cumpliste de verdad no se borro.",
       };
     }

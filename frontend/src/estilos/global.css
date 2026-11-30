@@ -73,6 +73,7 @@ body {
   font-family: var(--fuente-cuerpo);
   font-size: 20px;
   line-height: 1.45;
+  overflow-wrap: anywhere;
   /* Textura de ceniza: dos capas de puntos que simulan grano de pixel */
   background-image:
     radial-gradient(var(--ceniza-700) 1px, transparent 1px),
@@ -206,6 +207,8 @@ a:hover {
 .pixel-boton {
   font-family: var(--fuente-titulo);
   font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: normal;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--ceniza-900);
@@ -213,6 +216,7 @@ a:hover {
   border: var(--borde) solid var(--ceniza-900);
   padding: 12px 16px;
   cursor: pointer;
+  max-width: 100%;
   box-shadow: 5px 5px 0 0 var(--brasa-oscura);
   transition: none;
   display: inline-flex;
@@ -309,6 +313,7 @@ input[type="number"],
 select,
 textarea {
   width: 100%;
+  min-width: 0;
   font-family: var(--fuente-cuerpo);
   font-size: 20px;
   color: var(--hueso);
@@ -418,7 +423,7 @@ textarea {
   border: 3px solid currentColor;
   color: var(--hueso-apagado);
   background: var(--ceniza-900);
-  white-space: nowrap;
+  max-width: 100%;
 }
 
 .insignia--brasa {
@@ -481,11 +486,15 @@ textarea {
 }
 
 .rejilla--2 {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 
 .rejilla--3 {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+.rejilla--amplia {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
 .fila {
@@ -494,8 +503,23 @@ textarea {
   align-items: center;
 }
 
+.fila > *,
+.columna > *,
+.rejilla > * {
+  min-width: 0;
+}
+
 .fila--entre {
   justify-content: space-between;
+}
+
+.fila:has(> :is(button, .pixel-boton)) {
+  flex-wrap: wrap;
+}
+
+.fila > :is(button, .pixel-boton) {
+  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .fila--envuelve {
@@ -590,6 +614,69 @@ textarea {
   animation: temblor 0.4s steps(2, end);
 }
 
+/* Cabecera y navegación principal */
+.marco__avatar {
+  flex: 1 1 240px;
+  min-width: 0;
+  gap: 10px;
+}
+
+.marco__menu {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 124px), 1fr));
+  gap: 6px;
+}
+
+.marco__enlace {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px;
+  font: 9px/1.5 var(--fuente-titulo);
+  text-transform: uppercase;
+  border: 3px solid var(--ceniza-500);
+  background: var(--ceniza-800);
+  color: var(--hueso-apagado);
+}
+
+.marco__enlace[aria-current="page"] {
+  border-color: var(--brasa);
+  background: var(--brasa-oscura);
+  color: var(--hueso);
+}
+
+@media (min-width: 900px) and (min-height: 640px) {
+  .marco__cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 16px;
+  }
+
+  .pixel-marco {
+    padding: 12px;
+  }
+
+  button,
+  .pixel-boton {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .fila--entre {
+    flex-wrap: wrap;
+  }
+}
+
 /* Barra de desplazamiento en bloques */
 ::-webkit-scrollbar {
   width: 14px;
@@ -607,4 +694,61 @@ textarea {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--brasa-oscura);
+}
+
+/* Portada */
+.portada__contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 940px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .portada__contenido {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.marco__menu-barra {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .marco__navegacion {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+  }
+
+  .marco__menu-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .marco__menu-barra .pixel-boton {
+    min-height: 44px;
+  }
+
+  .marco__menu {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 12px 16px;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    background: var(--ceniza-700);
+    border-bottom: 4px solid var(--ceniza-600);
+    box-shadow: 0 4px 0 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .marco__menu--abierto {
+    display: grid;
+  }
 }

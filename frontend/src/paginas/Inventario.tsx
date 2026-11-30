@@ -51,7 +51,7 @@ export function Inventario() {
       await api.patch(`/inventario/${id}/equipar`);
       await cargar();
     } catch (e) {
-      setError(e instanceof ErrorApi ? e.message : "No se pudo equipar el item");
+      setError(e instanceof ErrorApi ? e.message : "No se pudo equipar el ítem");
     }
   };
 
@@ -78,13 +78,13 @@ export function Inventario() {
         {items.length === 0 ? (
           <Vacio
             glifo="="
-            titulo="Todavia no tienes nada"
-            detalle="Los items llegan al cumplir hitos de tareas, al vencer mazmorras, de manos de los personajes del refugio o por eventos especiales."
+            titulo="Todavía no tienes nada"
+            detalle="Los ítems llegan al cumplir hitos de tareas, al vencer mazmorras, de manos de los personajes del refugio o por eventos especiales."
           />
         ) : (
           <>
             <p className="apagado pequeno">
-              Equipa los items antes de entrar a una mazmorra: su bono cuenta en
+              Equipa los ítems antes de entrar a una mazmorra: su bono cuenta en
               la resolucion del enfrentamiento.
             </p>
             <div className="rejilla rejilla--2">
