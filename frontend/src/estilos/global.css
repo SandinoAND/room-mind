@@ -721,6 +721,66 @@ textarea {
   }
 }
 
+/* ==========================================================================
+   Aviso de servidor dormido: cuadro de dialogo al pie, como en un RPG.
+   Va sobre los dialogos (8000) y bajo las lineas de barrido (9000).
+   ========================================================================== */
+
+.aviso-servidor {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 8500;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.aviso-servidor__caja {
+  width: 100%;
+  max-width: 500px;
+  pointer-events: auto;
+}
+
+/* Hueco al final de la pagina, solo en pantallas angostas: deja subir el
+   contenido por encima del aviso para que nada quede tapado (por ejemplo, el
+   formulario de la portada en movil). */
+.aviso-servidor__hueco {
+  display: none;
+}
+
+.aviso-servidor__caja[data-fase="listo"] {
+  border-color: var(--musgo);
+}
+
+.aviso-servidor__cuerpo {
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 767px) {
+  .aviso-servidor__hueco {
+    display: block;
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .aviso-servidor {
+    bottom: 8px;
+    padding: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-servidor .entra,
+  .aviso-servidor .flota {
+    animation: none;
+  }
+}
+
 
 .marco__menu-barra {
   display: none;

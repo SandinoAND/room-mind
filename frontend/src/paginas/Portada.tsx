@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ErrorApi, api } from "../api/cliente";
+import { ErrorApi, api, despertarServidor } from "../api/cliente";
 import type { Sesion } from "../api/tipos";
 import { Aviso, Boton, Campo, Panel } from "../componentes/base";
 import { SpriteAvatar } from "../componentes/SpriteAvatar";
@@ -25,6 +25,11 @@ export function Portada() {
   const [campoError, setCampoError] = useState<string | undefined>();
   const [mensaje, setMensaje] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+
+  // Si el servidor dormia, empieza a despertar mientras el jugador escribe.
+  useEffect(() => {
+    despertarServidor();
+  }, []);
 
   const limpiar = () => {
     setError(null);
