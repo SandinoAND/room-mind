@@ -10,6 +10,14 @@
 > el frontend. Si se fusiona la rama del frontend antes de tener la API en
 > línea, la versión de Vercel quedará apuntando a una API inexistente.
 
+### Dónde quedó desplegado
+
+| Pieza | Dónde |
+|---|---|
+| Base de datos | Neon, proyecto `room-mind` en la organización de Andrés, AWS US West 2 (Oregon), PostgreSQL 17 |
+| API | Render, servicio `room-mind-api` (Blueprint `room-mind`): `https://room-mind-api.onrender.com/api` |
+| Frontend | Vercel, proyecto `room-mind`: `https://room-mind.vercel.app`, con `VITE_API_URL` en Production y Preview |
+
 ---
 
 ## 1. Base de datos en Neon
@@ -17,13 +25,16 @@
 1. Crear cuenta en Neon → **New project** → nombre `room-mind`, región
    *AWS US West 2 (Oregon)*, la misma del backend en Render, para que las
    consultas no crucen el continente.
-2. En **Connection details** copiar la cadena de conexión. Se ve así:
-   `postgresql://USUARIO:CLAVE@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require`
+2. Abrir **Connect**, **desactivar "Connection pooling"** (el backend ya
+   trae su propio pool, Hikari, y el driver de PostgreSQL se lleva mejor con
+   la conexión directa) y copiar la cadena de conexión. Se ve así, sin
+   `-pooler` en el host:
+   `postgresql://USUARIO:CLAVE@ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require`
 3. Separarla en tres valores para Spring Boot:
 
 | Variable | Valor |
 |---|---|
-| `ROOMMIND_DB_URL` | `jdbc:postgresql://ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require` |
+| `ROOMMIND_DB_URL` | `jdbc:postgresql://ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require` |
 | `ROOMMIND_DB_USER` | `USUARIO` |
 | `ROOMMIND_DB_PASSWORD` | `CLAVE` |
 
@@ -50,8 +61,10 @@ Sin Blueprint también funciona: **New → Web Service** → runtime *Docker*,
 variables de entorno de `render.yaml`.
 
 **Plan gratuito:** el servicio se duerme tras 15 minutos sin uso y la primera
-petición después tarda ~1 minuto en despertarlo. Antes de una presentación,
-abrir `/api/salud` un par de minutos antes. Mientras duerme, los jobs
+petición después tarda entre 1 y 2 minutos en despertarlo (la instancia tiene
+una décima de CPU; el primer arranque, que crea las tablas y siembra los
+catálogos, tardó unos 2 minutos). Antes de una presentación, abrir
+`/api/salud` un par de minutos antes. Mientras duerme, los jobs
 programados (`TareasProgramadas`) no corren; se ponen al día en su siguiente
 ejecución con el servicio despierto.
 
