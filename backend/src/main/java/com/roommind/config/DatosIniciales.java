@@ -1,5 +1,7 @@
 package com.roommind.config;
 
+import java.util.Objects;
+
 import com.roommind.catalogo.Caido;
 import com.roommind.catalogo.CaidoRepositorio;
 import com.roommind.catalogo.CategoriaObjetivo;
@@ -97,7 +99,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (clases.count() > 0) {
             return;
         }
-        clases.saveAll(List.of(
+        clases.saveAll(Objects.requireNonNull(List.of(
                 new ClaseAvatar("GUERRERO", "Guerrero",
                         "Resiste donde otros abandonan. Gana ventaja cuando el plazo aprieta "
                                 + "y las tareas se acumulan.", 10, "rojo", "@"),
@@ -113,14 +115,14 @@ public class DatosIniciales implements ApplicationRunner {
                 new ClaseAvatar("GUARDIAN", "Guardian",
                         "Protege lo que ya ha ganado. Reduce la penalizacion sufrida al ser "
                                 + "derrotado en la mazmorra.", 7, "azul", "+")
-        ));
+        )));
     }
 
     private void cargarEvoluciones() {
         if (evoluciones.count() > 0) {
             return;
         }
-        evoluciones.saveAll(List.of(
+        evoluciones.saveAll(Objects.requireNonNull(List.of(
                 new NivelEvolucion(1, 1, "Nacido de las cenizas",
                         "Acabas de llegar a la orilla. Nadie conoce tu nombre todavia."),
                 new NivelEvolucion(3, 2, "Caminante",
@@ -131,7 +133,7 @@ public class DatosIniciales implements ApplicationRunner {
                         "Tu figura cambia: el equipo ya no es prestado, es tuyo."),
                 new NivelEvolucion(15, 5, "Rival de los dioses",
                         "Hay un brillo en ti que incomoda a los que habitan la cumbre.")
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -142,13 +144,13 @@ public class DatosIniciales implements ApplicationRunner {
         if (dificultades.count() > 0) {
             return;
         }
-        dificultades.saveAll(List.of(
+        dificultades.saveAll(Objects.requireNonNull(List.of(
                 new NivelDificultad("CACHORRITO", "Cachorrito", 0.8, 1, "o", "#7ee787"),
                 new NivelDificultad("FACIL", "Facil", 1.0, 2, "o", "#9be9a8"),
                 new NivelDificultad("NORMAL", "Normal", 1.3, 3, "x", "#e3b341"),
                 new NivelDificultad("DIFICIL", "Dificil", 1.7, 4, "x", "#f0883e"),
                 new NivelDificultad("SANGRE", "Vas a llorar sangre", 2.2, 5, "X", "#f85149")
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -159,7 +161,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (categorias.count() > 0) {
             return;
         }
-        categorias.saveAll(List.of(
+        categorias.saveAll(Objects.requireNonNull(List.of(
                 new CategoriaObjetivo("ESTUDIOS", "Estudios",
                         "Carreras, cursos, certificaciones y todo lo que exige sentarse a aprender.",
                         62, "La Biblioteca Sumergida",
@@ -204,7 +206,7 @@ public class DatosIniciales implements ApplicationRunner {
                                 + "buena idea de alguien. Teme profundamente a quien termina "
                                 + "lo que empieza.",
                         "P", "#f0883e", 48, true)
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -215,7 +217,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (items.count() > 0) {
             return;
         }
-        items.saveAll(List.of(
+        items.saveAll(Objects.requireNonNull(List.of(
                 new ItemCatalogo("ANTORCHA_CENIZA", "Antorcha de ceniza",
                         "Arde con lo que ya se quemo. Ilumina una etapa mas de la mazmorra.",
                         Enums.TipoItem.APOYO, Enums.Rareza.COMUN, "i", 5, "CACHORRITO"),
@@ -246,7 +248,7 @@ public class DatosIniciales implements ApplicationRunner {
                 new ItemCatalogo("AMULETO_SEGUNDA", "Amuleto de la segunda vuelta",
                         "Lo llevan los que volvieron a intentarlo despues de caer.",
                         Enums.TipoItem.APOYO, Enums.Rareza.EPICO, "O", 12, null)
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -257,7 +259,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (logros.count() > 0) {
             return;
         }
-        logros.saveAll(List.of(
+        logros.saveAll(Objects.requireNonNull(List.of(
                 new LogroCatalogo("PRIMER_PASO", "Primer paso",
                         "Cumpliste tu primera tarea en la fase de preparacion.", "*",
                         Enums.CondicionLogro.TAREAS_CUMPLIDAS, 1),
@@ -285,7 +287,7 @@ public class DatosIniciales implements ApplicationRunner {
                 new LogroCatalogo("TRES_METAS", "Tres metas conquistadas",
                         "Superaste tres objetivos completos.", "C",
                         Enums.CondicionLogro.OBJETIVOS_SUPERADOS, 3)
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -296,7 +298,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (lore.count() > 0) {
             return;
         }
-        lore.saveAll(List.of(
+        lore.saveAll(Objects.requireNonNull(List.of(
                 new FragmentoLore("LORE_01", 1, "El mar de las cenizas",
                         "Antes de la montana habia un mar, y en ese mar flotaba todo lo que "
                                 + "el mundo no llego a hacer. Cada promesa roto se hundia y, "
@@ -338,7 +340,7 @@ public class DatosIniciales implements ApplicationRunner {
                                 + "cenizas de una meta reintentada son las unicas que no "
                                 + "pesan.",
                         6)
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -349,7 +351,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (personajes.count() > 0) {
             return;
         }
-        personajes.saveAll(List.of(
+        personajes.saveAll(Objects.requireNonNull(List.of(
                 new PersonajeRefugio("BRASA", "Brasa", "La que mantiene el fuego",
                         "Llego al refugio con una meta que nunca cumplio y se quedo "
                                 + "cuidando el fuego para los demas. No pregunta como vas: "
@@ -373,9 +375,9 @@ public class DatosIniciales implements ApplicationRunner {
                         "No da consejos. Da pan. Sostiene que casi todo el mundo se rinde "
                                 + "con hambre.",
                         "H", 1, "PAN_REFUGIO", 1)
-        ));
+        )));
 
-        dialogos.saveAll(List.of(
+        dialogos.saveAll(Objects.requireNonNull(List.of(
                 // Brasa
                 new DialogoRefugio("BRASA", Enums.EstadoAnimo.BUEN_AVANCE,
                         "Vienes con olor a trabajo hecho. Sientate, el fuego esta alto hoy."),
@@ -438,14 +440,14 @@ public class DatosIniciales implements ApplicationRunner {
                         "Nadie sube con el estomago vacio. Toma, y sube."),
                 new DialogoRefugio("HORNO", Enums.EstadoAnimo.TRAS_DERROTA,
                         "Esto lo guardaba para hoy. Siempre guardo para los que vuelven.")
-        ));
+        )));
     }
 
     private void cargarCaidos() {
         if (caidos.count() > 0) {
             return;
         }
-        caidos.saveAll(List.of(
+        caidos.saveAll(Objects.requireNonNull(List.of(
                 new Caido("SIRA", "Sira la de los cien comienzos",
                         "Subio la montana cien veces y cien veces cambio de objetivo a mitad "
                                 + "de camino. Tenia talento para empezar como nadie en el "
@@ -474,7 +476,7 @@ public class DatosIniciales implements ApplicationRunner {
                                 + "que nadie y se quedo sin nadie que le dijera que ya era "
                                 + "suficiente.",
                         "Nunca pidio ayuda.", "b", 4)
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -485,7 +487,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (eventos.count() > 0) {
             return;
         }
-        eventos.saveAll(List.of(
+        eventos.saveAll(Objects.requireNonNull(List.of(
                 new EventoCatalogo("VIENTO_CENIZA", "Viento de ceniza",
                         "Un viento sube de la orilla y te empuja ladera arriba. Si lo "
                                 + "aprovechas ahora, el esfuerzo de hoy cuenta doble.",
@@ -507,7 +509,7 @@ public class DatosIniciales implements ApplicationRunner {
                         "Encuentras los restos tibios de la hoguera de alguien que subio "
                                 + "antes. Junto a las brasas quedo algo que ya no le sirve.",
                         Enums.TipoEfecto.ENTREGA_ITEM, 0, "ANTORCHA_CENIZA", 20, "o", 6)
-        ));
+        )));
     }
 
     // ------------------------------------------------------------------
@@ -518,7 +520,7 @@ public class DatosIniciales implements ApplicationRunner {
         if (plantillas.count() > 0) {
             return;
         }
-        plantillas.saveAll(List.of(
+        plantillas.saveAll(Objects.requireNonNull(List.of(
                 // Estudios
                 new PlantillaTarea("ESTUDIOS", "Estudiar 45 minutos sin interrupciones",
                         Enums.Periodicidad.DIARIA, 12),
@@ -558,6 +560,6 @@ public class DatosIniciales implements ApplicationRunner {
                         Enums.Periodicidad.SEMANAL, 38),
                 new PlantillaTarea("PROYECTOS", "Mostrar el avance a alguien y pedir "
                         + "retroalimentacion", Enums.Periodicidad.MENSUAL, 58)
-        ));
+        )));
     }
 }

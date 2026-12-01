@@ -1,5 +1,7 @@
 package com.roommind.shared;
 
+import java.util.Objects;
+
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -15,7 +17,7 @@ public class ManejadorErrores {
 
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<Map<String, Object>> apiException(ApiException ex) {
-        return ResponseEntity.status(ex.getEstado())
+        return ResponseEntity.status(Objects.requireNonNull(ex.getEstado()))
                 .body(cuerpo(ex.getEstado(), ex.getMessage(), ex.getCampo()));
     }
 

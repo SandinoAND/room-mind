@@ -1,10 +1,11 @@
 package com.roommind.objetivo;
 
+import java.util.Objects;
+
 import com.roommind.catalogo.NivelDificultad;
 import com.roommind.catalogo.NivelDificultadRepositorio;
 import com.roommind.honestidad.HonestidadServicio;
 import com.roommind.honestidad.Sospecha;
-import com.roommind.progreso.NotificacionServicio;
 import com.roommind.recompensa.RecompensaServicio;
 import com.roommind.shared.ApiException;
 import com.roommind.shared.Enums;
@@ -35,20 +36,18 @@ public class TareaServicio {
     private final NivelDificultadRepositorio dificultades;
     private final RecompensaServicio recompensas;
     private final HonestidadServicio honestidad;
-    private final NotificacionServicio notificaciones;
     private final ObjetivoServicio objetivoServicio;
 
     public TareaServicio(TareaRepositorio tareas, ObjetivoRepositorio objetivos,
                          UsuarioRepositorio usuarios, NivelDificultadRepositorio dificultades,
                          RecompensaServicio recompensas, HonestidadServicio honestidad,
-                         NotificacionServicio notificaciones, ObjetivoServicio objetivoServicio) {
+                         ObjetivoServicio objetivoServicio) {
         this.tareas = tareas;
         this.objetivos = objetivos;
         this.usuarios = usuarios;
         this.dificultades = dificultades;
         this.recompensas = recompensas;
         this.honestidad = honestidad;
-        this.notificaciones = notificaciones;
         this.objetivoServicio = objetivoServicio;
     }
 
@@ -64,7 +63,7 @@ public class TareaServicio {
     // ------------------------------------------------------------------
 
     public Map<String, Object> requisitos(Long usuarioId, Long tareaId) {
-        Tarea tarea = tareas.findById(tareaId)
+        Tarea tarea = tareas.findById(Objects.requireNonNull(tareaId))
                 .orElseThrow(() -> ApiException.noEncontrado("La tarea"));
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, tarea.getObjetivoId());
         return honestidad.requisitos(tarea, objetivo);
@@ -77,7 +76,7 @@ public class TareaServicio {
     @Transactional
     public ResultadoCumplimiento completar(Long usuarioId, Long tareaId, String evidencia,
                                               String imagenEvidencia) {
-        Tarea tarea = tareas.findById(tareaId)
+        Tarea tarea = tareas.findById(Objects.requireNonNull(tareaId))
                 .orElseThrow(() -> ApiException.noEncontrado("La tarea"));
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, tarea.getObjetivoId());
 
@@ -89,7 +88,7 @@ public class TareaServicio {
         // Reglas de honestidad: ventana valida, evidencia y frecuencia (HE-10-HU02).
         honestidad.validarCumplimiento(tarea, objetivo, evidencia);
 
-        Usuario usuario = usuarios.findById(usuarioId)
+        Usuario usuario = usuarios.findById(Objects.requireNonNull(usuarioId))
                 .orElseThrow(() -> ApiException.noEncontrado("El usuario"));
 
         validarImagen(imagenEvidencia);
@@ -103,8 +102,8 @@ public class TareaServicio {
         objetivos.save(objetivo);
 
         // Experiencia ajustada por la dificultad del objetivo (HE-05-HU01).
-        double multiplicador = dificultades.findById(objetivo.getDificultadCodigo())
-                .map(NivelDificultad::getMultiplicadorExperiencia).orElse(1.0);
+        double multiplicador = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo()))
+                .map(valor -> valor.getMultiplicadorExperiencia()).orElse(1.0);
         int experiencia = (int) Math.round(tarea.getExperienciaBase() * multiplicador);
 
         // Items: solo en hitos, para que conserven su valor.
@@ -112,8 +111,8 @@ public class TareaServicio {
         long cumplidasObjetivo = tareas.countByObjetivoIdAndEstado(objetivo.getId(),
                 Enums.EstadoTarea.CUMPLIDA);
         if (cumplidasObjetivo % 5 == 0) {
-            int orden = dificultades.findById(objetivo.getDificultadCodigo())
-                    .map(NivelDificultad::getOrden).orElse(3);
+            int orden = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo()))
+                    .map(valor -> valor.getOrden()).orElse(3);
             String item = recompensas.itemParaDificultad(orden);
             if (item != null) {
                 items.add(item);
@@ -137,8 +136,8 @@ public class TareaServicio {
         int progreso = (int) Math.round(cumplidasObjetivo * 100.0 / total);
         return new ResultadoCumplimiento(entrega,
                 (int) Math.round(objetivo.getNivelPreparacion()), progreso,
-                sospecha.map(Sospecha::getId).orElse(null),
-                sospecha.map(Sospecha::getMotivo).orElse(null),
+                sospecha.map(valor -> valor.getId()).orElse(null),
+                sospecha.map(valor -> valor.getMotivo()).orElse(null),
                 levantada, entrega.mensaje());
     }
 
@@ -212,7 +211,7 @@ public class TareaServicio {
         long incumplidas = tareas.countByObjetivoIdAndEstado(objetivoId,
                 Enums.EstadoTarea.INCUMPLIDA);
 
-        NivelDificultad base = dificultades.findById(objetivo.getDificultadCodigo()).orElse(null);
+        NivelDificultad base = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo())).orElse(null);
         int dificultadBase = base == null ? 60 : (int) (base.getOrden() * 20);
         int porcentajeCumplido = (int) Math.round(cumplidas * 100.0 / total);
 
@@ -268,7 +267,7 @@ public class TareaServicio {
         for (Tarea tarea : vencidas) {
             tarea.marcarIncumplida();
             tareas.save(tarea);
-            objetivos.findById(tarea.getObjetivoId()).ifPresent(objetivo -> {
+            objetivos.findById(Objects.requireNonNull(tarea.getObjetivoId())).ifPresent(objetivo -> {
                 long total = Math.max(1, tareas.countByObjetivoId(objetivo.getId()));
                 objetivo.ajustarPreparacion(-(100.0 / total) * 0.5);
                 objetivos.save(objetivo);

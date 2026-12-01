@@ -6,6 +6,7 @@ import com.roommind.shared.ApiException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -86,7 +87,7 @@ public class AvatarServicio {
                 avatar.setRasgo(validar(rasgo, RASGOS, "rasgo"));
             }
         }
-        return avatares.save(avatar);
+        return avatares.save(Objects.requireNonNull(avatar));
     }
 
     /** Historial cronologico de niveles alcanzados (HE-02-HU05). */
@@ -98,7 +99,7 @@ public class AvatarServicio {
     /** Vista del avatar lista para el frontend, con su progreso de nivel. */
     public Map<String, Object> vista(Long usuarioId) {
         Avatar avatar = obtener(usuarioId);
-        ClaseAvatar clase = clases.findById(avatar.getClaseCodigo()).orElse(null);
+        ClaseAvatar clase = clases.findById(Objects.requireNonNull(avatar.getClaseCodigo())).orElse(null);
 
         Map<String, Object> salida = new LinkedHashMap<>();
         salida.put("id", avatar.getId());

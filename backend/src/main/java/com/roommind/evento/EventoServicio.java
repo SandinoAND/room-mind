@@ -1,5 +1,7 @@
 package com.roommind.evento;
 
+import java.util.Objects;
+
 import com.roommind.catalogo.EventoCatalogo;
 import com.roommind.catalogo.EventoCatalogoRepositorio;
 import com.roommind.objetivo.Objetivo;
@@ -8,7 +10,6 @@ import com.roommind.progreso.NotificacionServicio;
 import com.roommind.recompensa.RecompensaServicio;
 import com.roommind.shared.ApiException;
 import com.roommind.shared.Enums;
-import com.roommind.usuario.Usuario;
 import com.roommind.usuario.UsuarioRepositorio;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -99,7 +100,7 @@ public class EventoServicio {
                 enPreparacion.get(0).getId());
         eventos.save(registro);
 
-        usuarios.findById(usuarioId).ifPresent(usuario ->
+        usuarios.findById(Objects.requireNonNull(usuarioId)).ifPresent(usuario ->
                 notificaciones.crear(usuario, Enums.TipoNotificacion.EVENTO,
                         elegido.getNombre(), elegido.getDescripcion(), elegido.getSprite()));
 
@@ -117,7 +118,7 @@ public class EventoServicio {
         if (registro.getEstado() != Enums.EstadoEvento.PENDIENTE) {
             throw ApiException.conflicto("Este evento ya fue respondido", "estado");
         }
-        EventoCatalogo definicion = catalogo.findById(registro.getEventoCodigo())
+        EventoCatalogo definicion = catalogo.findById(Objects.requireNonNull(registro.getEventoCodigo()))
                 .orElseThrow(() -> ApiException.noEncontrado("La definicion del evento"));
 
         Map<String, Object> salida = new LinkedHashMap<>();
@@ -174,15 +175,15 @@ public class EventoServicio {
     }
 
     private Map<String, Object> vista(EventoUsuario registro) {
-        Optional<EventoCatalogo> definicion = catalogo.findById(registro.getEventoCodigo());
+        Optional<EventoCatalogo> definicion = catalogo.findById(Objects.requireNonNull(registro.getEventoCodigo()));
         Map<String, Object> salida = new LinkedHashMap<>();
         salida.put("id", registro.getId());
         salida.put("codigo", registro.getEventoCodigo());
-        salida.put("nombre", definicion.map(EventoCatalogo::getNombre)
+        salida.put("nombre", definicion.map(valor -> valor.getNombre())
                 .orElse(registro.getEventoCodigo()));
-        salida.put("descripcion", definicion.map(EventoCatalogo::getDescripcion).orElse(""));
-        salida.put("sprite", definicion.map(EventoCatalogo::getSprite).orElse("?"));
-        salida.put("tipoEfecto", definicion.map(EventoCatalogo::getTipoEfecto).orElse(null));
+        salida.put("descripcion", definicion.map(valor -> valor.getDescripcion()).orElse(""));
+        salida.put("sprite", definicion.map(valor -> valor.getSprite()).orElse("?"));
+        salida.put("tipoEfecto", definicion.map(valor -> valor.getTipoEfecto()).orElse(null));
         salida.put("estado", registro.getEstado());
         salida.put("fechaAparicion", registro.getFechaAparicion());
         salida.put("fechaRespuesta", registro.getFechaRespuesta());

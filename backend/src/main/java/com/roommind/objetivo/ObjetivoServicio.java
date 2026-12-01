@@ -1,5 +1,7 @@
 package com.roommind.objetivo;
 
+import java.util.Objects;
+
 import com.roommind.catalogo.CategoriaObjetivo;
 import com.roommind.catalogo.CategoriaObjetivoRepositorio;
 import com.roommind.catalogo.NivelDificultad;
@@ -202,7 +204,7 @@ public class ObjetivoServicio {
                 : Math.max(1, ChronoUnit.DAYS.between(LocalDate.now(), fechaLimite));
         String codigo = calcularDificultad(categoria,
                 definiciones == null ? List.of() : definiciones, dias);
-        NivelDificultad nivel = dificultades.findById(codigo).orElse(null);
+        NivelDificultad nivel = dificultades.findById(Objects.requireNonNull(codigo)).orElse(null);
 
         Map<String, Object> salida = new LinkedHashMap<>();
         salida.put("codigo", codigo);
@@ -238,7 +240,7 @@ public class ObjetivoServicio {
         }
         if (titulo != null && !titulo.isBlank()) {
             objetivo.setTitulo(titulo.trim());
-            categorias.findById(objetivo.getCategoriaCodigo()).ifPresent(categoria ->
+            categorias.findById(Objects.requireNonNull(objetivo.getCategoriaCodigo())).ifPresent(categoria ->
                     objetivo.setEnemigoNombre(categoria.getPlantillaNombreEnemigo()
                             .replace("{objetivo}", titulo.trim())));
         }
@@ -293,9 +295,9 @@ public class ObjetivoServicio {
         LocalDate hoy = LocalDate.now();
         long diasRestantes = objetivo.diasRestantes(hoy);
 
-        Optional<CategoriaObjetivo> categoria = categorias.findById(objetivo.getCategoriaCodigo());
+        Optional<CategoriaObjetivo> categoria = categorias.findById(Objects.requireNonNull(objetivo.getCategoriaCodigo()));
         Optional<NivelDificultad> dificultad = dificultades.findById(
-                objetivo.getDificultadCodigo());
+                Objects.requireNonNull(objetivo.getDificultadCodigo()));
 
         Map<String, Object> salida = new LinkedHashMap<>();
         salida.put("id", objetivo.getId());
@@ -304,15 +306,15 @@ public class ObjetivoServicio {
         salida.put("estado", objetivo.getEstado());
         salida.put("estadoEtiqueta", objetivo.getEstado().getEtiqueta());
         salida.put("categoriaCodigo", objetivo.getCategoriaCodigo());
-        salida.put("categoriaNombre", categoria.map(CategoriaObjetivo::getNombre)
+        salida.put("categoriaNombre", categoria.map(valor -> valor.getNombre())
                 .orElse(objetivo.getCategoriaCodigo()));
-        salida.put("categoriaIcono", categoria.map(CategoriaObjetivo::getIcono).orElse("?"));
-        salida.put("categoriaColor", categoria.map(CategoriaObjetivo::getColor)
+        salida.put("categoriaIcono", categoria.map(valor -> valor.getIcono()).orElse("?"));
+        salida.put("categoriaColor", categoria.map(valor -> valor.getColor())
                 .orElse("#58a6ff"));
         salida.put("dificultadCodigo", objetivo.getDificultadCodigo());
-        salida.put("dificultadNombre", dificultad.map(NivelDificultad::getNombre)
+        salida.put("dificultadNombre", dificultad.map(valor -> valor.getNombre())
                 .orElse(objetivo.getDificultadCodigo()));
-        salida.put("dificultadColor", dificultad.map(NivelDificultad::getColor)
+        salida.put("dificultadColor", dificultad.map(valor -> valor.getColor())
                 .orElse("#e3b341"));
         salida.put("fechaLimite", objetivo.getFechaLimite());
         salida.put("fechaCreacion", objetivo.getFechaCreacion());
