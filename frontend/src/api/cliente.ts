@@ -46,6 +46,86 @@ type Metodo = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
  */
 const MODO_DEMO = import.meta.env.VITE_MODO_DEMO === "true";
 
+// ---------------------------------------------------------------------------
+// Servidor dormido
+//
+// En el plan gratuito de Render el backend se apaga tras 15 minutos sin
+// visitas y la primera peticion tarda uno o dos minutos en despertarlo. Si una
+// peticion pasa de UMBRAL_LENTA_MS sin respuesta, se publica que el servidor
+// esta despertando para que la interfaz lo avise (componentes/AvisoServidor).
+// ---------------------------------------------------------------------------
+
+export type FaseServidor = "normal" | "despertando" | "listo";
+
+export interface EstadoServidor {
+  fase: FaseServidor;
+  /** Momento (ms) en que empezo la espera, para contar el tiempo transcurrido. */
+  desde: number;
+}
+
+const UMBRAL_LENTA_MS = 3000;
+const DURACION_LISTO_MS = 2500;
+
+let estadoServidor: EstadoServidor = { fase: "normal", desde: 0 };
+let peticionesLentas = 0;
+let temporizadorListo: ReturnType<typeof setTimeout> | undefined;
+const oyentesServidor = new Set<() => void>();
+
+function cambiarEstadoServidor(fase: FaseServidor, desde = estadoServidor.desde) {
+  estadoServidor = { fase, desde };
+  oyentesServidor.forEach((oyente) => oyente());
+}
+
+export function suscribirEstadoServidor(oyente: () => void): () => void {
+  oyentesServidor.add(oyente);
+  return () => {
+    oyentesServidor.delete(oyente);
+  };
+}
+
+export function leerEstadoServidor(): EstadoServidor {
+  return estadoServidor;
+}
+
+function empezoPeticionLenta(): void {
+  peticionesLentas += 1;
+  clearTimeout(temporizadorListo);
+  if (estadoServidor.fase !== "despertando") {
+    cambiarEstadoServidor("despertando", Date.now() - UMBRAL_LENTA_MS);
+  }
+}
+
+/** `respondio` es falso si la peticion fallo sin respuesta (sin red, caido). */
+function terminoPeticionLenta(respondio: boolean): void {
+  peticionesLentas -= 1;
+  if (peticionesLentas > 0) {
+    return;
+  }
+  if (!respondio) {
+    // El error ya lo muestra la pantalla que hizo la peticion.
+    cambiarEstadoServidor("normal");
+    return;
+  }
+  cambiarEstadoServidor("listo");
+  temporizadorListo = setTimeout(
+    () => cambiarEstadoServidor("normal"),
+    DURACION_LISTO_MS,
+  );
+}
+
+/**
+ * Peticion ligera a /salud para ir despertando el servidor mientras el
+ * jugador escribe sus datos en la portada.
+ */
+export function despertarServidor(): void {
+  if (MODO_DEMO) {
+    return;
+  }
+  peticion("GET", "/salud").catch(() => {
+    // Si no responde, el error se vera cuando el jugador envie el formulario.
+  });
+}
+
 async function peticion<T>(
   metodo: Metodo,
   ruta: string,
@@ -72,6 +152,13 @@ async function peticion<T>(
     cabeceras.Authorization = `Bearer ${token}`;
   }
 
+  let lenta = false;
+  let respondio = false;
+  const temporizadorLenta = setTimeout(() => {
+    lenta = true;
+    empezoPeticionLenta();
+  }, UMBRAL_LENTA_MS);
+
   let respuesta: Response;
   try {
     respuesta = await fetch(`${BASE}${ruta}`, {
@@ -79,11 +166,17 @@ async function peticion<T>(
       headers: cabeceras,
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
     });
+    respondio = true;
   } catch {
     throw new ErrorApi(
       "No se pudo contactar el servidor de Room Mind. Revisa que el backend este en ejecucion.",
       0,
     );
+  } finally {
+    clearTimeout(temporizadorLenta);
+    if (lenta) {
+      terminoPeticionLenta(respondio);
+    }
   }
 
   if (respuesta.status === 204) {

@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, MemoryRouter } from "react-router-dom";
 import App from "./App";
+import { AvisoServidor } from "./componentes/AvisoServidor";
 import { ProveedorSesion } from "./estado/SesionContexto";
 import "./estilos/global.css";
 
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")!).render(
     <Enrutador>
       <ProveedorSesion>
         <App />
+        <AvisoServidor />
       </ProveedorSesion>
     </Enrutador>
   </StrictMode>,
