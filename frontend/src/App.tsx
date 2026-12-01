@@ -19,7 +19,7 @@ import { Refugio } from "./paginas/Refugio";
 
 /** Rutas de Room Mind. Todo lo que no es la portada exige sesion activa. */
 export default function App() {
-  const { autenticado, cargando } = useSesion();
+  const { autenticado, cargando, avatar } = useSesion();
 
   if (cargando) {
     return <Cargando texto="Despertando en la orilla" />;
@@ -30,6 +30,15 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Portada />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
+  }
+
+  if (!avatar || !/^(hombre|mujer):/.test(avatar.rasgo)) {
+    return (
+      <Routes>
+        <Route path="/crear-avatar" element={<CrearAvatar />} />
+        <Route path="*" element={<Navigate to="/crear-avatar" replace />} />
       </Routes>
     );
   }

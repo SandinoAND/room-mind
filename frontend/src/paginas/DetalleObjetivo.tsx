@@ -134,6 +134,10 @@ export function DetalleObjetivo() {
   };
 
   const tareasPendientes = detalle.tareas.filter((t) => t.estado === "PENDIENTE");
+  const tareasHoy = tareasPendientes.filter((t) => t.esDeHoy);
+  const otrasPendientes = tareasPendientes
+    .filter((t) => !t.esDeHoy)
+    .sort((a, b) => a.periodoInicio.localeCompare(b.periodoInicio));
   const tareasCumplidas = detalle.tareas.filter((t) => t.estado === "CUMPLIDA");
   const tareasIncumplidas = detalle.tareas.filter((t) => t.estado === "INCUMPLIDA");
   const minimo = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
@@ -258,7 +262,7 @@ export function DetalleObjetivo() {
       </div>
 
       {/* ---------------------------- Tareas ------------------------------ */}
-      <Panel titulo={`Plan de tareas (${detalle.tareas.length})`}>
+      <Panel titulo="Plan de tareas">
         {detalle.estado === "PREPARACION" && (
           <div
             className="fila fila--envuelve"
@@ -294,25 +298,43 @@ export function DetalleObjetivo() {
           </div>
         )}
 
+        {tareasHoy.length === 0 && (
+          <p className="apagado">No tienes tareas pendientes para hoy.</p>
+        )}
         <GrupoTareas
-          titulo="Pendientes"
-          tareas={tareasPendientes}
+          titulo="Para hoy"
+          tareas={tareasHoy}
           color="var(--cielo)"
           onCumplir={
             detalle.estado === "PREPARACION" ? setTareaActiva : undefined
           }
           onQuitar={detalle.estado === "PREPARACION" ? quitarTarea : undefined}
         />
-        <GrupoTareas
-          titulo="Cumplidas"
-          tareas={tareasCumplidas}
-          color="var(--musgo)"
-        />
-        <GrupoTareas
-          titulo="Perdidas"
-          tareas={tareasIncumplidas}
-          color="var(--sangre)"
-        />
+        {otrasPendientes.length > 0 && (
+          <details style={{ marginTop: 12 }}>
+            <summary style={{ cursor: "pointer" }}>
+              Ver calendario de tareas
+            </summary>
+            <CalendarioTareas tareas={otrasPendientes}
+              onQuitar={detalle.estado === "PREPARACION" ? quitarTarea : undefined}
+            />
+          </details>
+        )}
+        {tareasCumplidas.length + tareasIncumplidas.length > 0 && (
+          <details style={{ marginTop: 12 }}>
+            <summary style={{ cursor: "pointer" }}>Ver historial de tareas</summary>
+            <GrupoTareas
+              titulo="Cumplidas"
+              tareas={tareasCumplidas}
+              color="var(--musgo)"
+            />
+            <GrupoTareas
+              titulo="Perdidas"
+              tareas={tareasIncumplidas}
+              color="var(--sangre)"
+            />
+          </details>
+        )}
       </Panel>
 
       {/* ------------------------- Historial ----------------------------- */}
@@ -487,6 +509,12 @@ function GrupoTareas({
                 {tarea.evidencia ? ` - nota: ${tarea.evidencia}` : ""}
               </div>
             </div>
+            {tarea.imagenEvidencia && (
+              <details>
+                <summary>Ver evidencia</summary>
+                <img src={tarea.imagenEvidencia} alt="Evidencia de cumplimiento" loading="lazy" style={{ maxWidth: "100%", maxHeight: 200 }} />
+              </details>
+            )}
             <div className="fila" style={{ gap: 8 }}>
               {tarea.esDeHoy && onCumplir && (
                 <Boton chico variante="exito" onClick={() => onCumplir(tarea)}>
@@ -520,6 +548,96 @@ function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
     >
       <div className="apagado pequeno">{etiqueta}</div>
       <div>{valor}</div>
+    </div>
+  );
+}
+
+function CalendarioTareas({
+  tareas,
+  onQuitar,
+}: {
+  tareas: Tarea[];
+  onQuitar?: (id: Tarea["id"]) => void;
+}) {
+  const [mes, setMes] = useState(() => {
+    const hoy = new Date();
+    return new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+  });
+  const [seleccion, setSeleccion] = useState("");
+  const anio = mes.getFullYear();
+  const numeroMes = mes.getMonth();
+  const inicioSemana = (mes.getDay() + 6) % 7;
+  const totalDias = new Date(anio, numeroMes + 1, 0).getDate();
+  const prefijo = `${anio}-${String(numeroMes + 1).padStart(2, "0")}-`;
+  const porDia = new Map<string, Tarea[]>();
+  for (const tarea of tareas) {
+    const fecha = tarea.periodoInicio;
+    if (!fecha.startsWith(prefijo)) continue;
+    const grupo = porDia.get(fecha);
+    if (grupo) grupo.push(tarea);
+    else porDia.set(fecha, [tarea]);
+  }
+  const fechaActiva = seleccion.startsWith(prefijo)
+    ? seleccion
+    : [...porDia.keys()].sort()[0];
+  const tareasDelDia = fechaActiva ? porDia.get(fechaActiva) ?? [] : [];
+  const moverMes = (paso: number) => {
+    setMes(new Date(anio, numeroMes + paso, 1));
+    setSeleccion("");
+  };
+  const formatoFecha = new Intl.DateTimeFormat("es-CO", {
+    day: "numeric", month: "long", year: "numeric",
+  });
+
+  return (
+    <div className="columna" style={{ gap: 10, marginTop: 12 }}>
+      <div className="fila fila--entre" style={{ gap: 8 }}>
+        <button type="button" aria-label="Mes anterior" onClick={() => moverMes(-1)}>‹</button>
+        <strong style={{ textTransform: "capitalize" }}>
+          {mes.toLocaleDateString("es-CO", { month: "long", year: "numeric" })}
+        </strong>
+        <button type="button" aria-label="Mes siguiente" onClick={() => moverMes(1)}>›</button>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 3 }}>
+        {["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map((dia) => (
+          <span key={dia} className="apagado pequeno" style={{ textAlign: "center" }}>{dia}</span>
+        ))}
+        {Array.from({ length: inicioSemana }, (_, i) => <span key={`espacio-${i}`} />)}
+        {Array.from({ length: totalDias }, (_, i) => {
+          const dia = i + 1;
+          const fecha = prefijo + String(dia).padStart(2, "0");
+          const cantidad = porDia.get(fecha)?.length ?? 0;
+          return (
+            <button
+              key={fecha}
+              type="button"
+              aria-label={`${formatoFecha.format(new Date(anio, numeroMes, dia))}: ${cantidad} tareas`}
+              aria-pressed={fecha === fechaActiva}
+              onClick={() => setSeleccion(fecha)}
+              style={{
+                minWidth: 0, minHeight: 44, padding: 2, cursor: "pointer",
+                border: `1px solid ${fecha === fechaActiva ? "var(--cielo)" : "var(--ceniza-500)"}`,
+                background: "var(--ceniza-900)", color: "inherit",
+              }}
+            >
+              {dia}
+              {cantidad > 0 && (
+                <span aria-hidden="true" style={{ display: "block", color: "var(--cielo)" }}>● {cantidad}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {tareasDelDia.length > 0 ? (
+        <GrupoTareas
+          titulo={formatoFecha.format(new Date(anio, numeroMes, Number(fechaActiva?.slice(-2))))}
+          tareas={tareasDelDia}
+          color="var(--cielo)"
+          onQuitar={onQuitar}
+        />
+      ) : (
+        <p className="apagado">{fechaActiva ? "No hay tareas para este día." : "No hay otras tareas pendientes este mes."}</p>
+      )}
     </div>
   );
 }
