@@ -64,7 +64,7 @@ public class NarrativaServicio {
     public List<Map<String, Object>> biblioteca(Long usuarioId) {
         Set<String> revelados = desbloqueados
                 .findByUsuarioIdOrderByFechaDesbloqueoAsc(usuarioId).stream()
-                .map(FragmentoDesbloqueado::getLoreCodigo)
+                .map(valor -> valor.getLoreCodigo())
                 .collect(Collectors.toSet());
 
         List<Map<String, Object>> salida = new ArrayList<>();

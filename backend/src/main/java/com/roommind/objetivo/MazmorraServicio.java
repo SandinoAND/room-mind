@@ -1,8 +1,9 @@
 package com.roommind.objetivo;
 
+import java.util.Objects;
+
 import com.roommind.avatar.Avatar;
 import com.roommind.avatar.AvatarRepositorio;
-import com.roommind.catalogo.ClaseAvatar;
 import com.roommind.catalogo.ClaseAvatarRepositorio;
 import com.roommind.catalogo.NivelDificultad;
 import com.roommind.catalogo.NivelDificultadRepositorio;
@@ -118,7 +119,7 @@ public class MazmorraServicio {
         for (Objetivo objetivo : vencidos) {
             objetivo.setEstado(Enums.EstadoObjetivo.MAZMORRA_DISPONIBLE);
             objetivos.save(objetivo);
-            usuarios.findById(objetivo.getUsuarioId()).ifPresent(usuario ->
+            usuarios.findById(Objects.requireNonNull(objetivo.getUsuarioId())).ifPresent(usuario ->
                     notificaciones.crear(usuario, Enums.TipoNotificacion.MISION,
                             "La mazmorra de " + objetivo.getTitulo() + " esta abierta",
                             "Llego la fecha limite. " + objetivo.getEnemigoNombre()
@@ -151,17 +152,17 @@ public class MazmorraServicio {
             throw ApiException.conflicto("Esta mazmorra ya fue resuelta", "estado");
         }
 
-        Usuario usuario = usuarios.findById(usuarioId)
+        Usuario usuario = usuarios.findById(Objects.requireNonNull(usuarioId))
                 .orElseThrow(() -> ApiException.noEncontrado("El usuario"));
         Avatar avatar = avatares.findByUsuarioId(usuarioId)
                 .orElseThrow(() -> ApiException.noEncontrado("El avatar"));
 
         // --- Parametros congelados del enfrentamiento ---
         int preparacion = (int) Math.round(objetivo.getNivelPreparacion());
-        int bonoClase = clases.findById(avatar.getClaseCodigo())
-                .map(ClaseAvatar::getBonoPreparacion).orElse(0);
+        int bonoClase = clases.findById(Objects.requireNonNull(avatar.getClaseCodigo()))
+                .map(valor -> valor.getBonoPreparacion()).orElse(0);
         RecompensaServicio.BonoEquipo equipo = recompensas.bonoDeEquipo(usuarioId);
-        NivelDificultad dificultad = dificultades.findById(objetivo.getDificultadCodigo())
+        NivelDificultad dificultad = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo()))
                 .orElse(null);
         int ordenDificultad = dificultad == null ? 3 : dificultad.getOrden();
 
@@ -243,7 +244,7 @@ public class MazmorraServicio {
 
             // HE-08-HU06: penalizacion acotada, sin borrar el progreso real.
             int castigo = Math.min(TOPE_PENALIZACION, 20 + ordenDificultad * 8);
-            int reduccionGuardian = clases.findById(avatar.getClaseCodigo())
+            int reduccionGuardian = clases.findById(Objects.requireNonNull(avatar.getClaseCodigo()))
                     .map(c -> "GUARDIAN".equals(c.getCodigo()) ? castigo / 3 : 0).orElse(0);
             perdida = recompensas.retirarExperiencia(usuarioId, castigo - reduccionGuardian);
             intento.setExperienciaPerdida(perdida);

@@ -1,5 +1,7 @@
 package com.roommind.progreso;
 
+import java.util.Objects;
+
 import com.roommind.avatar.AvatarServicio;
 import com.roommind.catalogo.ItemCatalogo;
 import com.roommind.catalogo.ItemCatalogoRepositorio;
@@ -138,7 +140,7 @@ public class ProgresoServicio {
         // Desglose por categoria, util para el filtro de HE-11-HU04.
         Map<String, Integer> porCategoria = new LinkedHashMap<>();
         for (Objetivo objetivo : todos) {
-            porCategoria.merge(objetivo.getCategoriaCodigo(), 1, Integer::sum);
+            porCategoria.merge(objetivo.getCategoriaCodigo(), 1, (actual, incremento) -> Objects.requireNonNull(actual) + Objects.requireNonNull(incremento));
         }
 
         Map<String, Object> salida = new LinkedHashMap<>();
@@ -218,17 +220,17 @@ public class ProgresoServicio {
         List<Map<String, Object>> salida = new ArrayList<>();
         for (ItemInventario item : inventario
                 .findByUsuarioIdOrderByFechaObtencionDesc(usuarioId)) {
-            Optional<ItemCatalogo> definicion = itemsCatalogo.findById(item.getItemCodigo());
+            Optional<ItemCatalogo> definicion = itemsCatalogo.findById(Objects.requireNonNull(item.getItemCodigo()));
             Map<String, Object> vista = new LinkedHashMap<>();
             vista.put("id", item.getId());
             vista.put("codigo", item.getItemCodigo());
-            vista.put("nombre", definicion.map(ItemCatalogo::getNombre)
+            vista.put("nombre", definicion.map(valor -> valor.getNombre())
                     .orElse(item.getItemCodigo()));
-            vista.put("descripcion", definicion.map(ItemCatalogo::getDescripcion).orElse(""));
-            vista.put("tipo", definicion.map(ItemCatalogo::getTipo).orElse(null));
-            vista.put("rareza", definicion.map(ItemCatalogo::getRareza).orElse(null));
-            vista.put("icono", definicion.map(ItemCatalogo::getIcono).orElse("?"));
-            vista.put("bonoMazmorra", definicion.map(ItemCatalogo::getBonoMazmorra).orElse(0));
+            vista.put("descripcion", definicion.map(valor -> valor.getDescripcion()).orElse(""));
+            vista.put("tipo", definicion.map(valor -> valor.getTipo()).orElse(null));
+            vista.put("rareza", definicion.map(valor -> valor.getRareza()).orElse(null));
+            vista.put("icono", definicion.map(valor -> valor.getIcono()).orElse("?"));
+            vista.put("bonoMazmorra", definicion.map(valor -> valor.getBonoMazmorra()).orElse(0));
             vista.put("cantidad", item.getCantidad());
             vista.put("equipado", item.isEquipado());
             vista.put("origen", item.getOrigen());

@@ -1,5 +1,7 @@
 package com.roommind.config;
 
+import java.util.Objects;
+
 import com.roommind.honestidad.HonestidadServicio;
 import com.roommind.objetivo.MazmorraServicio;
 import com.roommind.objetivo.Objetivo;
@@ -70,7 +72,7 @@ public class TareasProgramadas {
         LocalDate hoy = LocalDate.now();
         for (Objetivo objetivo : objetivos.findByEstadoAndEliminadoFalse(
                 Enums.EstadoObjetivo.PREPARACION)) {
-            usuarios.findById(objetivo.getUsuarioId()).ifPresent(usuario -> {
+            usuarios.findById(Objects.requireNonNull(objetivo.getUsuarioId())).ifPresent(usuario -> {
                 long horas = ChronoUnit.HOURS.between(hoy.atStartOfDay(),
                         objetivo.getFechaLimite().atStartOfDay());
                 if (horas > 0 && horas <= usuario.getAntelacionRecordatorioHoras()) {

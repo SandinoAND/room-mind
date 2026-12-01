@@ -1,5 +1,7 @@
 package com.roommind.honestidad;
 
+import java.util.Objects;
+
 import com.roommind.catalogo.CategoriaObjetivo;
 import com.roommind.catalogo.CategoriaObjetivoRepositorio;
 import com.roommind.objetivo.Objetivo;
@@ -83,7 +85,7 @@ public class HonestidadServicio {
      * Se consultan antes de registrar nada, para que nunca sean una sorpresa.
      */
     public Map<String, Object> requisitos(Tarea tarea, Objetivo objetivo) {
-        Optional<CategoriaObjetivo> categoria = categorias.findById(objetivo.getCategoriaCodigo());
+        Optional<CategoriaObjetivo> categoria = categorias.findById(Objects.requireNonNull(objetivo.getCategoriaCodigo()));
         List<String> lista = new ArrayList<>();
         lista.add("Registrar el cumplimiento dentro del periodo valido: del "
                 + tarea.getPeriodoInicio() + " al " + tarea.getPeriodoFin() + ".");
@@ -103,7 +105,7 @@ public class HonestidadServicio {
         salida.put("requisitos", lista);
         salida.put("requiereEvidencia", tarea.isRequiereEvidencia());
         salida.put("dentroDePeriodo", tarea.dentroDePeriodo(LocalDate.now()));
-        salida.put("ventanaHoras", categoria.map(CategoriaObjetivo::getVentanaCumplimientoHoras)
+        salida.put("ventanaHoras", categoria.map(valor -> valor.getVentanaCumplimientoHoras())
                 .orElse(24));
         salida.put("experiencia", tarea.getExperienciaBase());
         salida.put("advertencia", "Si el sistema detecta un patron sospechoso no te castiga de "
@@ -170,7 +172,7 @@ public class HonestidadServicio {
             regla = "RAFAGA_DE_REGISTROS";
             motivo = "Se registraron " + rafaga.size() + " tareas de este objetivo en menos de "
                     + SEGUNDOS_RAFAGA + " segundos.";
-            evidencia = "Tareas marcadas: " + rafaga.stream().map(Tarea::getTitulo)
+            evidencia = "Tareas marcadas: " + rafaga.stream().map(valor -> valor.getTitulo())
                     .distinct().limit(5).reduce((a, b) -> a + ", " + b).orElse("");
         }
 
@@ -274,19 +276,19 @@ public class HonestidadServicio {
     @Transactional
     public Map<String, Object> aplicarCastigo(Sospecha sospecha, String comentario,
                                               String causa) {
-        Usuario usuario = usuarios.findById(sospecha.getUsuarioId())
+        Usuario usuario = usuarios.findById(Objects.requireNonNull(sospecha.getUsuarioId()))
                 .orElseThrow(() -> ApiException.noEncontrado("El usuario"));
 
         int revertida = 0;
-        Optional<Tarea> tarea = tareas.findById(sospecha.getTareaId());
+        Optional<Tarea> tarea = tareas.findById(Objects.requireNonNull(sospecha.getTareaId()));
         if (tarea.isPresent()) {
             revertida = recompensas.retirarExperiencia(usuario.getId(),
                     tarea.get().getExperienciaBase());
             tarea.get().revertirCumplimiento();
-            tareas.save(tarea.get());
+            tareas.save(Objects.requireNonNull(tarea.get()));
 
             // El nivel de preparacion del objetivo tambien pierde lo que gano de mas.
-            objetivos.findById(sospecha.getObjetivoId()).ifPresent(objetivo -> {
+            objetivos.findById(Objects.requireNonNull(sospecha.getObjetivoId())).ifPresent(objetivo -> {
                 long total = Math.max(1, tareas.countByObjetivoId(objetivo.getId()));
                 objetivo.ajustarPreparacion(-(100.0 / total));
                 objetivos.save(objetivo);

@@ -1,5 +1,7 @@
 package com.roommind.refugio;
 
+import java.util.Objects;
+
 import com.roommind.catalogo.Caido;
 import com.roommind.catalogo.CaidoRepositorio;
 import com.roommind.catalogo.DialogoRefugio;
@@ -99,7 +101,7 @@ public class RefugioServicio {
      */
     @Transactional
     public Map<String, Object> conversar(Long usuarioId, String personajeCodigo) {
-        PersonajeRefugio personaje = personajes.findById(personajeCodigo)
+        PersonajeRefugio personaje = personajes.findById(Objects.requireNonNull(personajeCodigo))
                 .orElseThrow(() -> ApiException.noEncontrado("El personaje"));
 
         List<Objetivo> enPreparacion = objetivos.findByUsuarioIdAndEstadoAndEliminadoFalse(
@@ -205,7 +207,7 @@ public class RefugioServicio {
         }
 
         double promedio = enPreparacion.stream()
-                .mapToDouble(Objetivo::getNivelPreparacion).average().orElse(0);
+                .mapToDouble(valor -> valor.getNivelPreparacion()).average().orElse(0);
         if (promedio >= 50) {
             return Enums.EstadoAnimo.BUEN_AVANCE;
         }

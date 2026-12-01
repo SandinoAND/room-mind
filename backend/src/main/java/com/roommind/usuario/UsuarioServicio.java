@@ -1,5 +1,7 @@
 package com.roommind.usuario;
 
+import java.util.Objects;
+
 import com.roommind.avatar.Avatar;
 import com.roommind.avatar.AvatarRepositorio;
 import com.roommind.avatar.HistorialAvatar;
@@ -184,7 +186,7 @@ public class UsuarioServicio {
         if (foto != null) {
             usuario.setFoto(foto);
         }
-        return usuarios.save(usuario);
+        return usuarios.save(Objects.requireNonNull(usuario));
     }
 
     // ------------------------------------------------------------------
@@ -218,11 +220,11 @@ public class UsuarioServicio {
             }
             usuario.setAntelacionRecordatorioHoras(antelacionHoras);
         }
-        return usuarios.save(usuario);
+        return usuarios.save(Objects.requireNonNull(usuario));
     }
 
     public Usuario obtener(Long usuarioId) {
-        return usuarios.findById(usuarioId)
+        return usuarios.findById(Objects.requireNonNull(usuarioId))
                 .orElseThrow(() -> ApiException.noEncontrado("El usuario"));
     }
 

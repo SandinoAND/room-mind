@@ -1,5 +1,7 @@
 package com.roommind.recompensa;
 
+import java.util.Objects;
+
 import com.roommind.avatar.Avatar;
 import com.roommind.avatar.AvatarRepositorio;
 import com.roommind.avatar.HistorialAvatar;
@@ -8,7 +10,6 @@ import com.roommind.catalogo.ItemCatalogo;
 import com.roommind.catalogo.ItemCatalogoRepositorio;
 import com.roommind.catalogo.LogroCatalogo;
 import com.roommind.catalogo.LogroCatalogoRepositorio;
-import com.roommind.catalogo.NivelEvolucion;
 import com.roommind.catalogo.NivelEvolucionRepositorio;
 import com.roommind.objetivo.ObjetivoRepositorio;
 import com.roommind.progreso.NotificacionServicio;
@@ -97,7 +98,7 @@ public class RecompensaServicio {
     public Entrega otorgar(Long usuarioId, int experienciaBruta, List<String> itemsCodigos,
                            Enums.OrigenItem origen, String motivo) {
 
-        Usuario usuario = usuarios.findById(usuarioId)
+        Usuario usuario = usuarios.findById(Objects.requireNonNull(usuarioId))
                 .orElseThrow(() -> ApiException.noEncontrado("El usuario"));
         Avatar avatar = avatares.findByUsuarioId(usuarioId)
                 .orElseThrow(() -> ApiException.noEncontrado("El avatar"));
@@ -172,7 +173,7 @@ public class RecompensaServicio {
     @Transactional
     public boolean entregarItem(Long usuarioId, String itemCodigo, Enums.OrigenItem origen,
                                 String detalleOrigen) {
-        Optional<ItemCatalogo> catalogo = itemsCatalogo.findById(itemCodigo);
+        Optional<ItemCatalogo> catalogo = itemsCatalogo.findById(Objects.requireNonNull(itemCodigo));
         if (catalogo.isEmpty()) {
             return false;
         }
@@ -185,7 +186,7 @@ public class RecompensaServicio {
         } else {
             inventario.save(new ItemInventario(usuarioId, itemCodigo, origen, detalleOrigen));
         }
-        usuarios.findById(usuarioId).ifPresent(usuario ->
+        usuarios.findById(Objects.requireNonNull(usuarioId)).ifPresent(usuario ->
                 notificaciones.crear(usuario, Enums.TipoNotificacion.LOGRO,
                         "Obtuviste " + catalogo.get().getNombre(),
                         catalogo.get().getDescripcion(), catalogo.get().getIcono()));
@@ -218,7 +219,7 @@ public class RecompensaServicio {
         int total = 0;
         List<String> usados = new ArrayList<>();
         for (ItemInventario item : inventario.findByUsuarioIdAndEquipadoTrue(usuarioId)) {
-            Optional<ItemCatalogo> catalogo = itemsCatalogo.findById(item.getItemCodigo());
+            Optional<ItemCatalogo> catalogo = itemsCatalogo.findById(Objects.requireNonNull(item.getItemCodigo()));
             if (catalogo.isPresent()) {
                 total += catalogo.get().getBonoMazmorra();
                 usados.add(catalogo.get().getNombre());
@@ -231,7 +232,7 @@ public class RecompensaServicio {
     public String itemParaDificultad(int ordenDificultad) {
         List<ItemCatalogo> candidatos = itemsCatalogo.findAll().stream()
                 .filter(i -> i.getTipo() != Enums.TipoItem.TROFEO)
-                .sorted(Comparator.comparingInt(ItemCatalogo::getBonoMazmorra))
+                .sorted(Comparator.comparingInt(valor -> valor.getBonoMazmorra()))
                 .toList();
         if (candidatos.isEmpty()) {
             return null;
@@ -279,7 +280,7 @@ public class RecompensaServicio {
     @Transactional
     public List<String> revisarLogrosDeTareas(Long usuarioId, long tareasCumplidas, int racha) {
         List<String> nuevos = new ArrayList<>();
-        Usuario usuario = usuarios.findById(usuarioId).orElse(null);
+        Usuario usuario = usuarios.findById(Objects.requireNonNull(usuarioId)).orElse(null);
         if (usuario == null) {
             return nuevos;
         }
@@ -311,7 +312,7 @@ public class RecompensaServicio {
     public int etapaVisualPara(int nivel) {
         return evoluciones.findAllByOrderByNivelAsc().stream()
                 .filter(e -> e.getNivel() <= nivel)
-                .map(NivelEvolucion::getEtapaVisual)
+                .map(valor -> valor.getEtapaVisual())
                 .reduce((primero, segundo) -> segundo)
                 .orElse(1);
     }
@@ -320,7 +321,7 @@ public class RecompensaServicio {
         return evoluciones.findAllByOrderByNivelAsc().stream()
                 .filter(e -> e.getNivel() <= nivel)
                 .reduce((primero, segundo) -> segundo)
-                .map(NivelEvolucion::getTitulo)
+                .map(valor -> valor.getTitulo())
                 .orElse("Nivel " + nivel);
     }
 
