@@ -58,6 +58,9 @@ public class Tarea {
     @Column(length = 500)
     private String evidencia;
 
+    @Column(length = 350000)
+    private String imagenEvidencia;
+
     /** Si la categoria del objetivo exige nota o evidencia al completar. */
     @Column(nullable = false)
     private boolean requiereEvidencia = false;
@@ -114,6 +117,8 @@ public class Tarea {
     public LocalDate getPeriodoFin() { return periodoFin; }
     public int getExperienciaBase() { return experienciaBase; }
     public Instant getFechaCumplimiento() { return fechaCumplimiento; }
+    public String getImagenEvidencia() { return imagenEvidencia; }
+    public void adjuntarImagenEvidencia(String imagen) { this.imagenEvidencia = imagen; }
     public String getEvidencia() { return evidencia; }
     public boolean isRequiereEvidencia() { return requiereEvidencia; }
     public int getSecuencia() { return secuencia; }

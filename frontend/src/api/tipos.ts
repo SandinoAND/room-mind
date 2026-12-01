@@ -166,6 +166,7 @@ export interface Tarea {
   experienciaBase: number;
   fechaCumplimiento: string | null;
   evidencia: string | null;
+  imagenEvidencia?: string | null;
   requiereEvidencia: boolean;
   secuencia: number;
   dentroDePeriodo: boolean;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ErrorApi, api } from "../api/cliente";
 import type {
   RequisitosTarea,
@@ -26,6 +26,9 @@ export function CompletarTarea({
 }) {
   const [requisitos, setRequisitos] = useState<RequisitosTarea | null>(null);
   const [evidencia, setEvidencia] = useState("");
+  const [imagen, setImagen] = useState<string | null>(null);
+  const selectorImagen = useRef<HTMLInputElement>(null);
+  const [leyendoImagen, setLeyendoImagen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [resultado, setResultado] = useState<ResultadoCumplimiento | null>(null);
@@ -47,7 +50,7 @@ export function CompletarTarea({
     try {
       const salida = await api.patch<ResultadoCumplimiento>(
         `/tareas/${tarea.id}/completar`,
-        { evidencia: evidencia.trim() || null },
+        { evidencia: evidencia.trim() || null, imagenEvidencia: imagen },
       );
       setResultado(salida);
       onCompletada(salida);
@@ -158,7 +161,7 @@ export function CompletarTarea({
           <Campo
             etiqueta={
               requisitos.requiereEvidencia
-                ? "Nota o evidencia (obligatoria)"
+                ? "Nota de cumplimiento (obligatoria)"
                 : "Nota de respaldo (opcional)"
             }
             ayuda="Describe en una linea que hiciste. El sello de tiempo lo pone el servidor."
@@ -171,6 +174,47 @@ export function CompletarTarea({
             />
           </Campo>
 
+          <Campo etiqueta="Adjuntar imagen (opcional)" ayuda="PNG o JPEG, hasta 256 KB.">
+            <input
+              ref={selectorImagen}
+              type="file"
+              hidden
+              accept="image/png,image/jpeg"
+              disabled={enviando || leyendoImagen}
+              onChange={(event) => {
+                const archivo = event.currentTarget.files?.[0];
+                event.currentTarget.value = "";
+                if (!archivo) return;
+                setError(null);
+                setImagen(null);
+                if (!["image/png", "image/jpeg"].includes(archivo.type) ||
+                    archivo.size > 256 * 1024 || archivo.size === 0) {
+                  setError("Selecciona una imagen PNG o JPEG de hasta 256 KB.");
+                  return;
+                }
+                setLeyendoImagen(true);
+                const lector = new FileReader();
+                lector.onload = () => setImagen(String(lector.result));
+                lector.onerror = () => setError("No se pudo leer la imagen.");
+                lector.onloadend = () => setLeyendoImagen(false);
+                lector.readAsDataURL(archivo);
+              }}
+            />
+            <Boton
+              chico
+              variante="fantasma"
+              deshabilitado={enviando || leyendoImagen}
+              onClick={() => selectorImagen.current?.click()}
+            >
+              {leyendoImagen ? "Leyendo imagen..." : imagen ? "Cambiar imagen" : "Seleccionar imagen"}
+            </Boton>
+          </Campo>
+          {imagen && (
+            <div className="columna" style={{ gap: 8, marginBottom: 12 }}>
+              <img src={imagen} alt="Vista previa de la evidencia" style={{ maxWidth: "100%", maxHeight: 160, objectFit: "contain" }} />
+              <Boton chico variante="fantasma" onClick={() => setImagen(null)} deshabilitado={enviando}>Quitar imagen</Boton>
+            </div>
+          )}
           <Aviso variante="alerta">{requisitos.advertencia}</Aviso>
 
           <div className="fila" style={{ gap: 10, marginTop: 6 }}>
@@ -178,7 +222,7 @@ export function CompletarTarea({
               variante="exito"
               onClick={confirmar}
               deshabilitado={
-                enviando ||
+                enviando || leyendoImagen ||
                 !requisitos.dentroDePeriodo ||
                 (requisitos.requiereEvidencia && evidencia.trim().length === 0)
               }

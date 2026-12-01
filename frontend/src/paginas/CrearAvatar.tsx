@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ErrorApi, api } from "../api/cliente";
 import type { Avatar, OpcionesAvatar } from "../api/tipos";
 import { Aviso, Boton, Campo, Cargando, Panel } from "../componentes/base";
-import { RetratoAvatar } from "../componentes/SpriteAvatar";
+import { RetratoAvatar, TONOS_PIEL } from "../componentes/SpriteAvatar";
 import { useSesion } from "../estado/SesionContexto";
 
 /**
@@ -20,7 +20,11 @@ export function CrearAvatar() {
   const [tonoPiel, setTonoPiel] = useState(avatar?.tonoPiel ?? "medio");
   const [colorCabello, setColorCabello] = useState(avatar?.colorCabello ?? "castano");
   const [colorOjos, setColorOjos] = useState(avatar?.colorOjos ?? "miel");
-  const [rasgo, setRasgo] = useState(avatar?.rasgo ?? "neutro");
+  const [modeloGuardado, rasgoGuardado] = (avatar?.rasgo ?? "neutro").split(":");
+  const [modelo, setModelo] = useState<"hombre" | "mujer" | null>(
+    modeloGuardado === "hombre" || modeloGuardado === "mujer" ? modeloGuardado : null,
+  );
+  const [rasgo, setRasgo] = useState(rasgoGuardado ?? modeloGuardado);
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
 
@@ -41,6 +45,7 @@ export function CrearAvatar() {
   const estiloVisual = claseElegida?.estiloVisual ?? "verde";
 
   const guardar = async () => {
+    if (!modelo || guardando) return;
     setError(null);
     setGuardando(true);
     try {
@@ -50,7 +55,7 @@ export function CrearAvatar() {
         tonoPiel,
         colorCabello,
         colorOjos,
-        rasgo,
+        rasgo: `${modelo}:${rasgo}`,
       });
       setAvatar(actualizado);
       navegar("/panel");
@@ -104,7 +109,7 @@ export function CrearAvatar() {
         style={{
           display: "grid",
           gap: 20,
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
           marginTop: 20,
         }}
       >
@@ -116,7 +121,7 @@ export function CrearAvatar() {
                 tonoPiel,
                 colorCabello,
                 colorOjos,
-                rasgo,
+                rasgo: modelo ? `${modelo}:${rasgo}` : rasgo,
                 estiloVisual,
                 etapaVisual: avatar?.etapaVisual ?? 1,
               }}
@@ -143,6 +148,27 @@ export function CrearAvatar() {
 
         {/* ------------------------------ Opciones --------------------------- */}
         <div className="columna">
+          <Panel titulo="Elige tu avatar">
+            <div className="fila fila--envuelve" style={{ gap: 10 }}>
+              {(["hombre", "mujer"] as const).map((opcion) => (
+                <button
+                  key={opcion}
+                  type="button"
+                  aria-pressed={modelo === opcion}
+                  className={`pixel-boton${modelo === opcion ? "" : " pixel-boton--fantasma"}`}
+                  onClick={() => setModelo(opcion)}
+                  style={{ display: "grid", justifyItems: "center", flex: "1 1 125px", gap: 8 }}
+                >
+                  <RetratoAvatar
+                    apariencia={{ tonoPiel, colorCabello, colorOjos,
+                      rasgo: `${opcion}:${rasgo}`, estiloVisual, etapaVisual: 1 }}
+                    tamano={104}
+                  />
+                  <span>{opcion === "hombre" ? "Hombre" : "Mujer"}</span>
+                </button>
+              ))}
+            </div>
+          </Panel>
           <Panel titulo="Identidad">
             <Campo etiqueta="Nombre del personaje">
               <input
@@ -190,12 +216,35 @@ export function CrearAvatar() {
           </Panel>
 
           <Panel titulo="Apariencia">
-            <Selector
-              etiqueta="Tono de piel"
-              valor={tonoPiel}
-              opcionesLista={opciones.tonosPiel}
-              onCambio={setTonoPiel}
-            />
+            <div role="group" aria-label="Tono de piel" style={{ marginBottom: 16 }}>
+              <span className="campo__etiqueta">Tono de piel</span>
+              <div className="fila fila--envuelve" style={{ gap: 8 }}>
+                {opciones.tonosPiel.filter((tono) => tono !== "ceniza").map((tono, indice) => (
+                  <button
+                    key={tono}
+                    type="button"
+                    aria-label={`Tono de piel ${indice + 1}`}
+                    aria-pressed={tonoPiel === tono}
+                    className="pixel-boton pixel-boton--chico pixel-boton--fantasma"
+                    onClick={() => setTonoPiel(tono)}
+                    style={{ width: 44, height: 44, padding: 5, outline: tonoPiel === tono ? "2px solid var(--brasa)" : undefined }}
+                  >
+                    <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", background: TONOS_PIEL[tono], color: "#141018", textShadow: "0 0 3px white" }}>
+                      {tonoPiel === tono ? "✓" : ""}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            {opciones.tonosPiel.includes("ceniza") && (
+              <div style={{ marginBottom: 16 }}>
+                <span className="campo__etiqueta">Apariencia fantástica</span>
+                <button type="button" aria-pressed={tonoPiel === "ceniza"} onClick={() => setTonoPiel("ceniza")}
+                  className={`pixel-boton pixel-boton--chico${tonoPiel === "ceniza" ? "" : " pixel-boton--fantasma"}`}>
+                  Ceniza
+                </button>
+              </div>
+            )}
             <Selector
               etiqueta="Cabello"
               valor={colorCabello}
@@ -216,7 +265,7 @@ export function CrearAvatar() {
             />
           </Panel>
 
-          <Boton bloque onClick={guardar} deshabilitado={guardando}>
+          <Boton bloque onClick={guardar} deshabilitado={guardando || !modelo}>
             {guardando ? "Guardando..." : "Empezar la subida"}
           </Boton>
         </div>

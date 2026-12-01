@@ -357,6 +357,7 @@ public class ObjetivoServicio {
         salida.put("experienciaBase", tarea.getExperienciaBase());
         salida.put("fechaCumplimiento", tarea.getFechaCumplimiento());
         salida.put("evidencia", tarea.getEvidencia());
+        salida.put("imagenEvidencia", tarea.getImagenEvidencia());
         salida.put("requiereEvidencia", tarea.isRequiereEvidencia());
         salida.put("secuencia", tarea.getSecuencia());
         salida.put("dentroDePeriodo", tarea.dentroDePeriodo(hoy));

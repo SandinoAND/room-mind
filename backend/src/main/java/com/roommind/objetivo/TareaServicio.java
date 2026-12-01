@@ -75,7 +75,8 @@ public class TareaServicio {
     // ------------------------------------------------------------------
 
     @Transactional
-    public ResultadoCumplimiento completar(Long usuarioId, Long tareaId, String evidencia) {
+    public ResultadoCumplimiento completar(Long usuarioId, Long tareaId, String evidencia,
+                                              String imagenEvidencia) {
         Tarea tarea = tareas.findById(tareaId)
                 .orElseThrow(() -> ApiException.noEncontrado("La tarea"));
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, tarea.getObjetivoId());
@@ -91,7 +92,9 @@ public class TareaServicio {
         Usuario usuario = usuarios.findById(usuarioId)
                 .orElseThrow(() -> ApiException.noEncontrado("El usuario"));
 
+        validarImagen(imagenEvidencia);
         tarea.marcarCumplida(evidencia);
+        tarea.adjuntarImagenEvidencia(imagenEvidencia);
         tareas.save(tarea);
 
         // El nivel de preparacion sube de forma proporcional al tamano del plan.
@@ -329,5 +332,28 @@ public class TareaServicio {
             cursor = cursor.minusDays(1);
         }
         return racha;
+    }
+    private static void validarImagen(String imagen) {
+        if (imagen == null) return;
+        String png = "data:image/png;base64,";
+        String jpeg = "data:image/jpeg;base64,";
+        if (imagen.length() <= 350000 && (imagen.startsWith(png) || imagen.startsWith(jpeg))) {
+            boolean esPng = imagen.startsWith(png);
+            try {
+                byte[] datos = java.util.Base64.getDecoder().decode(imagen.substring(
+                        esPng ? png.length() : jpeg.length()));
+                boolean firmaValida = esPng
+                        ? datos.length > 8 && java.util.Arrays.equals(
+                                java.util.Arrays.copyOf(datos, 8),
+                                new byte[]{(byte) 137, 80, 78, 71, 13, 10, 26, 10})
+                        : datos.length > 3 && datos[0] == (byte) 255
+                                && datos[1] == (byte) 216 && datos[2] == (byte) 255;
+                if (datos.length <= 256 * 1024 && firmaValida) return;
+            } catch (IllegalArgumentException ignorada) {
+                // Devuelve el mismo error para cualquier adjunto inválido.
+            }
+        }
+        throw ApiException.invalido("Adjunta una imagen PNG o JPEG de hasta 256 KB",
+                "imagenEvidencia");
     }
 }

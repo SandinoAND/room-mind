@@ -31,7 +31,7 @@ const BASE = [
   "...PP....PP.....",
 ];
 
-const TONOS_PIEL: Record<string, string> = {
+export const TONOS_PIEL: Record<string, string> = {
   claro: "#f2c9a0",
   medio: "#d99f6c",
   trigueno: "#b5784a",
@@ -74,7 +74,8 @@ export interface AparienciaAvatar {
 }
 
 /** Aplica el equipo que corresponde a la etapa visual alcanzada. */
-function construirRejilla(etapa: number, rasgo: string): string[] {
+function construirRejilla(etapa: number, apariencia: string): string[] {
+  const [modelo, rasgo = modelo] = apariencia.split(":");
   const rejilla = BASE.map((fila) => fila.split(""));
 
   const poner = (y: number, x: number, letra: string) => {
@@ -82,6 +83,30 @@ function construirRejilla(etapa: number, rasgo: string): string[] {
       rejilla[y][x] = letra;
     }
   };
+
+  if (modelo === "mujer") {
+    for (let y = 3; y <= 10; y++) {
+      poner(y, 2, "H");
+      poner(y, 11, "H");
+    }
+    for (let x = 3; x <= 5; x++) poner(3, x, "H");
+    poner(11, 2, "H");
+    poner(11, 11, "H");
+    poner(9, 5, "A");
+    poner(10, 6, "A");
+    poner(13, 2, "C");
+    poner(13, 11, "C");
+  } else if (modelo === "hombre") {
+    poner(0, 7, "H");
+    poner(0, 8, "H");
+    poner(1, 10, "H");
+    poner(2, 11, "H");
+    poner(3, 5, "H");
+    poner(9, 3, "A");
+    poner(9, 10, "A");
+    poner(10, 4, "A");
+    poner(10, 9, "A");
+  }
 
   // Etapa 2: hombreras.
   if (etapa >= 2) {

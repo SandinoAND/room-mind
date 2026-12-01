@@ -78,7 +78,13 @@ public class AvatarServicio {
             avatar.setColorOjos(validar(colorOjos, COLORES_OJOS, "colorOjos"));
         }
         if (rasgo != null) {
-            avatar.setRasgo(validar(rasgo, RASGOS, "rasgo"));
+            String[] partes = rasgo.split(":", -1);
+            if (partes.length == 2) {
+                String modelo = validar(partes[0], List.of("hombre", "mujer"), "rasgo");
+                avatar.setRasgo(modelo + ":" + validar(partes[1], RASGOS, "rasgo"));
+            } else {
+                avatar.setRasgo(validar(rasgo, RASGOS, "rasgo"));
+            }
         }
         return avatares.save(avatar);
     }

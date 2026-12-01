@@ -49,7 +49,7 @@ public class ObjetivoControlador {
     public record PeticionEditar(String titulo, String descripcion, LocalDate fechaLimite) {
     }
 
-    public record PeticionCompletar(String evidencia) {
+    public record PeticionCompletar(String evidencia, String imagenEvidencia) {
     }
 
     public record PeticionTarea(String titulo, Enums.Periodicidad periodicidad,
@@ -171,7 +171,8 @@ public class ObjetivoControlador {
             @PathVariable Long tareaId,
             @RequestBody(required = false) PeticionCompletar peticion) {
         String evidencia = peticion == null ? null : peticion.evidencia();
-        return tareasServicio.completar(usuarioId, tareaId, evidencia);
+        return tareasServicio.completar(usuarioId, tareaId, evidencia,
+                peticion == null ? null : peticion.imagenEvidencia());
     }
 
     // ------------------------------------------------------------------
