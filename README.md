@@ -23,6 +23,9 @@ Room Mind/
 
 ## Cómo ejecutarlo
 
+> Para publicarlo en internet (Neon + Render + Vercel) ver
+> [DESPLIEGUE.md](DESPLIEGUE.md).
+
 ### 1. Backend
 
 Requisitos: **JDK 21** y **Maven 3.9+** (o abrir la carpeta `backend/` en

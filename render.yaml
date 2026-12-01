@@ -1,0 +1,31 @@
+# Blueprint de Render para el backend de Room Mind.
+# Render > New > Blueprint > elegir este repositorio.
+services:
+  - type: web
+    name: room-mind-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/salud
+    autoDeploy: true
+    # Solo se redespliega cuando cambia el backend.
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: ROOMMIND_JWT_SECRETO
+        generateValue: true
+      - key: ROOMMIND_CORS_ORIGENES
+        value: https://room-mind.vercel.app,https://room-mind-*.vercel.app,http://localhost:5173
+      # Datos de la base PostgreSQL (Neon). Se piden al crear el blueprint.
+      - key: ROOMMIND_DB_URL
+        sync: false
+      - key: ROOMMIND_DB_USER
+        sync: false
+      - key: ROOMMIND_DB_PASSWORD
+        sync: false
