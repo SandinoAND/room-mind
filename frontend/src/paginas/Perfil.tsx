@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { ErrorApi, api } from "../api/cliente";
 import type {
   ResultadoRevision,
@@ -25,6 +26,7 @@ import { useSesion } from "../estado/SesionContexto";
  * evento del dios de las mentiras (HE-10-HU04 y HU05).
  */
 export function Perfil() {
+  const navegar = useNavigate();
   const { usuario, avatar, setUsuario, refrescar } = useSesion();
 
   const [nombre, setNombre] = useState(usuario?.nombre ?? "");
@@ -191,6 +193,11 @@ export function Perfil() {
               {avatar.nombre} - Nv {avatar.nivel}
             </div>
             <div className="apagado pequeno">{avatar.claseNombre}</div>
+            <div style={{ marginTop: 12 }}>
+              <Boton chico variante="fantasma" onClick={() => navegar("/perfil/avatar")}>
+                Editar avatar
+              </Boton>
+            </div>
           </div>
 
           <Campo
@@ -393,11 +400,11 @@ function Interruptor({
   etiqueta,
   activo,
   onCambio,
-}: {
+}: Readonly<{
   etiqueta: string;
   activo: boolean;
   onCambio: (valor: boolean) => void;
-}) {
+}>) {
   return (
     <div
       className="fila fila--entre"

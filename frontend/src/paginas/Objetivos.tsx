@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { CalendarioMisiones } from "./CalendarioMisiones";
 import { ErrorApi, api } from "../api/cliente";
 import type { Categoria, EstadoObjetivo, ResumenObjetivo } from "../api/tipos";
 import {
@@ -71,6 +72,8 @@ export function Objetivos() {
       </div>
 
       {error && <Aviso variante="error">{error}</Aviso>}
+
+      <CalendarioMisiones />
 
       <Panel titulo="Filtros">
         <div style={{ marginBottom: 14 }}>

@@ -14,6 +14,8 @@ public interface TareaRepositorio extends JpaRepository<Tarea, Long> {
 
     List<Tarea> findByObjetivoIdAndEstado(Long objetivoId, Enums.EstadoTarea estado);
 
+    Optional<Tarea> findFirstByObjetivoIdOrderBySecuenciaDesc(Long objetivoId);
+
     long countByObjetivoId(Long objetivoId);
 
     long countByObjetivoIdAndEstado(Long objetivoId, Enums.EstadoTarea estado);

@@ -114,7 +114,7 @@ public class MazmorraServicio {
     @Transactional
     public int abrirMazmorrasVencidas() {
         List<Objetivo> vencidos = objetivos
-                .findByEstadoAndFechaLimiteLessThanEqualAndEliminadoFalse(
+                .findByEstadoAndFechaLimiteLessThanAndEliminadoFalse(
                         Enums.EstadoObjetivo.PREPARACION, LocalDate.now());
         for (Objetivo objetivo : vencidos) {
             objetivo.setEstado(Enums.EstadoObjetivo.MAZMORRA_DISPONIBLE);
@@ -313,7 +313,7 @@ public class MazmorraServicio {
                 fin = nuevaFechaLimite;
             }
             nuevas.add(new Tarea(objetivoId, anterior.getTitulo(), anterior.getPeriodicidad(),
-                    cursor, fin, anterior.getExperienciaBase(), anterior.isRequiereEvidencia(),
+                    new Tarea.Periodo(cursor, fin), anterior.getExperienciaBase(), anterior.isRequiereEvidencia(),
                     secuencia++));
             cursor = fin.plusDays(1);
         }

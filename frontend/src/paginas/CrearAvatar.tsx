@@ -10,7 +10,7 @@ import { useSesion } from "../estado/SesionContexto";
  * Creacion del avatar: apariencia y clase, con vista previa en tiempo real
  * (HE-02-HU01 y HE-02-HU02).
  */
-export function CrearAvatar() {
+export function CrearAvatar({ editar = false }: { editar?: boolean }) {
   const { avatar, setAvatar } = useSesion();
   const navegar = useNavigate();
 
@@ -49,16 +49,19 @@ export function CrearAvatar() {
     setError(null);
     setGuardando(true);
     try {
-      const actualizado = await api.post<Avatar>("/avatares", {
+      const cambios = {
         nombre,
         claseCodigo: clase,
         tonoPiel,
         colorCabello,
         colorOjos,
         rasgo: `${modelo}:${rasgo}`,
-      });
+      };
+      const actualizado = editar
+        ? await api.put<Avatar>("/avatares/me", cambios)
+        : await api.post<Avatar>("/avatares", cambios);
       setAvatar(actualizado);
-      navegar("/panel");
+      navegar(editar ? "/perfil" : "/panel");
     } catch (e) {
       setError(e instanceof ErrorApi ? e.message : "No se pudo guardar el avatar");
     } finally {
@@ -97,7 +100,7 @@ export function CrearAvatar() {
 
   return (
     <div style={{ maxWidth: 980, margin: "0 auto", padding: "24px 16px" }}>
-      <h1 style={{ color: "var(--brasa)" }}>Forja tu personaje</h1>
+      <h1 style={{ color: "var(--brasa)" }}>{editar ? "Editar avatar" : "Forja tu personaje"}</h1>
       <p className="apagado" style={{ maxWidth: 620 }}>
         Nadie conoce tu nombre todavía. Elige como te ves y que clase de
         escalador vas a ser: la clase cambia como te comportas en la mazmorra.
@@ -266,8 +269,13 @@ export function CrearAvatar() {
           </Panel>
 
           <Boton bloque onClick={guardar} deshabilitado={guardando || !modelo}>
-            {guardando ? "Guardando..." : "Empezar la subida"}
+            {guardando ? "Guardando..." : editar ? "Guardar cambios" : "Empezar la subida"}
           </Boton>
+          {editar && (
+            <Boton variante="fantasma" onClick={() => navegar("/perfil")} deshabilitado={guardando}>
+              Cancelar
+            </Boton>
+          )}
         </div>
       </div>
     </div>

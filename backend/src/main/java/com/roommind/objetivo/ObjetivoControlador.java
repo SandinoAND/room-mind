@@ -148,6 +148,14 @@ public class ObjetivoControlador {
                 peticion.periodicidad(), peticion.experienciaBase());
     }
 
+    @PostMapping("/objetivos/{id}/tareas/{tareaId}/extender")
+    public Map<String, Object> extenderTarea(
+            @RequestAttribute(FiltroAutenticacion.ATRIBUTO_USUARIO) Long usuarioId,
+            @PathVariable Long id, @PathVariable Long tareaId) {
+        tareasServicio.extenderTareaDiaria(usuarioId, id, tareaId);
+        return objetivos.detalle(usuarioId, id);
+    }
+
     @DeleteMapping("/objetivos/{id}/tareas/{tareaId}")
     public Map<String, Object> eliminarTarea(
             @RequestAttribute(FiltroAutenticacion.ATRIBUTO_USUARIO) Long usuarioId,

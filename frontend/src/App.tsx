@@ -60,6 +60,7 @@ export default function App() {
         <Route path="/progreso" element={<Progreso />} />
         <Route path="/eventos" element={<Eventos />} />
         <Route path="/perfil" element={<Perfil />} />
+        <Route path="/perfil/avatar" element={<CrearAvatar editar />} />
       </Route>
       <Route path="*" element={<Navigate to="/panel" replace />} />
     </Routes>
