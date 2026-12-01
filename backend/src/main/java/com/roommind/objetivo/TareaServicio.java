@@ -12,11 +12,11 @@ import com.roommind.shared.Enums;
 import com.roommind.usuario.Usuario;
 import com.roommind.usuario.UsuarioRepositorio;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,6 +29,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class TareaServicio {
+    private static final String RECURSO_TAREA = "La tarea";
+    private static final String CAMPO_ESTADO = "estado";
 
     private final TareaRepositorio tareas;
     private final ObjetivoRepositorio objetivos;
@@ -64,7 +66,7 @@ public class TareaServicio {
 
     public Map<String, Object> requisitos(Long usuarioId, Long tareaId) {
         Tarea tarea = tareas.findById(Objects.requireNonNull(tareaId))
-                .orElseThrow(() -> ApiException.noEncontrado("La tarea"));
+                .orElseThrow(() -> ApiException.noEncontrado(RECURSO_TAREA));
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, tarea.getObjetivoId());
         return honestidad.requisitos(tarea, objetivo);
     }
@@ -77,12 +79,12 @@ public class TareaServicio {
     public ResultadoCumplimiento completar(Long usuarioId, Long tareaId, String evidencia,
                                               String imagenEvidencia) {
         Tarea tarea = tareas.findById(Objects.requireNonNull(tareaId))
-                .orElseThrow(() -> ApiException.noEncontrado("La tarea"));
+                .orElseThrow(() -> ApiException.noEncontrado(RECURSO_TAREA));
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, tarea.getObjetivoId());
 
         if (objetivo.getEstado() != Enums.EstadoObjetivo.PREPARACION) {
             throw ApiException.conflicto(
-                    "Este objetivo ya no esta en fase de preparacion", "estado");
+                    "Este objetivo ya no esta en fase de preparacion", CAMPO_ESTADO);
         }
 
         // Reglas de honestidad: ventana valida, evidencia y frecuencia (HE-10-HU02).
@@ -102,8 +104,9 @@ public class TareaServicio {
         objetivos.save(objetivo);
 
         // Experiencia ajustada por la dificultad del objetivo (HE-05-HU01).
-        double multiplicador = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo()))
-                .map(valor -> valor.getMultiplicadorExperiencia()).orElse(1.0);
+        NivelDificultad dificultad = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo()))
+                .orElse(null);
+        double multiplicador = dificultad == null ? 1.0 : dificultad.getMultiplicadorExperiencia();
         int experiencia = (int) Math.round(tarea.getExperienciaBase() * multiplicador);
 
         // Items: solo en hitos, para que conserven su valor.
@@ -111,8 +114,7 @@ public class TareaServicio {
         long cumplidasObjetivo = tareas.countByObjetivoIdAndEstado(objetivo.getId(),
                 Enums.EstadoTarea.CUMPLIDA);
         if (cumplidasObjetivo % 5 == 0) {
-            int orden = dificultades.findById(Objects.requireNonNull(objetivo.getDificultadCodigo()))
-                    .map(valor -> valor.getOrden()).orElse(3);
+            int orden = dificultad == null ? 3 : dificultad.getOrden();
             String item = recompensas.itemParaDificultad(orden);
             if (item != null) {
                 items.add(item);
@@ -131,13 +133,13 @@ public class TareaServicio {
         boolean levantada = honestidad.avanzarRedencion(usuario);
 
         // Deteccion de patrones sospechosos: registra, no castiga (HE-10-HU03).
-        Optional<Sospecha> sospecha = honestidad.detectar(usuario, tarea, objetivo);
+        Sospecha sospecha = honestidad.detectar(usuario, tarea, objetivo).orElse(null);
 
         int progreso = (int) Math.round(cumplidasObjetivo * 100.0 / total);
         return new ResultadoCumplimiento(entrega,
                 (int) Math.round(objetivo.getNivelPreparacion()), progreso,
-                sospecha.map(valor -> valor.getId()).orElse(null),
-                sospecha.map(valor -> valor.getMotivo()).orElse(null),
+                sospecha == null ? null : sospecha.getId(),
+                sospecha == null ? null : sospecha.getMotivo(),
                 levantada, entrega.mensaje());
     }
 
@@ -152,7 +154,7 @@ public class TareaServicio {
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, objetivoId);
         if (!objetivo.admiteEdicion()) {
             throw ApiException.conflicto(
-                    "No se pueden agregar tareas a un objetivo ya resuelto", "estado");
+                    "No se pueden agregar tareas a un objetivo ya resuelto", CAMPO_ESTADO);
         }
         if (titulo == null || titulo.isBlank()) {
             throw ApiException.invalido("La tarea necesita un titulo", "titulo");
@@ -160,19 +162,20 @@ public class TareaServicio {
         Enums.Periodicidad usada = periodicidad == null ? Enums.Periodicidad.SEMANAL : periodicidad;
         int experiencia = experienciaBase == null ? 20 : experienciaBase;
 
-        LocalDate inicio = LocalDate.now();
-        int secuencia = (int) tareas.countByObjetivoId(objetivoId) + 1;
+        LocalDate inicio = LocalDate.now(ZoneId.systemDefault());
+        long cantidadActual = tareas.countByObjetivoId(objetivoId);
+        Tarea ultima = tareas.findFirstByObjetivoIdOrderBySecuenciaDesc(objetivoId).orElse(null);
+        int secuencia = ultima == null ? 1 : ultima.getSecuencia() + 1;
         List<Tarea> nuevas = new ArrayList<>();
-        int repeticiones = 0;
-        while (!inicio.isAfter(objetivo.getFechaLimite()) && repeticiones < 60) {
+        while (!inicio.isAfter(objetivo.getFechaLimite())) {
+            ObjetivoServicio.validarTamanoPlan(cantidadActual + nuevas.size());
             LocalDate fin = inicio.plusDays(usada.getDias() - 1L);
             if (fin.isAfter(objetivo.getFechaLimite())) {
                 fin = objetivo.getFechaLimite();
             }
-            nuevas.add(new Tarea(objetivoId, titulo.trim(), usada, inicio, fin, experiencia,
+            nuevas.add(new Tarea(objetivoId, titulo.trim(), usada, new Tarea.Periodo(inicio, fin), experiencia,
                     false, secuencia++));
             inicio = fin.plusDays(1);
-            repeticiones++;
         }
         tareas.saveAll(nuevas);
 
@@ -182,14 +185,55 @@ public class TareaServicio {
     }
 
     @Transactional
+    public void extenderTareaDiaria(Long usuarioId, Long objetivoId, Long tareaId) {
+        Objetivo objetivo = objetivos.buscarParaActualizar(objetivoId, usuarioId)
+                .orElseThrow(() -> ApiException.noEncontrado("El objetivo"));
+        if (objetivo.getEstado() != Enums.EstadoObjetivo.PREPARACION) {
+            throw ApiException.conflicto("El objetivo ya no está en preparación", CAMPO_ESTADO);
+        }
+
+        Tarea origen = tareas.findByIdAndObjetivoId(tareaId, objetivoId)
+                .orElseThrow(() -> ApiException.noEncontrado(RECURSO_TAREA));
+        if (origen.getPeriodicidad() != Enums.Periodicidad.DIARIA) {
+            throw ApiException.invalido("Solo se pueden extender tareas diarias", "tareas");
+        }
+
+        List<Tarea> actuales = tareas.findByObjetivoIdOrderBySecuenciaAsc(objetivoId);
+        LocalDate ultimoDia = origen.getPeriodoFin();
+        for (Tarea actual : actuales) {
+            if (actual.getPeriodicidad() == origen.getPeriodicidad()
+                    && actual.getTitulo().equals(origen.getTitulo())
+                    && actual.getExperienciaBase() == origen.getExperienciaBase()
+                    && actual.getPeriodoFin().isAfter(ultimoDia)) {
+                ultimoDia = actual.getPeriodoFin();
+            }
+        }
+        LocalDate inicio = ultimoDia.plusDays(1);
+        LocalDate hoy = LocalDate.now(ZoneId.systemDefault());
+        if (inicio.isBefore(hoy)) inicio = hoy;
+        int secuencia = actuales.getLast().getSecuencia() + 1;
+
+        List<Tarea> nuevas = new ArrayList<>();
+        for (LocalDate dia = inicio; !dia.isAfter(objetivo.getFechaLimite()); dia = dia.plusDays(1)) {
+            ObjetivoServicio.validarTamanoPlan((long) actuales.size() + nuevas.size());
+            nuevas.add(new Tarea(objetivoId, origen.getTitulo(), origen.getPeriodicidad(),
+                    new Tarea.Periodo(dia, dia), origen.getExperienciaBase(), origen.isRequiereEvidencia(), secuencia++));
+        }
+        if (!nuevas.isEmpty()) {
+            tareas.saveAll(nuevas);
+            recalcularPreparacion(objetivo);
+        }
+    }
+
+    @Transactional
     public void eliminarTarea(Long usuarioId, Long objetivoId, Long tareaId) {
         Objetivo objetivo = objetivoServicio.obtener(usuarioId, objetivoId);
         Tarea tarea = tareas.findByIdAndObjetivoId(tareaId, objetivoId)
-                .orElseThrow(() -> ApiException.noEncontrado("La tarea"));
+                .orElseThrow(() -> ApiException.noEncontrado(RECURSO_TAREA));
         if (tarea.getEstado() == Enums.EstadoTarea.CUMPLIDA) {
             throw ApiException.conflicto(
                     "No se puede eliminar una tarea ya cumplida: su registro es parte de "
-                            + "tu progreso", "estado");
+                            + "tu progreso", CAMPO_ESTADO);
         }
         tareas.delete(tarea);
         recalcularPreparacion(objetivo);
@@ -221,7 +265,7 @@ public class TareaServicio {
 
         Map<String, Object> salida = new LinkedHashMap<>();
         salida.put("objetivoId", objetivoId);
-        salida.put("estado", objetivo.getEstado());
+        salida.put(CAMPO_ESTADO, objetivo.getEstado());
         salida.put("tareasTotales", total);
         salida.put("tareasCumplidas", cumplidas);
         salida.put("tareasIncumplidas", incumplidas);
@@ -230,7 +274,7 @@ public class TareaServicio {
         salida.put("dificultadBase", dificultadBase);
         salida.put("dificultadEstimada", dificultadEstimada);
         salida.put("dificultadNombre", base == null ? "Normal" : base.getNombre());
-        salida.put("diasRestantes", objetivo.diasRestantes(LocalDate.now()));
+        salida.put("diasRestantes", objetivo.diasRestantes(LocalDate.now(ZoneId.systemDefault())));
         salida.put("pronostico", pronostico(objetivo.getNivelPreparacion()));
         salida.put("explicacion", "La dificultad de la mazmorra depende de la dificultad base "
                 + "de la categoria, del porcentaje de tareas que cumplas antes de la fecha "
@@ -263,7 +307,7 @@ public class TareaServicio {
     @Transactional
     public int cerrarPeriodosVencidos() {
         List<Tarea> vencidas = tareas.findByEstadoAndPeriodoFinLessThan(
-                Enums.EstadoTarea.PENDIENTE, LocalDate.now());
+                Enums.EstadoTarea.PENDIENTE, LocalDate.now(ZoneId.systemDefault()));
         for (Tarea tarea : vencidas) {
             tarea.marcarIncumplida();
             tareas.save(tarea);
@@ -318,7 +362,7 @@ public class TareaServicio {
         if (dias.isEmpty()) {
             return 0;
         }
-        LocalDate cursor = LocalDate.now();
+        LocalDate cursor = LocalDate.now(ZoneId.systemDefault());
         if (!dias.contains(cursor)) {
             cursor = cursor.minusDays(1);
             if (!dias.contains(cursor)) {

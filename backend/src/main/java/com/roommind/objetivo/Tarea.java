@@ -72,14 +72,16 @@ public class Tarea {
     protected Tarea() {
     }
 
+    public record Periodo(LocalDate inicio, LocalDate fin) {}
+
     public Tarea(Long objetivoId, String titulo, Enums.Periodicidad periodicidad,
-                 LocalDate periodoInicio, LocalDate periodoFin, int experienciaBase,
+                 Periodo periodo, int experienciaBase,
                  boolean requiereEvidencia, int secuencia) {
         this.objetivoId = objetivoId;
         this.titulo = titulo;
         this.periodicidad = periodicidad;
-        this.periodoInicio = periodoInicio;
-        this.periodoFin = periodoFin;
+        this.periodoInicio = periodo.inicio();
+        this.periodoFin = periodo.fin();
         this.experienciaBase = experienciaBase;
         this.requiereEvidencia = requiereEvidencia;
         this.secuencia = secuencia;

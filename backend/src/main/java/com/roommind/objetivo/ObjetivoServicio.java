@@ -31,11 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ObjetivoServicio {
 
-    /** Tope de repeticiones por cada tarea definida, para no generar planes absurdos. */
-    private static final int MAX_REPETICIONES_POR_TAREA = 60;
-
-    /** Tope total de tareas de un objetivo. */
-    private static final int MAX_TAREAS_OBJETIVO = 200;
+    static final int MAX_TAREAS_OBJETIVO = 3660;
 
     private final ObjetivoRepositorio objetivos;
     private final TareaRepositorio tareas;
@@ -133,22 +129,27 @@ public class ObjetivoServicio {
                     ? experienciaSugerida(periodicidad) : definicion.experienciaBase();
 
             LocalDate inicio = hoy;
-            int repeticiones = 0;
-            while (!inicio.isAfter(fechaLimite)
-                    && repeticiones < MAX_REPETICIONES_POR_TAREA
-                    && aGuardar.size() < MAX_TAREAS_OBJETIVO) {
+            while (!inicio.isAfter(fechaLimite)) {
+                validarTamanoPlan(aGuardar.size());
 
                 LocalDate fin = inicio.plusDays(periodicidad.getDias() - 1L);
                 if (fin.isAfter(fechaLimite)) {
                     fin = fechaLimite;
                 }
                 aGuardar.add(new Tarea(objetivo.getId(), definicion.titulo().trim(),
-                        periodicidad, inicio, fin, experiencia, requiereEvidencia, secuencia++));
+                        periodicidad, new Tarea.Periodo(inicio, fin), experiencia, requiereEvidencia, secuencia++));
                 inicio = fin.plusDays(1);
-                repeticiones++;
             }
         }
         tareas.saveAll(aGuardar);
+    }
+
+    static void validarTamanoPlan(long cantidadActual) {
+        if (cantidadActual >= MAX_TAREAS_OBJETIVO) {
+            throw ApiException.invalido(
+                    "El plan supera las 3660 ocurrencias. Reduce el plazo o la cantidad de tareas.",
+                    "tareas");
+        }
     }
 
     private static int experienciaSugerida(Enums.Periodicidad periodicidad) {
