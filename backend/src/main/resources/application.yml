@@ -50,9 +50,10 @@ roommind:
     secreto: ${ROOMMIND_JWT_SECRETO:cambia-esta-clave-en-produccion-room-mind-2026-montana-sagrada}
     duracion-segundos: 86400
   cors:
-    # Origenes permitidos, separados por coma. Admite comodines
-    # (https://room-mind-*.vercel.app). En produccion: ROOMMIND_CORS_ORIGENES.
-    origenes: ${ROOMMIND_CORS_ORIGENES:*}
+    # Origenes permitidos, separados por coma. Admite comodines con un prefijo
+    # fijo en el host (https://room-mind-*.vercel.app); un "*" suelto se
+    # descarta. En produccion: ROOMMIND_CORS_ORIGENES.
+    origenes: ${ROOMMIND_CORS_ORIGENES:https://room-mind.vercel.app,http://localhost:5173,http://127.0.0.1:5173}
 
 logging:
   level:

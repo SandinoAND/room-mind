@@ -100,7 +100,7 @@ ejecución con el servicio despierto.
 | `ROOMMIND_DB_URL` / `_USER` / `_PASSWORD` | Conexión a PostgreSQL | localhost |
 | `ROOMMIND_DB_POOL` | Conexiones simultáneas | `5` |
 | `ROOMMIND_JWT_SECRETO` | Firma de los tokens (obligatoria en producción) | clave de desarrollo |
-| `ROOMMIND_CORS_ORIGENES` | Orígenes del frontend, separados por coma, admite `*` | `*` |
+| `ROOMMIND_CORS_ORIGENES` | Orígenes del frontend, separados por coma. Admite comodines con un prefijo fijo en el host, como `https://room-mind-*.vercel.app` para las vistas previas de los PR; un `*` suelto o `https://*.algo` se descartan con un aviso en el log | `room-mind.vercel.app` y `localhost:5173` |
 | `PORT` | Puerto HTTP (lo pone Render) | `8080` |
 
 La imagen Docker fija la zona horaria `America/Bogota` (en `JAVA_TOOL_OPTIONS`
